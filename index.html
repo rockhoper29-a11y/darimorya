@@ -775,7 +775,7 @@ renderGrid(); renderCart();
 </script>
 <script>
 (() => { const sn = document.querySelector('.snow2'), br = document.querySelector('.brand'), cb = document.getElementById('cartBtn'), tp = document.getElementById('top'); if (!sn || !br || !cb || !tp) return;
-  const place = () => { const t = tp.getBoundingClientRect(), c = cb.getBoundingClientRect().left; let r = br.getBoundingClientRect().left + 40; try { const rg = document.createRange(); rg.selectNodeContents(br.lastElementChild); const rs = rg.getClientRects(); for (const q of rs) r = Math.max(r, q.right); } catch (e) {} const w = sn.offsetWidth || 30; let pos = r + 4; if (pos + w > c - 4) pos = Math.max(r - 6, c - w - 4); sn.style.left = (pos - t.left) + 'px'; };
+  const place = () => { const t = tp.getBoundingClientRect(), c = cb.getBoundingClientRect().left; let r = br.getBoundingClientRect().left + 40; try { const rg = document.createRange(); rg.selectNodeContents(br.lastElementChild); const rs = rg.getClientRects(); for (const q of rs) r = Math.max(r, q.right); } catch (e) {} const h = Math.max(48, tp.offsetHeight - 6); sn.style.height = h + 'px'; const w = h * 214 / 360; let pos = (r + c) / 2 - w / 2; if (pos < r + 2) pos = r + 2; sn.style.left = (pos - t.left) + 'px'; };
   place(); addEventListener('resize', place); if (document.fonts && document.fonts.ready) document.fonts.ready.then(place); sn.addEventListener('load', place); })();
 </script>
 <script>
