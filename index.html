@@ -69,7 +69,6 @@ a{color:var(--gold)}
 @keyframes fly{0%{transform:translateX(-150px)}40%{transform:translateX(calc(100vw + 20px))}100%{transform:translateX(calc(100vw + 20px))}}
 @keyframes bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(5px) rotate(1deg)}}
 @keyframes gal{from{transform:translateY(0)}to{transform:translateY(-3px)}}
-@media (prefers-reduced-motion: reduce){.sleigh{display:none}}
 .wx{position:absolute;top:10px;right:14px;z-index:2;display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 7px;border-radius:999px;background:rgba(21,58,69,.85);border:1px solid var(--line);color:var(--ink);font-size:14px;font-weight:700;line-height:1}
 .wx svg{width:22px;height:22px;flex:0 0 22px}
 .wx small{font-size:12px;font-weight:600;color:var(--mute)}
@@ -599,7 +598,6 @@ renderGrid(); renderCart();
 (() => {
   const cv = document.getElementById('snow');
   if (!cv || !cv.getContext) return;
-  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { cv.remove(); return; }
   const ctx = cv.getContext('2d');
   let W = 0, H = 0, dpr = 1, flakes = [];
   const N = () => Math.round(Math.min(70, Math.max(28, W * H / 9000)));
