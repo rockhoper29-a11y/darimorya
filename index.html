@@ -97,9 +97,9 @@ a{color:var(--gold)}
 .mubtn img{position:absolute;left:50%;margin-left:-31px;bottom:-4px;width:62px;height:auto;display:block;filter:saturate(.75) brightness(.82) drop-shadow(0 3px 4px rgba(0,0,0,.45));transition:filter .3s,transform .15s}
 .mubtn:active img{transform:scale(.95)}
 .mubtn .st{position:absolute;right:-2px;top:-4px;width:22px;height:22px;border-radius:50%;background:rgba(11,35,43,.9);border:1px solid var(--line);font-size:11px;line-height:20px;text-align:center}
-.mubtn.on img{filter:saturate(1.1) brightness(1.05) drop-shadow(0 0 10px rgba(255,200,110,.55)) drop-shadow(0 3px 4px rgba(0,0,0,.45));animation:rbeat .5s ease-in-out infinite alternate}
+.mubtn.on img{filter:saturate(1.1) brightness(1.05) drop-shadow(0 0 10px rgba(255,200,110,.55)) drop-shadow(0 3px 4px rgba(0,0,0,.45));animation:rbeat .9s ease-in-out infinite alternate}
 .mubtn.on .st{border-color:#F7C548}
-@keyframes rbeat{from{transform:scale(1)}to{transform:scale(1.03)}}
+@keyframes rbeat{from{transform:scale(1)}to{transform:scale(1.008)}}
 .mubtn .nt{position:absolute;left:50%;top:6px;font-style:normal;font-size:13px;color:#FFE08A;opacity:0;pointer-events:none;text-shadow:0 0 6px rgba(255,200,90,.8)}
 .mubtn.on .n1{animation:note 2.4s ease-out infinite}
 .mubtn.on .n2{animation:note 2.4s ease-out .8s infinite}
@@ -750,9 +750,9 @@ renderGrid(); renderCart();
 <script>
 (() => {
   const ST = [
-    { n: '1000 Weihnachten', u: ['https://stream.laut.fm/1000weihnachten', 'https://1000weihnachten.stream.laut.fm/1000weihnachten'] },
-    { n: 'Lebkuchen Radio', u: ['https://stream.laut.fm/lebkuchen-radio', 'https://lebkuchen-radio.stream.laut.fm/lebkuchen-radio'] },
-    { n: 'SomaFM Christmas', u: ['https://ice1.somafm.com/christmas-128-aac', 'https://ice1.somafm.com/christmas-128-mp3'] }
+    { n: 'Christmas Hits', u: ['https://stream.antenne.de/weihnachts-hits', 'https://s1-webradio.antenne.de/weihnachts-hits'] },
+    { n: 'Christmas Lounge', u: ['https://ice1.somafm.com/christmas-128-aac', 'https://ice1.somafm.com/christmas-128-mp3'] },
+    { n: '1000 Weihnachten', u: ['https://stream.laut.fm/1000weihnachten'] }
   ];
   const btn = document.getElementById('muBtn'), hint = document.getElementById('muHint');
   if (!btn) return;
