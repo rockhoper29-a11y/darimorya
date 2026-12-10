@@ -84,7 +84,19 @@ a{color:var(--gold)}
 @keyframes fly{0%{transform:translateX(-200px)}40%{transform:translateX(calc(100vw + 20px))}100%{transform:translateX(calc(100vw + 20px))}}
 @keyframes bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(5px) rotate(1deg)}}
 @keyframes gal{from{transform:translateY(0)}to{transform:translateY(-3px)}}
-.wx{position:absolute;top:10px;right:14px;z-index:2;display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 7px;border-radius:999px;background:rgba(21,58,69,.85);border:1px solid var(--line);color:var(--ink);font-size:14px;font-weight:700;line-height:1}
+.hx{position:absolute;top:10px;right:14px;z-index:3;display:flex;align-items:center;gap:8px}
+.mu{position:relative}
+.mubtn{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:rgba(21,58,69,.85);font-size:17px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.mubtn.on{border-color:#F7C548;box-shadow:0 0 0 3px rgba(247,197,72,.2)}
+.muhint{position:absolute;top:44px;right:-6px;width:max-content;max-width:210px;padding:8px 12px;border-radius:12px;background:#F7C548;color:#1B1407;font-size:13px;font-weight:700;line-height:1.3;box-shadow:0 8px 20px rgba(0,0,0,.35);animation:hintin .35s ease-out}
+.muhint::before{content:"";position:absolute;top:-6px;right:18px;border:6px solid transparent;border-top:0;border-bottom-color:#F7C548}
+@keyframes hintin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.mupanel{position:fixed;left:12px;bottom:12px;z-index:45;width:min(320px,calc(100vw - 24px));background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 6px 6px;box-shadow:0 14px 40px rgba(0,0,0,.5)}
+.mupanel .mh{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 4px 6px 8px;font-size:14px;font-weight:700;color:var(--ink)}
+.mupanel .mh button{width:36px;height:36px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:16px;cursor:pointer}
+.mupanel .yt{width:100%;height:200px;border-radius:10px;overflow:hidden;background:#000}
+.mupanel .yt iframe{width:100%;height:100%;display:block;border:0}
+.wx{display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 7px;border-radius:999px;background:rgba(21,58,69,.85);border:1px solid var(--line);color:var(--ink);font-size:14px;font-weight:700;line-height:1}
 .wx svg{width:22px;height:22px;flex:0 0 22px}
 .wx small{font-size:12px;font-weight:600;color:var(--mute)}
 .hero .wrap{display:flex;flex-wrap:wrap;gap:20px 36px;align-items:center}
@@ -110,7 +122,7 @@ a{color:var(--gold)}
 <section class="hero">
 <div class="sleigh" aria-hidden="true"><div class="sl"><img src="img/sani2.webp" width="180" height="41" alt="" decoding="async"><i class="lamp" style="left:6.06%;top:65.08%"></i><i class="gl" style="left:35.51%;top:50.41%;animation-delay:1.37s"></i><i class="gl" style="left:36.72%;top:50.62%;animation-delay:2.74s"></i><i class="gl" style="left:36.11%;top:57.23%;animation-delay:1.11s"></i><i class="gl" style="left:36.25%;top:62.40%;animation-delay:2.48s"></i><i class="gl" style="left:39.56%;top:62.19%;animation-delay:0.85s"></i><i class="gl" style="left:54.47%;top:50.41%;animation-delay:2.22s"></i><i class="gl" style="left:55.68%;top:50.62%;animation-delay:0.59s"></i><i class="gl" style="left:55.08%;top:57.23%;animation-delay:1.96s"></i><i class="gl" style="left:55.22%;top:62.40%;animation-delay:0.33s"></i><i class="gl" style="left:58.53%;top:62.19%;animation-delay:1.70s"></i><i class="gl" style="left:73.72%;top:50.41%;animation-delay:0.07s"></i><i class="gl" style="left:74.93%;top:50.62%;animation-delay:1.44s"></i><i class="gl" style="left:74.32%;top:57.23%;animation-delay:2.81s"></i><i class="gl" style="left:74.46%;top:62.40%;animation-delay:1.18s"></i><i class="gl" style="left:77.77%;top:62.19%;animation-delay:2.55s"></i><i class="gl" style="left:92.64%;top:50.41%;animation-delay:0.92s"></i><i class="gl" style="left:93.85%;top:50.62%;animation-delay:2.29s"></i><i class="gl" style="left:93.24%;top:57.23%;animation-delay:0.66s"></i><i class="gl" style="left:93.38%;top:62.40%;animation-delay:2.03s"></i><i class="gl" style="left:96.69%;top:62.19%;animation-delay:0.40s"></i></div>
 </div>
-<div class="wx" id="wx" hidden role="status" aria-label=""></div>
+<div class="hx"><div class="mu"><button type="button" class="mubtn" id="muBtn" aria-label="Увімкнути новорічну музику">🎵</button><div class="muhint" id="muHint" hidden></div></div><div class="wx" id="wx" hidden role="status" aria-label=""></div></div>
 <div class="wrap">
 <img class="logo" src="img/logo.png" alt="Значок Only the best from Berdyansk">
 <div class="txt">
@@ -688,6 +700,44 @@ renderGrid(); renderCart();
   if (!sp || !fb || !top) return;
   const place = () => { const l = fb.getBoundingClientRect().left - top.getBoundingClientRect().left - sp.offsetWidth - 6; sp.style.left = Math.max(8, l) + 'px'; sp.style.marginLeft = '0'; };
   place(); addEventListener('resize', place); if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+})();
+</script>
+<div class="mupanel" id="muPanel" hidden role="dialog" aria-label="Новорічна музика"><div class="mh"><span>🎄 Новорічна музика</span><button type="button" id="muClose" aria-label="Вимкнути музику і закрити">✕</button></div><div class="yt"><div id="ytp"></div></div></div>
+<script>
+(() => {
+  const YT_ID = 'ajPqWxOIjaI';
+  const btn = document.getElementById('muBtn'), hint = document.getElementById('muHint'), panel = document.getElementById('muPanel');
+  if (!btn) return;
+  let player = null, open = false, muted = false, hintT = null;
+  const ui = () => { btn.textContent = !open ? '🎵' : muted ? '🔇' : '🔊'; btn.classList.toggle('on', open && !muted); btn.setAttribute('aria-label', !open ? 'Увімкнути новорічну музику' : muted ? 'Увімкнути звук' : 'Вимкнути звук'); };
+  const showHint = (t, ms) => { hint.textContent = t; hint.hidden = false; clearTimeout(hintT); hintT = setTimeout(() => { hint.hidden = true; }, ms || 4500); };
+  const rnd = (p) => { try { const d = p.getDuration(); if (d > 600) p.seekTo(Math.floor(Math.random() * d * 0.85), true); } catch (e) {} };
+  function loadApi(cb) {
+    if (window.YT && YT.Player) return cb();
+    const prev = window.onYouTubeIframeAPIReady; window.onYouTubeIframeAPIReady = () => { if (prev) prev(); cb(); };
+    if (!document.getElementById('ytapi')) { const sc = document.createElement('script'); sc.id = 'ytapi'; sc.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(sc); }
+  }
+  function start() {
+    open = true; muted = false; panel.hidden = false; ui();
+    try { localStorage.setItem('dm_mu_seen', '1'); } catch (e) {}
+    if (player) { try { player.unMute(); rnd(player); player.playVideo(); } catch (e) {} return; }
+    loadApi(() => {
+      player = new YT.Player('ytp', { videoId: YT_ID, width: '100%', height: '200', playerVars: { autoplay: 1, playsinline: 1, rel: 0, modestbranding: 1 },
+        events: { onReady: (e) => { e.target.setVolume(40); rnd(e.target); e.target.playVideo(); },
+                  onStateChange: (e) => { if (e.data === 0) { rnd(e.target); e.target.playVideo(); } } } });
+    });
+    setTimeout(() => { if (open && !muted) showHint('🔇 Звук можна вимкнути тут', 5000); }, 6000);
+  }
+  btn.addEventListener('click', () => {
+    hint.hidden = true;
+    if (!open) return start();
+    muted = !muted; try { muted ? player.mute() : player.unMute(); } catch (e) {} ui();
+  });
+  document.getElementById('muClose').addEventListener('click', () => { open = false; try { player && player.pauseVideo(); } catch (e) {} panel.hidden = true; ui(); });
+  let seen = false; try { seen = !!localStorage.getItem('dm_mu_seen'); } catch (e) {}
+  setTimeout(() => { if (!open) showHint(seen ? '🎵 Новорічна музика' : '🎵 Увімкніть новорічну музику!', 5000); }, 5000);
+  setInterval(() => { if (document.hidden) return; if (!open) showHint('🎵 Новорічна музика — натисніть', 4000); else if (!muted) showHint('🔇 Звук можна вимкнути тут', 4000); }, 75000);
+  ui();
 })();
 </script>
 </body>
