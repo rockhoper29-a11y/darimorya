@@ -41,7 +41,7 @@ a{color:var(--gold)}
 .top .wrap{position:relative;z-index:1;padding:12px 20px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
 .brand{display:flex;align-items:center;gap:12px;font-family:'Unbounded',sans-serif;font-weight:700;font-size:20px;color:#fff}
 .brand span{color:#FFE2A8}
-.snowpeek{position:absolute;left:50%;margin-left:-28px;bottom:0;width:57px;height:70px;overflow:hidden;pointer-events:none;z-index:0}
+.snowpeek{position:absolute;left:50%;margin-left:-72px;bottom:0;width:57px;height:70px;overflow:hidden;pointer-events:none;z-index:0}
 .snowpeek>div{transform:translateY(100%);animation:peek 34s ease-in-out 2.6s infinite}
 .snowpeek img{display:block;width:57px;height:70px;transform-origin:50% 100%;animation:wob 34s ease-in-out 2.6s infinite}
 @keyframes wob{0%,3%{transform:rotate(0)}5%{transform:rotate(-6deg)}7%{transform:rotate(5deg)}9%{transform:rotate(-6deg)}11%{transform:rotate(5deg)}13%,100%{transform:rotate(0)}}
@@ -680,6 +680,14 @@ renderGrid(); renderCart();
     .then((r) => r.ok ? r.json() : Promise.reject(r.status))
     .then((j) => { if (!j.current) return; show(j.current); try { localStorage.setItem('dm_wx', JSON.stringify({ at: Date.now(), d: j.current })); } catch (e) {} })
     .catch(() => { if (cached) show(cached.d); });
+})();
+</script>
+<script>
+(() => {
+  const sp = document.querySelector('.snowpeek'), fb = document.getElementById('findBtn'), top = document.getElementById('top');
+  if (!sp || !fb || !top) return;
+  const place = () => { const l = fb.getBoundingClientRect().left - top.getBoundingClientRect().left - sp.offsetWidth - 6; sp.style.left = Math.max(8, l) + 'px'; sp.style.marginLeft = '0'; };
+  place(); addEventListener('resize', place); if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
 })();
 </script>
 </body>
