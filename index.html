@@ -750,9 +750,9 @@ renderGrid(); renderCart();
 <script>
 (() => {
   const ST = [
-    { n: 'Christmas Hits', u: ['https://stream.antenne.de/weihnachts-hits', 'https://s1-webradio.antenne.de/weihnachts-hits'] },
+    { n: 'Christmas FM', u: ['https://christmasfm.cdnstream1.com/2547_128.mp3'] },
     { n: 'Christmas Lounge', u: ['https://ice1.somafm.com/christmas-128-aac', 'https://ice1.somafm.com/christmas-128-mp3'] },
-    { n: '1000 Weihnachten', u: ['https://stream.laut.fm/1000weihnachten'] }
+    { n: 'Christmas Hits', u: ['https://stream.antenne.de/weihnachts-hits'] }
   ];
   const btn = document.getElementById('muBtn'), hint = document.getElementById('muHint');
   if (!btn) return;
@@ -763,7 +763,7 @@ renderGrid(); renderCart();
   function fail(why) {
     if (!on) return;
     if (++tries >= 6) { on = false; paint(); au.pause(); showHint('Радіо зараз недоступне 😔 (' + why + ')', 6000); return; }
-    ui++; if (ui % 2 === 0) si = (si + 1) % ST.length; play();
+    ui++; if (ui >= ST[si].u.length) { ui = 0; si = (si + 1) % ST.length; } play();
   }
   function play() {
     const st = ST[si]; au.src = st.u[ui % st.u.length]; au.load();
