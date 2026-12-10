@@ -712,30 +712,37 @@ renderGrid(); renderCart();
 <script>
 (() => {
   const ST = [
-    { n: 'Christmas Lounge', u: ['https://ice1.somafm.com/christmas-128-mp3', 'https://ice2.somafm.com/christmas-128-mp3'] },
-    { n: "Jolly Ol' Soul", u: ['https://ice1.somafm.com/jollysoul-128-mp3', 'https://ice2.somafm.com/jollysoul-128-mp3'] }
+    { n: 'Christmas Lounge', u: ['https://ice1.somafm.com/christmas-128-mp3', 'https://ice4.somafm.com/christmas-128-mp3', 'https://ice6.somafm.com/christmas-128-aac'] },
+    { n: "Jolly Ol' Soul", u: ['https://ice1.somafm.com/jollysoul-128-mp3', 'https://ice4.somafm.com/jollysoul-128-mp3', 'https://ice6.somafm.com/jollysoul-128-aac'] }
   ];
   const btn = document.getElementById('muBtn'), hint = document.getElementById('muHint');
   if (!btn) return;
-  const au = new Audio(); au.preload = 'none'; au.volume = 0.5;
-  let on = false, si = Math.floor(Math.random() * ST.length), ui = 0, tries = 0, hintT = null;
-  const showHint = (t, ms) => { hint.textContent = t; hint.hidden = false; clearTimeout(hintT); hintT = setTimeout(() => { hint.hidden = true; }, ms || 4500); };
+  const au = document.createElement('audio'); au.setAttribute('playsinline', ''); au.preload = 'none'; au.volume = 0.5; au.style.display = 'none'; document.body.appendChild(au);
+  let on = false, si = Math.floor(Math.random() * ST.length), ui = 0, tries = 0, hintT = null, okT = null;
+  const showHint = (t, ms) => { hint.textContent = t; hint.hidden = false; clearTimeout(hintT); if (ms !== 0) hintT = setTimeout(() => { hint.hidden = true; }, ms || 4500); };
   const paint = () => { btn.textContent = on ? '🔇' : '🔊'; btn.classList.toggle('on', on); btn.setAttribute('aria-label', on ? 'Вимкнути новорічне радіо' : 'Увімкнути новорічне радіо'); };
-  function play() {
-    const st = ST[si]; au.src = st.u[ui % st.u.length];
-    const p = au.play(); if (p && p.catch) p.catch(() => {});
+  function fail(why) {
+    if (!on) return;
+    if (++tries >= 6) { on = false; paint(); au.pause(); showHint('Радіо зараз недоступне 😔 (' + why + ')', 6000); return; }
+    ui++; if (ui % 3 === 0) si = (si + 1) % ST.length; play();
   }
-  au.addEventListener('playing', () => { tries = 0; if (on) showHint('📻 Новорічне радіо · ' + ST[si].n + ' (SomaFM)', 4000); });
-  au.addEventListener('error', () => { if (!on) return; if (++tries > 4) { on = false; paint(); showHint('Радіо зараз недоступне 😔', 3500); return; } ui++; if (ui % 2 === 0) si = (si + 1) % ST.length; play(); });
+  function play() {
+    const st = ST[si]; au.src = st.u[ui % st.u.length]; au.load();
+    showHint('📻 Підключаю радіо…', 0);
+    clearTimeout(okT); okT = setTimeout(() => { if (on && au.paused) fail('таймаут'); }, 9000);
+    const p = au.play();
+    if (p && p.catch) p.catch((e) => { if (e && e.name === 'NotAllowedError') { on = false; paint(); showHint('Натисніть 🔊 ще раз', 4000); } else fail(e && e.name || 'помилка'); });
+  }
+  au.addEventListener('playing', () => { tries = 0; clearTimeout(okT); if (on) showHint('📻 ' + ST[si].n + ' · SomaFM', 4000); });
+  au.addEventListener('error', () => fail('код ' + (au.error ? au.error.code : '?')));
   btn.addEventListener('click', () => {
-    hint.hidden = true;
     on = !on; paint();
-    if (on) { tries = 0; play(); try { localStorage.setItem('dm_mu_seen', '1'); } catch (e) {} setTimeout(() => { if (on) showHint('🔇 Звук можна вимкнути тут', 5000); }, 9000); }
-    else { au.pause(); au.removeAttribute('src'); au.load(); }
+    if (on) { tries = 0; ui = 0; play(); try { localStorage.setItem('dm_mu_seen', '1'); } catch (e) {} setTimeout(() => { if (on && !au.paused) showHint('🔇 Звук можна вимкнути тут', 5000); }, 12000); }
+    else { clearTimeout(okT); hint.hidden = true; au.pause(); au.removeAttribute('src'); au.load(); }
   });
   let seen = false; try { seen = !!localStorage.getItem('dm_mu_seen'); } catch (e) {}
   setTimeout(() => { if (!on) showHint(seen ? '🎵 Новорічне радіо' : '🎵 Увімкніть новорічне радіо!', 5000); }, 5000);
-  setInterval(() => { if (document.hidden) return; showHint(on ? '🔇 Звук можна вимкнути тут' : '🎵 Новорічне радіо — натисніть', 4000); }, 75000);
+  setInterval(() => { if (document.hidden) return; if (on && au.paused) return; showHint(on ? '🔇 Звук можна вимкнути тут' : '🎵 Новорічне радіо — натисніть', 4000); }, 75000);
   paint();
 })();
 </script>
