@@ -94,12 +94,12 @@ a{color:var(--gold)}
 .hx{position:absolute;top:10px;right:14px;z-index:3;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
 .mu{position:relative;margin-top:26px}
 .mubtn{position:relative;display:block;width:76px;height:54px;padding:0;border:0;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.mubtn img{position:absolute;left:50%;margin-left:-31px;bottom:-4px;width:62px;height:auto;display:block;filter:saturate(.75) brightness(.82) drop-shadow(0 3px 4px rgba(0,0,0,.45));transition:filter .3s,transform .15s}
+.mubtn img{position:absolute;left:50%;margin-left:-33px;bottom:-3px;width:66px;transform-origin:50% 100%;height:auto;display:block;filter:saturate(.75) brightness(.82) drop-shadow(0 3px 4px rgba(0,0,0,.45));transition:filter .3s,transform .15s}
 .mubtn:active img{transform:scale(.95)}
 .mubtn .st{position:absolute;right:-2px;top:-4px;width:22px;height:22px;border-radius:50%;background:rgba(11,35,43,.9);border:1px solid var(--line);font-size:11px;line-height:20px;text-align:center}
-.mubtn.on img{filter:saturate(1.1) brightness(1.05) drop-shadow(0 0 10px rgba(255,200,110,.55)) drop-shadow(0 3px 4px rgba(0,0,0,.45));animation:rbeat .9s ease-in-out infinite alternate}
+.mubtn.on img{filter:saturate(1.1) brightness(1.05) drop-shadow(0 0 10px rgba(255,200,110,.55)) drop-shadow(0 3px 4px rgba(0,0,0,.45));animation:rbeat .5s ease-in-out infinite alternate}
 .mubtn.on .st{border-color:#F7C548}
-@keyframes rbeat{from{transform:scale(1)}to{transform:scale(1.008)}}
+@keyframes rbeat{from{transform:scale(1)}to{transform:scale(1.03)}}
 .mubtn .nt{position:absolute;left:50%;top:6px;font-style:normal;font-size:13px;color:#FFE08A;opacity:0;pointer-events:none;text-shadow:0 0 6px rgba(255,200,90,.8)}
 .mubtn.on .n1{animation:note 2.4s ease-out infinite}
 .mubtn.on .n2{animation:note 2.4s ease-out .8s infinite}
