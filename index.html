@@ -163,6 +163,11 @@ a{color:var(--gold)}
 <style>
 .tabs{padding:0 20px 36px}
 .tabs .row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.tab{position:relative;overflow:hidden;isolation:isolate}
+.tab::after{content:'';position:absolute;top:0;left:-60%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);pointer-events:none;opacity:0;z-index:-1}
+.tab.glint::after{opacity:1;animation:tabshine 1.1s ease-in-out}
+.tab.glint{box-shadow:0 0 0 2px rgba(127,202,219,.25),0 0 18px rgba(127,202,219,.25);transition:box-shadow .4s}
+@keyframes tabshine{from{left:-60%}to{left:130%}}
 .tab{min-height:48px;padding:0 22px;border-radius:12px;font-weight:700;font-size:16px;background:transparent;color:var(--ink);border:1px solid #4FB3CC}
 .tab[aria-selected=true]{background:var(--sea);border-color:var(--sea);color:#fff}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-wrap:wrap;color:#D5E2E6;line-height:1.65}
@@ -771,6 +776,12 @@ renderGrid(); renderCart();
 (() => { const sn = document.querySelector('.snow2'), br = document.querySelector('.brand'), cb = document.getElementById('cartBtn'), tp = document.getElementById('top'); if (!sn || !br || !cb || !tp) return;
   const place = () => { const t = tp.getBoundingClientRect(), c = cb.getBoundingClientRect().left; let r = br.getBoundingClientRect().left + 40; try { const rg = document.createRange(); rg.selectNodeContents(br.lastElementChild); const rs = rg.getClientRects(); for (const q of rs) r = Math.max(r, q.right); } catch (e) {} const w = sn.offsetWidth || 30; let pos = r + 4; if (pos + w > c - 4) pos = Math.max(r - 6, c - w - 4); sn.style.left = (pos - t.left) + 'px'; };
   place(); addEventListener('resize', place); if (document.fonts && document.fonts.ready) document.fonts.ready.then(place); sn.addEventListener('load', place); })();
+</script>
+<script>
+(() => { const ts = [...document.querySelectorAll('.tab')]; if (!ts.length) return; let last = -1;
+  const go = () => { if (!document.hidden) { const pool = ts.map((t, i) => i).filter((i) => i !== last && ts[i].getAttribute('aria-selected') !== 'true'); if (pool.length) { const i = pool[(Math.random() * pool.length) | 0]; last = i; const t = ts[i]; t.classList.remove('glint'); void t.offsetWidth; t.classList.add('glint'); setTimeout(() => t.classList.remove('glint'), 1200); } }
+    setTimeout(go, 1800 + Math.random() * 2600); };
+  setTimeout(go, 2500); })();
 </script>
 </body>
 </html>
