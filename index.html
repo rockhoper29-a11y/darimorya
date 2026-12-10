@@ -730,19 +730,20 @@ renderGrid(); renderCart();
 <script>
 (() => {
   const ST = [
-    { n: 'Christmas Lounge', u: ['https://ice1.somafm.com/christmas-128-aac', 'https://ice1.somafm.com/christmas-128-mp3', 'https://ice4.somafm.com/christmas-128-mp3'] },
-    { n: "Jolly Ol' Soul", u: ['https://ice1.somafm.com/jollysoul-128-mp3', 'https://ice4.somafm.com/jollysoul-128-mp3', 'https://ice6.somafm.com/jollysoul-128-aac'] }
+    { n: '1000 Weihnachten', u: ['https://stream.laut.fm/1000weihnachten', 'https://1000weihnachten.stream.laut.fm/1000weihnachten'] },
+    { n: 'Lebkuchen Radio', u: ['https://stream.laut.fm/lebkuchen-radio', 'https://lebkuchen-radio.stream.laut.fm/lebkuchen-radio'] },
+    { n: 'SomaFM Christmas', u: ['https://ice1.somafm.com/christmas-128-aac', 'https://ice1.somafm.com/christmas-128-mp3'] }
   ];
   const btn = document.getElementById('muBtn'), hint = document.getElementById('muHint');
   if (!btn) return;
   const au = document.createElement('audio'); au.setAttribute('playsinline', ''); au.preload = 'none'; au.volume = 0.5; au.style.display = 'none'; document.body.appendChild(au);
-  let on = false, si = Math.floor(Math.random() * ST.length), ui = 0, tries = 0, hintT = null, okT = null;
+  let on = false, si = 0, ui = 0, tries = 0, hintT = null, okT = null;
   const showHint = (t, ms) => { hint.textContent = t; hint.hidden = false; clearTimeout(hintT); if (ms !== 0) hintT = setTimeout(() => { hint.hidden = true; }, ms || 4500); };
   const paint = () => { btn.textContent = on ? '🔇' : '🔊'; btn.classList.toggle('on', on); btn.setAttribute('aria-label', on ? 'Вимкнути новорічне радіо' : 'Увімкнути новорічне радіо'); };
   function fail(why) {
     if (!on) return;
     if (++tries >= 6) { on = false; paint(); au.pause(); showHint('Радіо зараз недоступне 😔 (' + why + ')', 6000); return; }
-    ui++; if (ui % 3 === 0) si = (si + 1) % ST.length; play();
+    ui++; if (ui % 2 === 0) si = (si + 1) % ST.length; play();
   }
   function play() {
     const st = ST[si]; au.src = st.u[ui % st.u.length]; au.load();
@@ -752,7 +753,7 @@ renderGrid(); renderCart();
     if (p && p.catch) p.catch((e) => { if (e && e.name === 'NotAllowedError') { on = false; paint(); showHint('Натисніть 🔊 ще раз', 4000); } else fail(e && e.name || 'помилка'); });
   }
   au.addEventListener('canplay', () => { if (on && au.paused) { const p = au.play(); if (p && p.catch) p.catch(() => {}); } });
-  au.addEventListener('playing', () => { tries = 0; clearTimeout(okT); if (on) showHint('📻 ' + ST[si].n + ' · SomaFM', 4000); });
+  au.addEventListener('playing', () => { tries = 0; clearTimeout(okT); if (on) showHint('📻 Новорічне радіо · ' + ST[si].n, 4000); });
   au.addEventListener('error', () => fail('код ' + (au.error ? au.error.code : '?')));
   btn.addEventListener('click', () => {
     on = !on; paint();
