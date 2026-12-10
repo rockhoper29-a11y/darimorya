@@ -78,12 +78,19 @@ a{color:var(--gold)}
 </header>
 
 <style>
-.hero{padding:68px 20px 36px;position:relative;overflow:hidden}
-.sleigh{position:absolute;top:6px;left:0;width:160px;height:53px;pointer-events:none;transform:translateX(-180px);animation:fly 34s linear 3s infinite;will-change:transform}
-.sleigh img{display:block;width:160px;height:auto;animation:bob 2.4s ease-in-out infinite;filter:drop-shadow(0 4px 8px rgba(0,0,0,.35))}
+.hero{padding:64px 20px 36px;position:relative;overflow:hidden}
+.sleigh{position:absolute;top:12px;left:0;width:180px;height:41px;pointer-events:none;transform:translateX(-200px);animation:fly 34s linear 3s infinite;will-change:transform}
+.sleigh .sl{position:relative;width:180px;animation:bob 2.4s ease-in-out infinite}
+.sleigh img{display:block;width:180px;height:auto;filter:drop-shadow(0 4px 8px rgba(0,0,0,.35))}
+.sleigh .gl{position:absolute;width:5px;height:5px;margin:-2.5px 0 0 -2.5px;border-radius:50%;background:radial-gradient(circle,#fff 0,#FFE9A8 30%,rgba(255,200,80,.6) 55%,rgba(255,200,80,0) 72%);mix-blend-mode:screen;opacity:0;animation:tw 3s ease-in-out infinite}
+.sleigh .gl::after{content:"";position:absolute;left:50%;top:50%;width:9px;height:1px;margin:-.5px 0 0 -4.5px;background:linear-gradient(90deg,transparent,#fff,transparent);box-shadow:0 0 0 0 transparent}
+.sleigh .gl::before{content:"";position:absolute;left:50%;top:50%;width:1px;height:9px;margin:-4.5px 0 0 -.5px;background:linear-gradient(180deg,transparent,#fff,transparent)}
+@keyframes tw{0%,100%{opacity:0;transform:scale(.3) rotate(0)}12%{opacity:1;transform:scale(1.1) rotate(25deg)}24%{opacity:0;transform:scale(.4) rotate(45deg)}}
+.sleigh .lamp{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:radial-gradient(circle,#fffbe6 0,rgba(255,226,140,.95) 18%,rgba(255,180,70,.55) 42%,rgba(255,150,40,0) 70%);mix-blend-mode:screen;animation:lamp 1.6s ease-in-out infinite}
+@keyframes lamp{0%,100%{opacity:.75;transform:scale(1)}20%{opacity:1;transform:scale(1.18)}35%{opacity:.82;transform:scale(1.02)}55%{opacity:1;transform:scale(1.25)}75%{opacity:.85;transform:scale(1.08)}}
 .sleigh .d1{animation:gal .5s ease-in-out infinite alternate}
 .sleigh .d2{animation:gal .5s ease-in-out .25s infinite alternate}
-@keyframes fly{0%{transform:translateX(-180px)}40%{transform:translateX(calc(100vw + 20px))}100%{transform:translateX(calc(100vw + 20px))}}
+@keyframes fly{0%{transform:translateX(-200px)}40%{transform:translateX(calc(100vw + 20px))}100%{transform:translateX(calc(100vw + 20px))}}
 @keyframes bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(5px) rotate(1deg)}}
 @keyframes gal{from{transform:translateY(0)}to{transform:translateY(-3px)}}
 .wx{position:absolute;top:10px;right:14px;z-index:2;display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 7px;border-radius:999px;background:rgba(21,58,69,.85);border:1px solid var(--line);color:var(--ink);font-size:14px;font-weight:700;line-height:1}
@@ -110,7 +117,7 @@ a{color:var(--gold)}
 @media(max-width:600px){.logo{flex-basis:120px;width:120px}}
 </style>
 <section class="hero">
-<div class="sleigh" aria-hidden="true"><img src="img/sani.webp" width="160" height="53" alt="" decoding="async">
+<div class="sleigh" aria-hidden="true"><div class="sl"><img src="img/sani2.webp" width="180" height="41" alt="" decoding="async"><i class="lamp" style="left:6.06%;top:65.08%"></i><i class="gl" style="left:35.51%;top:50.41%;animation-delay:1.37s"></i><i class="gl" style="left:36.72%;top:50.62%;animation-delay:2.74s"></i><i class="gl" style="left:36.11%;top:57.23%;animation-delay:1.11s"></i><i class="gl" style="left:36.25%;top:62.40%;animation-delay:2.48s"></i><i class="gl" style="left:39.56%;top:62.19%;animation-delay:0.85s"></i><i class="gl" style="left:54.47%;top:50.41%;animation-delay:2.22s"></i><i class="gl" style="left:55.68%;top:50.62%;animation-delay:0.59s"></i><i class="gl" style="left:55.08%;top:57.23%;animation-delay:1.96s"></i><i class="gl" style="left:55.22%;top:62.40%;animation-delay:0.33s"></i><i class="gl" style="left:58.53%;top:62.19%;animation-delay:1.70s"></i><i class="gl" style="left:73.72%;top:50.41%;animation-delay:0.07s"></i><i class="gl" style="left:74.93%;top:50.62%;animation-delay:1.44s"></i><i class="gl" style="left:74.32%;top:57.23%;animation-delay:2.81s"></i><i class="gl" style="left:74.46%;top:62.40%;animation-delay:1.18s"></i><i class="gl" style="left:77.77%;top:62.19%;animation-delay:2.55s"></i><i class="gl" style="left:92.64%;top:50.41%;animation-delay:0.92s"></i><i class="gl" style="left:93.85%;top:50.62%;animation-delay:2.29s"></i><i class="gl" style="left:93.24%;top:57.23%;animation-delay:0.66s"></i><i class="gl" style="left:93.38%;top:62.40%;animation-delay:2.03s"></i><i class="gl" style="left:96.69%;top:62.19%;animation-delay:0.40s"></i></div>
 </div>
 <div class="wx" id="wx" hidden role="status" aria-label=""></div>
 <div class="wrap">
@@ -594,7 +601,8 @@ renderGrid(); renderCart();
   const cv = document.getElementById('snow');
   if (!cv || !cv.getContext) return;
   const ctx = cv.getContext('2d');
-  let W = 0, H = 0, dpr = 1, flakes = [], gold = [], acc = 0;
+  let W = 0, H = 0, dpr = 1, flakes = [], gold = [], acc = 0, conf = [], cacc = 0;
+  const CC = ['#E5383B', '#F7C548', '#2EC4B6', '#FFFFFF', '#5FA8FF', '#FF7EB6', '#7BD389'];
   const sl = document.querySelector('.sleigh img');
   const N = () => Math.round(Math.min(70, Math.max(28, W * H / 9000)));
   const mk = (top) => { const z = Math.pow(Math.random(), 1.7); return { x: Math.random() * W, y: top ? -4 : Math.random() * H, r: 0.6 + z * 1.7, vy: 14 + z * 30 + Math.random() * 8, vx: (Math.random() - 0.5) * 6, sw: Math.random() * 6.28, sws: 0.4 + Math.random() * 0.8, swa: 2 + Math.random() * 6, a: 0.45 + z * 0.5 }; };
@@ -619,8 +627,19 @@ renderGrid(); renderCart();
       const r = sl.getBoundingClientRect();
       if (r.right > -20 && r.left < W + 20 && r.bottom > 0 && r.top < H) {
         acc += dt * 70;
+        cacc += dt * 16;
+        while (cacc >= 1) { cacc -= 1; conf.push({ x: r.left + r.width * 0.186 + (Math.random() - 0.5) * 6, y: r.top + r.height * 0.06 + scrollY, vx: -10 - Math.random() * 22, vy: -14 - Math.random() * 16, rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 12, w: 2 + Math.random() * 2.2, h: 1.2 + Math.random() * 1.4, c: CC[(Math.random() * CC.length) | 0], life: 0, max: 1.2 + Math.random() * 0.8, fl: Math.random() * 6.28 }); }
         while (acc >= 1) { acc -= 1; gold.push({ x: r.left + 6 + Math.random() * 10, y: r.bottom - 6 - Math.random() * 8 + scrollY, vx: -4 - Math.random() * 8, vy: -2 + Math.random() * 6, life: 0, max: 0.9 + Math.random() * 0.9, r: 0.6 + Math.random() * 1.4, tw: Math.random() * 6.28 }); }
       }
+    }
+    if (conf.length) {
+      for (let i = conf.length - 1; i >= 0; i--) {
+        const p = conf[i]; p.life += dt; if (p.life > p.max) { conf.splice(i, 1); continue; }
+        p.vy += 38 * dt; p.vx *= 0.985; p.x += p.vx * dt; p.y += p.vy * dt; p.rot += p.vr * dt; p.fl += dt * 9;
+        ctx.save(); ctx.globalAlpha = Math.min(1, (1 - p.life / p.max) * 1.6); ctx.translate(p.x, p.y - scrollY); ctx.rotate(p.rot); ctx.scale(1, Math.abs(Math.cos(p.fl)) * 0.8 + 0.2);
+        ctx.fillStyle = p.c; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); ctx.restore();
+      }
+      if (conf.length > 200) conf.splice(0, conf.length - 200);
     }
     if (gold.length) {
       ctx.globalCompositeOperation = 'lighter';
