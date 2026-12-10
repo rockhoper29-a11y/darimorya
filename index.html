@@ -41,10 +41,18 @@ a{color:var(--gold)}
 .top .wrap{position:relative;z-index:1;padding:12px 20px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
 .brand{display:flex;align-items:center;gap:12px;font-family:'Unbounded',sans-serif;font-weight:700;font-size:20px;color:#fff}
 .brand span{color:#FFE2A8}
-.snowpeek{position:absolute;left:50%;margin-left:-72px;bottom:0;width:57px;height:70px;overflow:hidden;pointer-events:none;z-index:0}
-.snowpeek>div{transform:translateY(100%);animation:peek 34s ease-in-out 2.6s infinite}
-.snowpeek img{display:block;width:57px;height:70px;transform-origin:50% 100%;animation:wob 34s ease-in-out 2.6s infinite}
-@keyframes wob{0%,3%{transform:rotate(0)}5%{transform:rotate(-6deg)}7%{transform:rotate(5deg)}9%{transform:rotate(-6deg)}11%{transform:rotate(5deg)}13%,100%{transform:rotate(0)}}
+.snowwalk{position:absolute;left:0;right:0;bottom:0;height:74px;overflow:hidden;pointer-events:none;z-index:0;--tx:130px}
+.snowwalk .sw{position:absolute;left:0;bottom:0;width:54px;height:71px;transform:translateX(-70px);animation:swx 34s linear 2.6s infinite}
+.snowwalk .swb{position:relative;width:54px;height:71px;animation:swb 34s linear 2.6s infinite}
+.snowwalk svg{position:absolute;left:0;top:0;display:block}
+.snowwalk .sd{animation:sdv 34s linear 2.6s infinite}
+.snowwalk .fr{opacity:0;animation:frv 34s linear 2.6s infinite}
+.snowwalk .warm{transform-origin:50px 44px;animation:wv .45s ease-in-out infinite alternate}
+@keyframes swx{0%{transform:translateX(-70px)}11%{transform:translateX(var(--tx))}29%{transform:translateX(var(--tx))}40%{transform:translateX(-70px)}100%{transform:translateX(-70px)}}
+@keyframes swb{0%{transform:translateY(0) scaleX(1)}1.4%{transform:translateY(-3px)}2.8%{transform:translateY(0)}4.2%{transform:translateY(-3px)}5.6%{transform:translateY(0)}7%{transform:translateY(-3px)}8.4%{transform:translateY(0)}9.8%{transform:translateY(-3px)}11%{transform:translateY(0) scaleX(1)}12%{transform:scaleX(.08)}13%{transform:scaleX(1)}27%{transform:scaleX(1)}28%{transform:scaleX(.08)}29%{transform:translateY(0) scaleX(-1)}30.4%{transform:translateY(-3px) scaleX(-1)}31.8%{transform:translateY(0) scaleX(-1)}33.2%{transform:translateY(-3px) scaleX(-1)}34.6%{transform:translateY(0) scaleX(-1)}36%{transform:translateY(-3px) scaleX(-1)}37.4%{transform:translateY(0) scaleX(-1)}38.8%{transform:translateY(-3px) scaleX(-1)}40%,100%{transform:translateY(0) scaleX(-1)}}
+@keyframes sdv{0%,11.99%{opacity:1}12%,27.99%{opacity:0}28%,100%{opacity:1}}
+@keyframes frv{0%,11.99%{opacity:0}12%,27.99%{opacity:1}28%,100%{opacity:0}}
+@keyframes wv{from{transform:rotate(12deg)}to{transform:rotate(-22deg)}}
 .snowpeek .arm{transform-origin:27px 24px;animation:wave 34s linear 2.6s infinite}
 @keyframes peek{0%{transform:translateY(100%)}2.5%{transform:translateY(8%)}3.2%{transform:translateY(12%)}14%{transform:translateY(12%)}17%{transform:translateY(100%)}100%{transform:translateY(100%)}}
 @keyframes wave{0%,3%{transform:rotate(0)}4%{transform:rotate(-28deg)}5%{transform:rotate(8deg)}6%{transform:rotate(-28deg)}7%{transform:rotate(8deg)}8%{transform:rotate(-28deg)}9%{transform:rotate(8deg)}10%{transform:rotate(-28deg)}11%{transform:rotate(8deg)}12%{transform:rotate(-20deg)}13%,100%{transform:rotate(0)}}
@@ -57,7 +65,45 @@ a{color:var(--gold)}
 @media(max-width:600px){.brand span[role=img]{font-size:24px!important}.brand{flex:1 1 0;min-width:0}.top .cartnote{font-size:10px!important}.cartbtn{min-height:40px}.top .wrap{flex-wrap:nowrap;padding:10px 14px}.brand{font-size:14px;gap:6px}.brand svg{width:24px;height:30px}.city{display:none}.cartbtn{padding:0 10px}.cartnote{font-size:10.5px;max-width:none;white-space:nowrap}.top .wrap{gap:8px}.logo{flex-basis:120px;width:120px}}
 </style>
 <header class="top" id="top">
-<div class="snowpeek" aria-hidden="true"><div><img src="img/snowman.webp" width="57" height="70" alt="" decoding="async"></div></div>
+<div class="snowwalk" aria-hidden="true"><div class="sw"><div class="swb"><svg class="sd" viewBox="0 0 64 84" width="54" height="71" aria-hidden="true" focusable="false">
+<defs><radialGradient id="sn2" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset=".75" stop-color="#EAF3F7"/><stop offset="1" stop-color="#C9DCE4"/></radialGradient></defs>
+<ellipse cx="32" cy="81" rx="18" ry="3" fill="rgba(0,0,0,.22)"/>
+<path d="M30 37 Q16 42 12 50 Q14 51 16 49" stroke="#C42F35" stroke-width="4" fill="none" stroke-linecap="round"/>
+<circle cx="31" cy="66" r="15.5" fill="url(#sn2)"/>
+<circle cx="32" cy="44" r="12" fill="url(#sn2)"/>
+<g class="sarm"><path d="M33 45 L46 52 M43 50.3 L46.5 47.5 M43 50.3 L44 54.5" stroke="#7A4E2A" stroke-width="2" fill="none" stroke-linecap="round"/></g>
+<circle cx="33" cy="24" r="11" fill="url(#sn2)"/>
+<path d="M22 33 Q32 38 43 33 L43.5 36.5 Q32 41.5 21.5 36.5z" fill="#D83A3F"/>
+<circle cx="40" cy="47" r="1.5" fill="#28323A"/><circle cx="42.5" cy="62" r="1.7" fill="#28323A"/>
+<ellipse cx="38.5" cy="22.5" rx="1.5" ry="2.1" fill="#1E2A33"/><circle cx="39" cy="21.8" r=".5" fill="#fff"/>
+<path d="M42.5 25.5 L53 27.6 L42.8 28.6 z" fill="#F07D22"/>
+<path d="M37 30.5 Q40 32 42 30" stroke="#1E2A33" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+<circle cx="36" cy="27.5" r="1.8" fill="#FF9A9A" opacity=".55"/>
+<path d="M22.5 18 Q23 7 33 7 Q43 7 43.5 18z" fill="#2B7BB9"/>
+<path d="M22 17 h22 v3.4 h-22z" fill="#F4F7FA"/>
+<circle cx="29" cy="6.5" r="3.4" fill="#F4F7FA"/>
+</svg>
+<svg class="fr" viewBox="0 0 64 84" width="54" height="71" aria-hidden="true" focusable="false">
+<defs><radialGradient id="sn" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset=".75" stop-color="#EAF3F7"/><stop offset="1" stop-color="#C9DCE4"/></radialGradient></defs>
+<ellipse cx="32" cy="81" rx="20" ry="3" fill="rgba(0,0,0,.22)"/>
+<path d="M14 44 L3 36 M6 38.5 L2 40.5 M6 38.5 L4.5 34" stroke="#7A4E2A" stroke-width="2" fill="none" stroke-linecap="round"/>
+<g class="warm"><path d="M50 44 L60 32 M57.5 35 L62 34.5 M57.5 35 L58 30.5" stroke="#7A4E2A" stroke-width="2" fill="none" stroke-linecap="round"/></g>
+<circle cx="32" cy="66" r="15.5" fill="url(#sn)"/>
+<circle cx="32" cy="44" r="12" fill="url(#sn)"/>
+<circle cx="32" cy="24" r="11" fill="url(#sn)"/>
+<circle cx="32" cy="42" r="1.6" fill="#28323A"/><circle cx="32" cy="48" r="1.6" fill="#28323A"/><circle cx="32" cy="61" r="1.8" fill="#28323A"/><circle cx="32" cy="68" r="1.8" fill="#28323A"/>
+<path d="M21 33 Q32 38 43 33 L43.5 36.5 Q32 41.5 20.5 36.5z" fill="#D83A3F"/>
+<path d="M37 36 L40 49 L35.5 49.5 L33.5 37z" fill="#C42F35"/><path d="M35.5 49.5 l1 3 m1.6-3.3 l1 3 m1.4-3.3 l0.6 3" stroke="#C42F35" stroke-width="1" stroke-linecap="round"/>
+<ellipse cx="28" cy="22.5" rx="1.7" ry="2.1" fill="#1E2A33"/><ellipse cx="36" cy="22.5" rx="1.7" ry="2.1" fill="#1E2A33"/>
+<circle cx="28.6" cy="21.8" r=".55" fill="#fff"/><circle cx="36.6" cy="21.8" r=".55" fill="#fff"/>
+<path d="M31 26 L40 28.5 L31.2 28.8 z" fill="#F07D22"/>
+<path d="M27 30.5 Q32 33.5 37 30.5" stroke="#1E2A33" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+<circle cx="25" cy="27.5" r="1.8" fill="#FF9A9A" opacity=".55"/><circle cx="39" cy="27.5" r="1.8" fill="#FF9A9A" opacity=".55"/>
+<path d="M21.5 18 Q22 7 32 7 Q42 7 42.5 18z" fill="#2B7BB9"/>
+<path d="M21 17 h22 v3.4 h-22z" fill="#F4F7FA"/><path d="M23 17v3.4M26 17v3.4M29 17v3.4M32 17v3.4M35 17v3.4M38 17v3.4M41 17v3.4" stroke="#D5DEE5" stroke-width=".7"/>
+<circle cx="32" cy="6" r="3.4" fill="#F4F7FA"/>
+</svg>
+</div></div></div>
 <div class="wrap">
 <div class="brand"><span role="img" aria-label="Тризуб" style="font-size: 32px; line-height: 1; font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif">🔱</span><div>Дари моря <span>Berdyansk</span></div></div>
 <div class="cartbox">
@@ -696,9 +742,9 @@ renderGrid(); renderCart();
 </script>
 <script>
 (() => {
-  const sp = document.querySelector('.snowpeek'), fb = document.getElementById('findBtn'), top = document.getElementById('top');
-  if (!sp || !fb || !top) return;
-  const place = () => { const l = fb.getBoundingClientRect().left - top.getBoundingClientRect().left - sp.offsetWidth - 6; sp.style.left = Math.max(8, l) + 'px'; sp.style.marginLeft = '0'; };
+  const sw = document.querySelector('.snowwalk'), fb = document.getElementById('findBtn'), top = document.getElementById('top');
+  if (!sw || !fb || !top) return;
+  const place = () => { const l = fb.getBoundingClientRect().left - top.getBoundingClientRect().left - 54 - 8; sw.style.setProperty('--tx', Math.max(60, l) + 'px'); };
   place(); addEventListener('resize', place); if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
 })();
 </script>
