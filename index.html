@@ -66,7 +66,6 @@ a{color:var(--gold)}
 @media(max-width:600px){.brand span[role=img]{font-size:24px!important}.brand{flex:1 1 0;min-width:0}.top .cartnote{font-size:10px!important}.cartbtn{min-height:40px}.top .wrap{flex-wrap:nowrap;padding:10px 14px}.brand{font-size:14px;gap:6px}.brand svg{width:24px;height:30px}.city{display:none}.cartbtn{padding:0 10px}.cartnote{font-size:10.5px;max-width:none;white-space:nowrap}.top .wrap{gap:8px}.logo{flex-basis:120px;width:120px}}
 </style>
 <header class="top" id="top">
-<img class="snow2" src="img/yolka.webp" width="34" height="58" alt="" aria-hidden="true" decoding="async">
 <div class="wrap">
 <div class="brand"><span role="img" aria-label="Тризуб" style="font-size: 32px; line-height: 1; font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif">🔱</span><div>Дари моря <span>Berdyansk</span></div></div>
 <div class="cartbox">
@@ -781,8 +780,8 @@ renderGrid(); renderCart();
 <script>
 (() => { const ts = [...document.querySelectorAll('.tab')]; if (!ts.length) return; let last = -1;
   const go = () => { if (!document.hidden) { const pool = ts.map((t, i) => i).filter((i) => i !== last && ts[i].getAttribute('aria-selected') !== 'true'); if (pool.length) { const i = pool[(Math.random() * pool.length) | 0]; last = i; const t = ts[i]; t.classList.remove('glint'); void t.offsetWidth; t.classList.add('glint'); setTimeout(() => t.classList.remove('glint'), 1200); } }
-    setTimeout(go, 1800 + Math.random() * 2600); };
-  setTimeout(go, 2500); })();
+    setTimeout(go, 15000 + Math.random() * 10000); };
+  setTimeout(go, 8000); })();
 </script>
 </body>
 </html>
