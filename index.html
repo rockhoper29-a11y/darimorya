@@ -41,9 +41,9 @@ a{color:var(--gold)}
 .top .wrap{position:relative;z-index:1;padding:12px 20px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
 .brand{display:flex;align-items:center;gap:12px;font-family:'Unbounded',sans-serif;font-weight:700;font-size:20px;color:#fff}
 .brand span{color:#FFE2A8}
-.snowpeek{position:absolute;left:52px;bottom:0;width:31px;height:38px;overflow:hidden;pointer-events:none;z-index:0}
+.snowpeek{position:absolute;left:50%;margin-left:-28px;bottom:0;width:57px;height:70px;overflow:hidden;pointer-events:none;z-index:0}
 .snowpeek>div{transform:translateY(100%);animation:peek 34s ease-in-out 2.6s infinite}
-.snowpeek img{display:block;width:31px;height:38px;transform-origin:50% 100%;animation:wob 34s ease-in-out 2.6s infinite}
+.snowpeek img{display:block;width:57px;height:70px;transform-origin:50% 100%;animation:wob 34s ease-in-out 2.6s infinite}
 @keyframes wob{0%,3%{transform:rotate(0)}5%{transform:rotate(-6deg)}7%{transform:rotate(5deg)}9%{transform:rotate(-6deg)}11%{transform:rotate(5deg)}13%,100%{transform:rotate(0)}}
 .snowpeek .arm{transform-origin:27px 24px;animation:wave 34s linear 2.6s infinite}
 @keyframes peek{0%{transform:translateY(100%)}2.5%{transform:translateY(8%)}3.2%{transform:translateY(12%)}14%{transform:translateY(12%)}17%{transform:translateY(100%)}100%{transform:translateY(100%)}}
@@ -57,7 +57,7 @@ a{color:var(--gold)}
 @media(max-width:600px){.brand span[role=img]{font-size:24px!important}.brand{flex:1 1 0;min-width:0}.top .cartnote{font-size:10px!important}.cartbtn{min-height:40px}.top .wrap{flex-wrap:nowrap;padding:10px 14px}.brand{font-size:14px;gap:6px}.brand svg{width:24px;height:30px}.city{display:none}.cartbtn{padding:0 10px}.cartnote{font-size:10.5px;max-width:none;white-space:nowrap}.top .wrap{gap:8px}.logo{flex-basis:120px;width:120px}}
 </style>
 <header class="top" id="top">
-<div class="snowpeek" aria-hidden="true"><div><img src="img/snowman.webp" width="31" height="38" alt="" decoding="async"></div></div>
+<div class="snowpeek" aria-hidden="true"><div><img src="img/snowman.webp" width="57" height="70" alt="" decoding="async"></div></div>
 <div class="wrap">
 <div class="brand"><span role="img" aria-label="Тризуб" style="font-size: 32px; line-height: 1; font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif">🔱</span><div>Дари моря <span>Berdyansk</span></div></div>
 <div class="cartbox">
@@ -617,10 +617,10 @@ renderGrid(); renderCart();
     if (sl) {
       const r = sl.getBoundingClientRect();
       if (r.right > -20 && r.left < W + 20 && r.bottom > 0 && r.top < H) {
-        acc += dt * 70;
+        acc += dt * 22;
         cacc += dt * 16;
         while (cacc >= 1) { cacc -= 1; conf.push({ x: r.left + r.width * 0.186 + (Math.random() - 0.5) * 6, y: r.top + r.height * 0.06 + scrollY, vx: -10 - Math.random() * 22, vy: -14 - Math.random() * 16, rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 12, w: 2 + Math.random() * 2.2, h: 1.2 + Math.random() * 1.4, c: CC[(Math.random() * CC.length) | 0], life: 0, max: 1.2 + Math.random() * 0.8, fl: Math.random() * 6.28 }); }
-        while (acc >= 1) { acc -= 1; gold.push({ x: r.left + 6 + Math.random() * 10, y: r.bottom - 6 - Math.random() * 8 + scrollY, vx: -4 - Math.random() * 8, vy: -2 + Math.random() * 6, life: 0, max: 0.9 + Math.random() * 0.9, r: 0.6 + Math.random() * 1.4, tw: Math.random() * 6.28 }); }
+        while (acc >= 1) { acc -= 1; gold.push({ x: r.left + 4 + Math.random() * 14, y: r.bottom - 4 - Math.random() * 14 + scrollY + (Math.random() - 0.5) * 10, vx: -3 - Math.random() * 6, vy: -3 + Math.random() * 7, life: 0, max: 1.2 + Math.random() * 1.6, r: 0.35 + Math.random() * 0.8, tw: Math.random() * 6.28, st: Math.random() < 0.22 }); }
       }
     }
     if (conf.length) {
@@ -638,9 +638,10 @@ renderGrid(); renderCart();
         const g = gold[i]; g.life += dt; if (g.life > g.max) { gold.splice(i, 1); continue; }
         g.x += g.vx * dt; g.y += g.vy * dt; g.vy += 2 * dt; g.tw += dt * 14;
         const k = 1 - g.life / g.max, y = g.y - scrollY, a = k * (0.55 + 0.45 * Math.sin(g.tw));
-        const gr = ctx.createRadialGradient(g.x, y, 0, g.x, y, g.r * 4);
-        gr.addColorStop(0, 'rgba(255,236,170,' + a + ')'); gr.addColorStop(0.35, 'rgba(247,197,72,' + a * 0.7 + ')'); gr.addColorStop(1, 'rgba(247,197,72,0)');
-        ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(g.x, y, g.r * 4, 0, 6.2832); ctx.fill();
+        ctx.globalAlpha = a; ctx.fillStyle = '#FFE7A3';
+        ctx.beginPath(); ctx.arc(g.x, y, g.r, 0, 6.2832); ctx.fill();
+        if (g.st) { const L = g.r * 4.5 * (0.6 + 0.4 * Math.sin(g.tw)); ctx.strokeStyle = '#FFF4CC'; ctx.lineWidth = 0.6; ctx.beginPath(); ctx.moveTo(g.x - L, y); ctx.lineTo(g.x + L, y); ctx.moveTo(g.x, y - L); ctx.lineTo(g.x, y + L); ctx.stroke(); }
+        ctx.globalAlpha = 1;
       }
       ctx.globalCompositeOperation = 'source-over';
       if (gold.length > 400) gold.splice(0, gold.length - 400);
