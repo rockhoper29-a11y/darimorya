@@ -180,6 +180,7 @@ a{color:var(--gold)}
 <button type="button" class="tab" role="tab" id="tabHow" aria-selected="false" aria-controls="pHow">Як це працює</button>
 <button type="button" class="tab" role="tab" id="tabRoz" aria-selected="false" aria-controls="pRoz">Як проходить роздача</button>
 <button type="button" class="tab" role="tab" id="tabNp" aria-selected="false" aria-controls="pNp"><img src="img/np.png" alt="" aria-hidden="true" style="width: 18px; height: 18px; object-fit: contain; margin-right: 8px; vertical-align: -3px">Нова Пошта</button>
+<button type="button" class="tab" role="tab" id="tabAb" aria-selected="false" aria-controls="pAb">Трошки про нас</button>
 <button type="button" class="tab" role="tab" id="tabSh" aria-selected="false" aria-controls="pSh"><span style="display:inline-flex;align-items:center;gap:8px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"></path><path d="M12 3v12"></path><path d="M7 8l5-5 5 5"></path></svg>Поділитися з друзями</span></button>
 </div>
 <div class="panel" role="tabpanel" id="pHow" hidden>
@@ -193,6 +194,18 @@ a{color:var(--gold)}
 <li>Після завершення запису закриваю групу від спаму та небажаної реклами. Попереджаю заздалегідь: рекламу й спам видаляю безповоротно — тримаємо групу в чистоті та порядку.</li>
 <li>Далі починаємо підготовку. У суботу я додатково оголошую всю інформацію про роздачу, а в неділю роздаємо все за один день!</li>
 </ol>
+</div>
+</div>
+<div class="panel" role="tabpanel" id="pAb" hidden>
+<div class="in">
+<h2>Трошки про нас</h2>
+<img class="abimg" src="img/pronas.jpg" alt="Антон біля напису «Я люблю Бердянськ»" loading="lazy">
+<p>Наше виробництво засноване в моєму рідному сонячному місті — Бердянську. З 2014 року ми радували гостей, які приїжджали на тепле море, свіжими та смачними морськими делікатесами.</p>
+<p>Коли я переїхав до Києва, то зрозумів, що тут багато хто навіть не знає, що таке азовська креветка, камбала чи піленгас. Власне, з креветки все й почалося. Мама — справжній шеф-кухар — варила її за особливим рецептом під кожного клієнта. З кожною роздачею росли замовлення, а разом із ними й сумки зі свіжою креветкою, яку ми відправляли першою передачею о 6-й ранку. Столиця, м'яко кажучи, була в шоці 🙂 Потім були смажені бички — так я почав знайомити киян із нашим південним Приазов'ям.</p>
+<p>Зараз Бердянськ в окупації. Мої батьки залишилися там, зв'язку з ними немає. Частину виробництва ми перенесли до Запоріжжя.</p>
+<p>Окрім наших домашніх позицій, за роки роботи я знайшов і перевірив продукцію з Індії, Норвегії, Чилі, Гренландії, Бангладеш, Багамських островів, Японії, США, Домініканської Республіки, країн Карибського басейну та інших. Уся продукція має необхідні документи й сертифікати якості. Наша мета — запропонувати вам максимально якісні морепродукти за доступною ціною.</p>
+<p>Тож якщо матимете нагоду щось у нас скуштувати — повірте, ви будете приємно здивовані!</p>
+<p class="absign">З повагою, Антон</p>
 </div>
 </div>
 <div class="panel" role="tabpanel" id="pSh" hidden>
@@ -242,6 +255,8 @@ a{color:var(--gold)}
 .bar legend{float:left;margin-right:6px;font-weight:700;color:var(--lite)}
 .bar label{display:inline-flex;align-items:center;gap:8px;min-height:40px;cursor:pointer;font-size:15px}
 .bar input{width:20px;height:20px;accent-color:var(--sea)}
+.abimg{flex:none!important;display:block;width:100%!important;max-width:560px;height:auto!important;min-height:0!important;max-height:none!important;object-fit:contain!important;float:none!important;border-radius:14px;margin:4px 0 16px;border:1px solid var(--line)}
+.absign{font-weight:700;color:var(--ink);font-style:italic}
 .find{flex:1 1 100%;position:relative;display:flex;align-items:center}
 .find .fi{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--lite);display:flex;pointer-events:none}
 .find input{width:100%;min-height:50px;padding:0 48px 0 46px;border-radius:12px;border:2px solid #4FB3CC;background:var(--deep);color:var(--ink);font:inherit;font-size:16px}
@@ -591,7 +606,7 @@ $('copyOrder').addEventListener('click', async () => { const ok = await copy(ord
 $('phoneBtn').addEventListener('click', () => { const o = $('pmenu').classList.toggle('open'); $('phoneBtn').setAttribute('aria-expanded', o); });
 $('copyNum').addEventListener('click', async () => { const ok = await copy('+380956406563'); $('copyHint').textContent = ok ? 'Номер +380 95 640 65 63 скопійовано — вставте його в нові контакти й підпишіть, як вам зручно.' : 'Номер: +380 95 640 65 63 — додайте його в контакти й підпишіть, як вам зручно.'; });
 document.addEventListener('click', (e) => { if (!e.target.closest('.phone')) $('pmenu').classList.remove('open'); });
-const tabs = [['tabHow', 'pHow'], ['tabRoz', 'pRoz'], ['tabNp', 'pNp'], ['tabSh', 'pSh']];
+const tabs = [['tabHow', 'pHow'], ['tabRoz', 'pRoz'], ['tabNp', 'pNp'], ['tabAb', 'pAb'], ['tabSh', 'pSh']];
 tabs.forEach(([t, p]) => $(t).addEventListener('click', () => {
   const was = $(t).getAttribute('aria-selected') === 'true';
   tabs.forEach(([t2, p2]) => { $(t2).setAttribute('aria-selected', 'false'); $(p2).hidden = true; });
