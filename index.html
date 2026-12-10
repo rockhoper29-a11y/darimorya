@@ -38,6 +38,7 @@ a{color:var(--gold)}
 
 <style>
 .top{position:sticky;top:0;z-index:20;background:var(--sea);border-bottom:1px solid var(--line)}
+.top::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:100vh;background:var(--sea);pointer-events:none}
 .top .wrap{position:relative;z-index:1;padding:12px 20px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
 .brand{display:flex;align-items:center;gap:12px;font-family:'Unbounded',sans-serif;font-weight:700;font-size:20px;color:#fff}
 .brand span{color:#FFE2A8}
@@ -65,12 +66,11 @@ a{color:var(--gold)}
 @media(max-width:600px){.brand span[role=img]{font-size:24px!important}.brand{flex:1 1 0;min-width:0}.top .cartnote{font-size:10px!important}.cartbtn{min-height:40px}.top .wrap{flex-wrap:nowrap;padding:10px 14px}.brand{font-size:14px;gap:6px}.brand svg{width:24px;height:30px}.city{display:none}.cartbtn{padding:0 10px}.cartnote{font-size:10.5px;max-width:none;white-space:nowrap}.top .wrap{gap:8px}.logo{flex-basis:120px;width:120px}}
 </style>
 <header class="top" id="top">
-<img class="snow2" src="img/snowman2.webp" width="22" height="34" alt="" aria-hidden="true" decoding="async">
+<img class="snow2" src="img/snowman2.webp" width="31" height="48" alt="" aria-hidden="true" decoding="async">
 <div class="wrap">
 <div class="brand"><span role="img" aria-label="Тризуб" style="font-size: 32px; line-height: 1; font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif">🔱</span><div>Дари моря <span>Berdyansk</span></div></div>
 <div class="cartbox">
 <span class="city"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Київ</span>
-<button type="button" class="findbtn" id="findBtn" aria-label="Пошук товару"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg></button>
 <div><button type="button" class="cartbtn" id="cartBtn" aria-label="Кошик"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"></circle><circle cx="18" cy="20" r="1.5"></circle><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 2-1.6L22 7H6"></path></svg>Кошик<b id="cartCount">0</b></button><span class="cartnote" id="cartNote">Роздача — 20 грудня (нд)<br>Запис — з 12 грудня (сб)</span></div>
 </div>
 </div>
@@ -92,7 +92,7 @@ a{color:var(--gold)}
 @keyframes fly{0%{transform:translateX(-200px)}40%{transform:translateX(calc(100vw + 20px))}100%{transform:translateX(calc(100vw + 20px))}}
 @keyframes bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(5px) rotate(1deg)}}
 @keyframes gal{from{transform:translateY(0)}to{transform:translateY(-3px)}}
-.hx{position:absolute;top:10px;right:14px;z-index:3;display:flex;align-items:center;gap:8px}
+.hx{position:absolute;top:10px;right:14px;z-index:3;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
 .mu{position:relative}
 .mubtn{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:rgba(21,58,69,.85);font-size:17px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
 .mubtn.on{border-color:#F7C548;box-shadow:0 0 0 3px rgba(247,197,72,.2)}
@@ -126,14 +126,14 @@ a{color:var(--gold)}
 .msgr a{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 16px;border-radius:12px;color:#fff;text-decoration:none;font-weight:700;font-size:15px}
 .logo{flex:0 0 190px;width:190px;height:auto;display:block}
 .lrow{display:flex;align-items:flex-end;gap:8px;flex:0 0 auto}
-.snow2{position:absolute;left:12px;bottom:1px;z-index:0;pointer-events:none;width:auto;height:34px;display:block;filter:drop-shadow(0 6px 10px rgba(0,0,0,.4));transform-origin:50% 100%;animation:sway 5s ease-in-out infinite}
+.snow2{position:absolute;left:46%;bottom:1px;z-index:0;pointer-events:none;width:auto;height:48px;display:block;filter:drop-shadow(0 6px 10px rgba(0,0,0,.4));transform-origin:50% 100%;animation:sway 5s ease-in-out infinite}
 @keyframes sway{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(1.5deg)}}
-@media(max-width:600px){.logo{flex-basis:120px;width:120px}.snow2{height:30px;left:10px}}
+@media(max-width:600px){.logo{flex-basis:120px;width:120px}.snow2{height:44px}}
 </style>
 <section class="hero">
 <div class="sleigh" aria-hidden="true"><div class="sl"><img src="img/sani2.webp" width="180" height="41" alt="" decoding="async"><i class="lamp" style="left:6.06%;top:65.08%"></i><i class="gl" style="left:35.51%;top:50.41%;animation-delay:1.37s"></i><i class="gl" style="left:36.72%;top:50.62%;animation-delay:2.74s"></i><i class="gl" style="left:36.11%;top:57.23%;animation-delay:1.11s"></i><i class="gl" style="left:36.25%;top:62.40%;animation-delay:2.48s"></i><i class="gl" style="left:39.56%;top:62.19%;animation-delay:0.85s"></i><i class="gl" style="left:54.47%;top:50.41%;animation-delay:2.22s"></i><i class="gl" style="left:55.68%;top:50.62%;animation-delay:0.59s"></i><i class="gl" style="left:55.08%;top:57.23%;animation-delay:1.96s"></i><i class="gl" style="left:55.22%;top:62.40%;animation-delay:0.33s"></i><i class="gl" style="left:58.53%;top:62.19%;animation-delay:1.70s"></i><i class="gl" style="left:73.72%;top:50.41%;animation-delay:0.07s"></i><i class="gl" style="left:74.93%;top:50.62%;animation-delay:1.44s"></i><i class="gl" style="left:74.32%;top:57.23%;animation-delay:2.81s"></i><i class="gl" style="left:74.46%;top:62.40%;animation-delay:1.18s"></i><i class="gl" style="left:77.77%;top:62.19%;animation-delay:2.55s"></i><i class="gl" style="left:92.64%;top:50.41%;animation-delay:0.92s"></i><i class="gl" style="left:93.85%;top:50.62%;animation-delay:2.29s"></i><i class="gl" style="left:93.24%;top:57.23%;animation-delay:0.66s"></i><i class="gl" style="left:93.38%;top:62.40%;animation-delay:2.03s"></i><i class="gl" style="left:96.69%;top:62.19%;animation-delay:0.40s"></i></div>
 </div>
-<div class="hx"><div class="mu"><button type="button" class="mubtn" id="muBtn" aria-label="Увімкнути новорічне радіо">🔊</button><div class="muhint" id="muHint" hidden></div></div><div class="wx" id="wx" hidden role="status" aria-label=""></div></div>
+<div class="hx"><div class="wx" id="wx" hidden role="status" aria-label=""></div><div class="mu"><button type="button" class="mubtn" id="muBtn" aria-label="Увімкнути новорічне радіо">🔊</button><div class="muhint" id="muHint" hidden></div></div></div>
 <div class="wrap">
 <div class="lrow"><img class="logo" src="img/logo.png" alt="Значок Only the best from Berdyansk"></div>
 <div class="txt">
@@ -562,7 +562,6 @@ $('grid').addEventListener('click', (e) => {
 $('q').addEventListener('input', () => { qStr = $('q').value; $('qX').hidden = !qStr; renderGrid(); });
 $('q').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); $('q').blur(); const g = $('grid'); window.scrollTo({ top: g.getBoundingClientRect().top + window.scrollY - $('top').offsetHeight - 12, behavior: 'smooth' }); } });
 $('qX').addEventListener('click', () => { $('q').value = ''; qStr = ''; $('qX').hidden = true; renderGrid(); $('q').focus(); });
-$('findBtn').addEventListener('click', () => { const f = document.querySelector('.find'); window.scrollTo({ top: f.getBoundingClientRect().top + window.scrollY - $('top').offsetHeight - 12, behavior: 'smooth' }); setTimeout(() => $('q').focus({ preventScroll: true }), 350); });
 document.querySelectorAll('.bar input[data-cat]').forEach((cb) => cb.addEventListener('change', () => { cb.checked ? cats.add(cb.dataset.cat) : cats.delete(cb.dataset.cat); renderGrid(); }));
 $('viewBtn').addEventListener('click', () => { const big = $('grid').classList.toggle('big'); $('viewBtn').setAttribute('aria-pressed', big); $('viewBtn').querySelector('span').textContent = big ? 'Вид: дрібніше' : 'Вид: крупніше'; });
 $('qCancel').addEventListener('click', closeQty);
@@ -716,7 +715,7 @@ renderGrid(); renderCart();
 <script>
 (() => {
   const ST = [
-    { n: 'Christmas Lounge', u: ['https://ice1.somafm.com/christmas-128-mp3', 'https://ice4.somafm.com/christmas-128-mp3', 'https://ice6.somafm.com/christmas-128-aac'] },
+    { n: 'Christmas Lounge', u: ['https://ice1.somafm.com/christmas-128-aac', 'https://ice1.somafm.com/christmas-128-mp3', 'https://ice4.somafm.com/christmas-128-mp3'] },
     { n: "Jolly Ol' Soul", u: ['https://ice1.somafm.com/jollysoul-128-mp3', 'https://ice4.somafm.com/jollysoul-128-mp3', 'https://ice6.somafm.com/jollysoul-128-aac'] }
   ];
   const btn = document.getElementById('muBtn'), hint = document.getElementById('muHint');
@@ -737,6 +736,7 @@ renderGrid(); renderCart();
     const p = au.play();
     if (p && p.catch) p.catch((e) => { if (e && e.name === 'NotAllowedError') { on = false; paint(); showHint('Натисніть 🔊 ще раз', 4000); } else fail(e && e.name || 'помилка'); });
   }
+  au.addEventListener('canplay', () => { if (on && au.paused) { const p = au.play(); if (p && p.catch) p.catch(() => {}); } });
   au.addEventListener('playing', () => { tries = 0; clearTimeout(okT); if (on) showHint('📻 ' + ST[si].n + ' · SomaFM', 4000); });
   au.addEventListener('error', () => fail('код ' + (au.error ? au.error.code : '?')));
   btn.addEventListener('click', () => {
@@ -751,9 +751,9 @@ renderGrid(); renderCart();
 })();
 </script>
 <script>
-(() => { const sn = document.querySelector('.snow2'), br = document.querySelector('.brand'), tp = document.getElementById('top'); if (!sn || !br || !tp) return;
-  const place = () => { sn.style.left = Math.max(6, br.getBoundingClientRect().left - tp.getBoundingClientRect().left - 4) + 'px'; };
-  place(); addEventListener('resize', place); })();
+(() => { const sn = document.querySelector('.snow2'), br = document.querySelector('.brand'), cb = document.getElementById('cartBtn'), tp = document.getElementById('top'); if (!sn || !br || !cb || !tp) return;
+  const place = () => { const t = tp.getBoundingClientRect(), r = br.lastElementChild ? br.lastElementChild.getBoundingClientRect().right : br.getBoundingClientRect().right, c = cb.getBoundingClientRect().left; const w = sn.offsetWidth || 30; let pos = r + 12; if (pos + w > c - 4) pos = Math.max(r + 2, c - w - 4); sn.style.left = (pos - t.left) + 'px'; };
+  place(); addEventListener('resize', place); if (document.fonts && document.fonts.ready) document.fonts.ready.then(place); sn.addEventListener('load', place); })();
 </script>
 </body>
 </html>
