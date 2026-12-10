@@ -78,12 +78,12 @@ a{color:var(--gold)}
 </header>
 
 <style>
-.hero{padding:60px 20px 36px;position:relative;overflow:hidden}
-.sleigh{position:absolute;top:2px;left:0;width:170px;height:50px;pointer-events:none;transform:translateX(-190px);animation:fly 34s linear 3s infinite;will-change:transform}
-.sleigh svg{display:block;animation:bob 2.4s ease-in-out infinite}
+.hero{padding:84px 20px 36px;position:relative;overflow:hidden}
+.sleigh{position:absolute;top:4px;left:0;width:220px;height:73px;pointer-events:none;transform:translateX(-240px);animation:fly 34s linear 3s infinite;will-change:transform}
+.sleigh img{display:block;width:220px;height:auto;animation:bob 2.4s ease-in-out infinite;filter:drop-shadow(0 4px 8px rgba(0,0,0,.35))}
 .sleigh .d1{animation:gal .5s ease-in-out infinite alternate}
 .sleigh .d2{animation:gal .5s ease-in-out .25s infinite alternate}
-@keyframes fly{0%{transform:translateX(-190px)}40%{transform:translateX(calc(100vw + 20px))}100%{transform:translateX(calc(100vw + 20px))}}
+@keyframes fly{0%{transform:translateX(-240px)}40%{transform:translateX(calc(100vw + 20px))}100%{transform:translateX(calc(100vw + 20px))}}
 @keyframes bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(5px) rotate(1deg)}}
 @keyframes gal{from{transform:translateY(0)}to{transform:translateY(-3px)}}
 .wx{position:absolute;top:10px;right:14px;z-index:2;display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 7px;border-radius:999px;background:rgba(21,58,69,.85);border:1px solid var(--line);color:var(--ink);font-size:14px;font-weight:700;line-height:1}
@@ -110,57 +110,7 @@ a{color:var(--gold)}
 @media(max-width:600px){.logo{flex-basis:120px;width:120px}}
 </style>
 <section class="hero">
-<div class="sleigh" aria-hidden="true"><svg viewBox="0 0 340 100" width="170" height="50" aria-hidden="true" focusable="false">
-<defs>
-<linearGradient id="dg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C98B55"/><stop offset="1" stop-color="#94603A"/></linearGradient>
-<linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E23B3B"/><stop offset="1" stop-color="#A5161C"/></linearGradient>
-<g id="deer">
-    <g stroke="#E8CFA0" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M47 13 Q45 4 40 -2 M44.5 6 L38.5 5 M42.5 1.5 L44 -4"/>
-    <path d="M51 12 Q53 3 59 -2 M53.5 5 L59.5 5.5 M56 0.5 L55 -5"/>
-  </g>
-    <path class="lb" d="M9 38 L4 48 L1 54" stroke="#7E4F2C" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-  <path class="lf" d="M34 39 L40 47 L46 50" stroke="#7E4F2C" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M3 27 q-5 -2 -4 -6 q4 1 6 4z" fill="#F3E6CF"/>
-    <path d="M4 28 Q4 20 14 19 L34 19 Q42 19 45 16 L46 26 Q44 35 36 37 L12 38 Q4 37 4 28z" fill="url(#dg)"/>
-  <path d="M12 36 Q24 39 36 36 Q30 32 22 32 Q15 32 12 36z" fill="#E9D3AE" opacity=".9"/>
-    <path d="M13 36 L8 46 L3 50" stroke="#A86D40" stroke-width="4.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M36 35 L44 42 L51 42" stroke="#A86D40" stroke-width="4.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M38 22 Q42 12 46 10 Q51 8 54 11 L62 15 Q65 17 62 19 L54 19 Q50 20 48 26 Z" fill="url(#dg)"/>
-  <path d="M44 11 l-3 -4 l5 2z" fill="#7A4A26"/>
-  <circle cx="53" cy="13" r="1.3" fill="#1B1B1B"/>
-  <circle cx="63" cy="17" r="1.6" fill="#2A1A10"/>
-    <path d="M40 19 Q44 25 49 24" stroke="#C8262C" stroke-width="3" fill="none" stroke-linecap="round"/>
-  <circle cx="45" cy="25.5" r="2.2" fill="#F7C548" stroke="#B8891F" stroke-width=".6"/>
-</g>
-</defs>
-<path d="M117 49 Q160 47 205 55 M205 55 Q242 47 277 49" stroke="#F2B65A" stroke-width="1.6" fill="none"/>
-<g class="d2"><use href="#deer" x="160" y="30"/></g>
-<g class="d1"><use href="#deer" x="232" y="24"/></g>
-<path d="M8 80 Q6 92 22 92 L118 92 Q134 92 136 78" stroke="#F2B65A" stroke-width="3.4" fill="none" stroke-linecap="round"/>
-<path d="M130 80 q10 -2 8 -12 q-2 -6 -8 -4" stroke="#F2B65A" stroke-width="3.4" fill="none" stroke-linecap="round"/>
-<path d="M30 80 v12 M110 80 v12" stroke="#F2B65A" stroke-width="2.6"/>
-<path d="M12 56 Q10 82 30 82 L112 82 Q128 82 130 66 L132 56 Q118 66 100 64 L40 62 Q24 60 12 56z" fill="url(#sg)"/>
-<path d="M12 56 Q24 60 40 62 L100 64 Q118 66 132 56" stroke="#F7C548" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-<path d="M44 72 q6 -6 12 0 q6 6 12 0 q6 -6 12 0" stroke="#F7C548" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-<path d="M22 58 Q14 40 26 30 Q36 24 44 32 Q52 44 44 60z" fill="#8B5A2B"/>
-<path d="M28 30 q4 -6 10 -2" stroke="#5E3A17" stroke-width="2" fill="none"/>
-<rect x="30" y="38" width="10" height="9" rx="1.5" fill="#2E9B5B"/><path d="M35 38 v9 M30 42.5 h10" stroke="#F7C548" stroke-width="1.4"/>
-<path d="M58 62 Q54 38 70 34 Q86 31 92 46 L96 62z" fill="url(#sg)"/>
-<path d="M74 34 v28" stroke="#fff" stroke-width="3"/>
-<rect x="56" y="58" width="42" height="5" rx="2.5" fill="#1D1D1D"/><rect x="73" y="57.5" width="6" height="6" rx="1" fill="#F7C548"/>
-<path d="M86 44 Q100 44 112 48" stroke="#D7262B" stroke-width="7" fill="none" stroke-linecap="round"/>
-<circle cx="116" cy="49" r="4" fill="#fff"/><circle cx="119" cy="50" r="3.2" fill="#1D1D1D"/>
-<circle cx="76" cy="24" r="9" fill="#F6CBA8"/>
-<path d="M66 24 Q66 40 76 42 Q86 40 86 24 Q81 30 76 30 Q71 30 66 24z" fill="#fff"/>
-<path d="M71 27 q5 3 10 0" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
-<circle cx="80" cy="25" r="2" fill="#F2A08A"/>
-<circle cx="78.5" cy="21.5" r="1.1" fill="#222"/>
-<path d="M66 19 Q66 6 80 7 Q90 8 94 18 L98 22" stroke="#D7262B" stroke-width="0" fill="#D7262B"/>
-<path d="M67 18 Q68 8 80 8 Q91 9 95 20 Q88 14 80 15 Q72 15 67 18z" fill="url(#sg)"/>
-<circle cx="97" cy="21" r="3.4" fill="#fff"/>
-<rect x="65" y="16" width="22" height="5" rx="2.5" fill="#fff"/>
-</svg>
+<div class="sleigh" aria-hidden="true"><img src="img/sani.webp" width="220" height="73" alt="" decoding="async">
 </div>
 <div class="wx" id="wx" hidden role="status" aria-label=""></div>
 <div class="wrap">
