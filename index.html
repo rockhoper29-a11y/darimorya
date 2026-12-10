@@ -315,6 +315,9 @@ footer p{margin:0 0 10px;font-size:17px;color:var(--mute)}
 .zoom img{max-width:100%;max-height:100%;min-height:0;width:auto;height:auto;object-fit:contain;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
 .zoom .zx{position:absolute;top:12px;right:12px;width:48px;height:48px;border-radius:50%;border:1px solid #4FB3CC;background:#153A45;color:#EAF0F2;font-size:22px;cursor:pointer}
 .zoom .zc{position:absolute;left:0;right:0;bottom:14px;text-align:center;color:#EAF0F2;font-weight:700;font-size:15px;padding:0 60px}
+html,body,button,a,label,input,.step,.dlg,.ov{touch-action:manipulation}
+input,select,textarea{font-size:16px!important}
+.zoom{touch-action:none}
 </style>
 <div class="zoom" id="zoomOv" role="dialog" aria-modal="true" aria-label="Фото товару"><button type="button" class="zx" id="zoomX" aria-label="Закрити фото">✕</button><img id="zoomImg" src="" alt=""><div class="zc" id="zoomCap"></div></div>
 <div class="ov" id="qtyOv">
