@@ -78,12 +78,12 @@ a{color:var(--gold)}
 </header>
 
 <style>
-.hero{padding:84px 20px 36px;position:relative;overflow:hidden}
-.sleigh{position:absolute;top:4px;left:0;width:220px;height:73px;pointer-events:none;transform:translateX(-240px);animation:fly 34s linear 3s infinite;will-change:transform}
-.sleigh img{display:block;width:220px;height:auto;animation:bob 2.4s ease-in-out infinite;filter:drop-shadow(0 4px 8px rgba(0,0,0,.35))}
+.hero{padding:68px 20px 36px;position:relative;overflow:hidden}
+.sleigh{position:absolute;top:6px;left:0;width:160px;height:53px;pointer-events:none;transform:translateX(-180px);animation:fly 34s linear 3s infinite;will-change:transform}
+.sleigh img{display:block;width:160px;height:auto;animation:bob 2.4s ease-in-out infinite;filter:drop-shadow(0 4px 8px rgba(0,0,0,.35))}
 .sleigh .d1{animation:gal .5s ease-in-out infinite alternate}
 .sleigh .d2{animation:gal .5s ease-in-out .25s infinite alternate}
-@keyframes fly{0%{transform:translateX(-240px)}40%{transform:translateX(calc(100vw + 20px))}100%{transform:translateX(calc(100vw + 20px))}}
+@keyframes fly{0%{transform:translateX(-180px)}40%{transform:translateX(calc(100vw + 20px))}100%{transform:translateX(calc(100vw + 20px))}}
 @keyframes bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(5px) rotate(1deg)}}
 @keyframes gal{from{transform:translateY(0)}to{transform:translateY(-3px)}}
 .wx{position:absolute;top:10px;right:14px;z-index:2;display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 7px;border-radius:999px;background:rgba(21,58,69,.85);border:1px solid var(--line);color:var(--ink);font-size:14px;font-weight:700;line-height:1}
@@ -110,7 +110,7 @@ a{color:var(--gold)}
 @media(max-width:600px){.logo{flex-basis:120px;width:120px}}
 </style>
 <section class="hero">
-<div class="sleigh" aria-hidden="true"><img src="img/sani.webp" width="220" height="73" alt="" decoding="async">
+<div class="sleigh" aria-hidden="true"><img src="img/sani.webp" width="160" height="53" alt="" decoding="async">
 </div>
 <div class="wx" id="wx" hidden role="status" aria-label=""></div>
 <div class="wrap">
@@ -594,7 +594,8 @@ renderGrid(); renderCart();
   const cv = document.getElementById('snow');
   if (!cv || !cv.getContext) return;
   const ctx = cv.getContext('2d');
-  let W = 0, H = 0, dpr = 1, flakes = [];
+  let W = 0, H = 0, dpr = 1, flakes = [], gold = [], acc = 0;
+  const sl = document.querySelector('.sleigh img');
   const N = () => Math.round(Math.min(70, Math.max(28, W * H / 9000)));
   const mk = (top) => { const z = Math.pow(Math.random(), 1.7); return { x: Math.random() * W, y: top ? -4 : Math.random() * H, r: 0.6 + z * 1.7, vy: 14 + z * 30 + Math.random() * 8, vx: (Math.random() - 0.5) * 6, sw: Math.random() * 6.28, sws: 0.4 + Math.random() * 0.8, swa: 2 + Math.random() * 6, a: 0.45 + z * 0.5 }; };
   function size() { dpr = Math.min(3, window.devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); const n = N(); while (flakes.length < n) flakes.push(mk(false)); flakes.length = n; }
@@ -614,6 +615,26 @@ renderGrid(); renderCart();
       ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.2832); ctx.fill();
     }
     ctx.globalAlpha = 1;
+    if (sl) {
+      const r = sl.getBoundingClientRect();
+      if (r.right > -20 && r.left < W + 20 && r.bottom > 0 && r.top < H) {
+        acc += dt * 70;
+        while (acc >= 1) { acc -= 1; gold.push({ x: r.left + 6 + Math.random() * 10, y: r.bottom - 6 - Math.random() * 8 + scrollY, vx: -4 - Math.random() * 8, vy: -2 + Math.random() * 6, life: 0, max: 0.9 + Math.random() * 0.9, r: 0.6 + Math.random() * 1.4, tw: Math.random() * 6.28 }); }
+      }
+    }
+    if (gold.length) {
+      ctx.globalCompositeOperation = 'lighter';
+      for (let i = gold.length - 1; i >= 0; i--) {
+        const g = gold[i]; g.life += dt; if (g.life > g.max) { gold.splice(i, 1); continue; }
+        g.x += g.vx * dt; g.y += g.vy * dt; g.vy += 2 * dt; g.tw += dt * 14;
+        const k = 1 - g.life / g.max, y = g.y - scrollY, a = k * (0.55 + 0.45 * Math.sin(g.tw));
+        const gr = ctx.createRadialGradient(g.x, y, 0, g.x, y, g.r * 4);
+        gr.addColorStop(0, 'rgba(255,236,170,' + a + ')'); gr.addColorStop(0.35, 'rgba(247,197,72,' + a * 0.7 + ')'); gr.addColorStop(1, 'rgba(247,197,72,0)');
+        ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(g.x, y, g.r * 4, 0, 6.2832); ctx.fill();
+      }
+      ctx.globalCompositeOperation = 'source-over';
+      if (gold.length > 400) gold.splice(0, gold.length - 400);
+    }
     requestAnimationFrame(tick);
   }
   requestAnimationFrame(tick);
