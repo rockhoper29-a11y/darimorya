@@ -870,39 +870,41 @@ renderGrid(); renderCart();
 <script>
 (() => {
   const ST = [
+    { n: 'Magic Christmas', u: ['https://stream.laut.fm/magic-christmas'] },
     { n: 'Christmas Hits', u: ['https://stream.antenne.de/weihnachts-hits'] },
     { n: 'The Christmas Channel', u: ['https://christmas-high.rautemusik.fm/', 'https://rautemusik.stream43.radiohost.de/christmas'] },
     { n: 'bigFM Xmas', u: ['https://stream.bigfm.de/xmas/mp3-128/', 'https://streams.bigfm.de/bigfm-xmas-128-mp3'] },
     { n: '181.FM Christmas Power', u: ['https://listen.181fm.com/181-xpower_128k.mp3'] },
-    { n: '181.FM Christmas Mix', u: ['https://listen.181fm.com/181-xmix_128k.mp3'] },
-    { n: 'Magic Christmas', u: ['https://stream.laut.fm/magic-christmas'] }
+    { n: '181.FM Christmas Mix', u: ['https://listen.181fm.com/181-xmix_128k.mp3'] }
   ];
   const btn = document.getElementById('muBtn'), hint = document.getElementById('muHint');
   if (!btn) return;
   const au = document.createElement('audio'); au.setAttribute('playsinline', ''); au.preload = 'none'; au.volume = 0.5; au.style.display = 'none'; document.body.appendChild(au);
-  let on = false, si = 0, ui = 0, tries = 0, hintT = null, okT = null;
+  let on = false, si = 0, ui = 0, tries = 0, hintT = null, okT = null, unlocked = false, gen = 0;
+  const SILENT = 'data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YSADAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==';
+  const unlock = () => { if (unlocked) return Promise.resolve(); au.src = SILENT; let p; try { p = au.play(); } catch (e) { p = null; } return (p && p.then ? p : Promise.resolve()).then(() => { unlocked = true; }, () => { unlocked = true; }); };
   const showHint = (t, ms) => { hint.textContent = t; hint.hidden = false; clearTimeout(hintT); if (ms !== 0) hintT = setTimeout(() => { hint.hidden = true; }, ms || 4500); };
   const nx = document.getElementById('muNext');
   const paint = () => { if (nx) nx.hidden = !on; btn.classList.toggle('on', on); btn.setAttribute('aria-label', on ? 'Вимкнути новорічне радіо' : 'Увімкнути новорічне радіо'); };
   function fail(why) {
     if (!on) return;
-    if (++tries >= 6) { on = false; paint(); au.pause(); showHint('Радіо зараз недоступне 😔 (' + why + ')', 6000); return; }
+    if (++tries >= ST.reduce((a, s) => a + s.u.length, 0)) { on = false; paint(); au.pause(); showHint('Радіо зараз недоступне 😔 (' + why + ')', 6000); return; }
     ui++; if (ui >= ST[si].u.length) { ui = 0; si = (si + 1) % ST.length; } play();
   }
   function play() {
     const st = ST[si]; au.src = st.u[ui % st.u.length]; au.load();
     showHint('📻 Підключаю радіо…', 0);
-    clearTimeout(okT); okT = setTimeout(() => { if (on && au.paused) fail('таймаут'); }, 6000);
-    const p = au.play();
-    if (p && p.catch) p.catch((e) => { if (e && e.name === 'NotAllowedError') { on = false; paint(); showHint('Натисніть 🔊 ще раз', 4000); } else fail(e && e.name || 'помилка'); });
+    clearTimeout(okT); okT = setTimeout(() => { if (on && au.paused) fail('таймаут'); }, 8000);
+    const my = ++gen, p = au.play();
+    if (p && p.catch) p.catch((e) => { if (my !== gen || !on || (e && e.name === 'AbortError')) return; if (e && e.name === 'NotAllowedError') { on = false; paint(); showHint('Натисніть 🔊 ще раз', 4000); } else fail(e && e.name || 'помилка'); });
   }
   au.addEventListener('canplay', () => { if (on && au.paused) { const p = au.play(); if (p && p.catch) p.catch(() => {}); } });
   au.addEventListener('playing', () => { tries = 0; clearTimeout(okT); if (on) showHint('📻 Новорічне радіо · ' + ST[si].n, 4000); });
-  au.addEventListener('error', () => fail('код ' + (au.error ? au.error.code : '?')));
+  au.addEventListener('error', () => { if (au.src.startsWith('data:')) return; fail('код ' + (au.error ? au.error.code : '?')); });
   if (nx) nx.addEventListener('click', () => { if (!on) return; tries = 0; ui = 0; si = (si + 1) % ST.length; play(); });
   btn.addEventListener('click', () => {
     on = !on; paint();
-    if (on) { tries = 0; ui = 0; play(); try { localStorage.setItem('dm_mu_seen', '1'); } catch (e) {} setTimeout(() => { if (on && !au.paused) showHint('🔊 Натисніть, щоб вимкнути звук', 5000); }, 12000); }
+    if (on) { tries = 0; ui = 0; if (unlocked) play(); else { showHint('📻 Підключаю радіо…', 0); unlock().then(() => { if (on) play(); }); } try { localStorage.setItem('dm_mu_seen', '1'); } catch (e) {} setTimeout(() => { if (on && !au.paused) showHint('🔊 Натисніть, щоб вимкнути звук', 5000); }, 12000); }
     else { clearTimeout(okT); hint.hidden = true; au.pause(); au.removeAttribute('src'); au.load(); }
   });
   let seen = false; try { seen = !!localStorage.getItem('dm_mu_seen'); } catch (e) {}
@@ -967,7 +969,7 @@ renderGrid(); renderCart();
       b.style.left = (x0 + Math.sin(k * 9) * 26) + 'px'; b.style.top = (y0 + (yEnd - y0) * (k * k * 0.6 + k * 0.4)) + 'px'; b.style.transform = 'rotate(' + Math.sin(k * 7) * 25 + 'deg)'; requestAnimationFrame(step); };
     requestAnimationFrame(step);
     b.addEventListener('click', () => { falling = null; b.remove(); item = kind; LS('dm_item', kind); paintBadge();
-      toast(kind === 'shrimp' ? 'Є креветка! 🦐 Чекайте краба й киньте йому' : kind === 'cone' ? 'Шишка! 🌲 Може, краб таке любить?..' : 'Цукерка! 🍬 Може, краб любить солодке?..', 3600); });
+      toast(kind === 'shrimp' ? 'Є креветка! 🦐 Киньте крабу, як побачите' : kind === 'cone' ? 'Є шишка! 🌲 Киньте крабу, як побачите' : 'Є цукерка! 🍬 Киньте крабу, як побачите', 3600); });
     return true;
   }
   // логотип: кілька звичайних натискань — випадає шишка (обманка)
