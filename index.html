@@ -565,6 +565,14 @@ input,select,textarea{font-size:16px!important}
 .pd.p1 .blk{height:118px}.pd.p2 .blk{height:96px}.pd.p3 .blk{height:82px}
 .podcnt{display:inline-block;margin-top:12px;padding:6px 14px;border-radius:999px;background:rgba(247,197,72,.14);border:1px solid rgba(247,197,72,.45);font-size:14px;font-weight:700;color:#FFE08A}
 .podcnt b{font-size:16px;color:#fff}
+.tabsnow{position:absolute;z-index:3;width:40px;height:56px;padding:0;border:0;background:transparent;cursor:pointer;filter:drop-shadow(0 3px 5px rgba(0,0,0,.35));transform-origin:50% 100%}
+.tabsnow img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}
+.tabsnow.wig{animation:snwig .5s ease-in-out}
+@keyframes snwig{25%{transform:rotate(-12deg)}50%{transform:rotate(9deg)}75%{transform:rotate(-5deg)}}
+.snowfly{position:fixed;z-index:80;width:36px;height:36px;pointer-events:none;transition:left .6s cubic-bezier(.3,.6,.4,1),top .6s cubic-bezier(.4,-0.3,.6,1),transform .6s ease-in}
+.snowfly svg{width:100%;height:100%}
+.snowsplat{position:fixed;z-index:80;width:170px;height:170px;margin:-85px 0 0 -85px;pointer-events:none;border-radius:50%;background:radial-gradient(circle,#fff 0 30%,rgba(255,255,255,.9) 38%,rgba(230,243,250,.6) 52%,transparent 66%);animation:splat 1.5s ease-out forwards}
+@keyframes splat{0%{transform:scale(.3);opacity:1}15%{transform:scale(1.05)}70%{opacity:.9}100%{transform:scale(1.15) translateY(30px);opacity:0}}
 .cwin{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(3,14,18,.78)}
 .cwin .box{max-width:400px;width:100%;background:var(--card);border:2px solid #F7C548;border-radius:20px;padding:22px 20px;text-align:center;color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.6)}
 .cwin .box svg{width:110px;height:92px}
@@ -1073,7 +1081,9 @@ renderGrid(); renderCart();
   const CANDY = '<svg viewBox="0 0 48 30" aria-hidden="true" focusable="false"><path d="M14 15 L2 6 L5 15 L2 24z" fill="#F7C548" stroke="#B8891F" stroke-width="1.2"/><path d="M34 15 L46 6 L43 15 L46 24z" fill="#F7C548" stroke="#B8891F" stroke-width="1.2"/><ellipse cx="24" cy="15" rx="12" ry="10" fill="#E5383B" stroke="#A4161A" stroke-width="1.2"/><path d="M15 10 Q24 20 33 10 M14 17 Q24 26 34 17" stroke="#fff" stroke-width="2.4" fill="none" opacity=".85"/><ellipse cx="19" cy="10" rx="3" ry="1.6" fill="#fff" opacity=".6"/></svg>';
   const CONE = '<svg viewBox="0 0 40 48" aria-hidden="true" focusable="false"><path d="M20 2 Q23 6 21 9" fill="none" stroke="#5B3A1E" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="20" cy="27" rx="13" ry="18" fill="#7A4A22"/>' + [[20,12,7],[13,19,7],[27,19,7],[20,23,8],[11,28,7],[29,28,7],[16,33,7],[24,33,7],[20,40,6]].map(([x,y,r]) => '<path d="M' + (x - r) + ' ' + y + ' Q' + x + ' ' + (y + r * 1.15) + ' ' + (x + r) + ' ' + y + ' Q' + x + ' ' + (y + r * .45) + ' ' + (x - r) + ' ' + y + 'z" fill="#B5793F" stroke="#5B3A1E" stroke-width="1"/>').join('') + '<path d="M9 18 Q12 14 16 16" fill="none" stroke="#FFF" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"/></svg>';
   const BULB = '<svg viewBox="0 0 40 48" aria-hidden="true" focusable="false"><defs><radialGradient id="blg" cx="40%" cy="35%" r="65%"><stop offset="0" stop-color="#FFFBE0"/><stop offset=".55" stop-color="#FFE066"/><stop offset="1" stop-color="#F2B705"/></radialGradient></defs><path d="M20 3C11 3 5 10 5 18c0 6 3 9 6 12 2 2 3 4 3 6h12c0-2 1-4 3-6 3-3 6-6 6-12 0-8-6-15-15-15z" fill="url(#blg)" stroke="#B88A00" stroke-width="1.2"/><path d="M15 28 Q20 18 25 28" fill="none" stroke="#C77800" stroke-width="1.4"/><rect x="13" y="36" width="14" height="4" rx="1.5" fill="#9AA4A8"/><rect x="13.5" y="40" width="13" height="3.5" rx="1.5" fill="#7F8A8E"/><path d="M16 44h8l-2 3h-4z" fill="#5F6A6E"/><path d="M11 13 Q13 8 18 7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".8"/></svg>';
-  const ITEMS = { shrimp: { svg: SHRIMP, name: 'Креветка' }, candy: { svg: CANDY, name: 'Цукерка' }, cone: { svg: CONE, name: 'Шишка' }, bulb: { svg: BULB, name: 'Лампочка' } };
+  const SNOWB = '<svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><defs><radialGradient id="sbg" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".7" stop-color="#E3F1F8"/><stop offset="1" stop-color="#A9C9DA"/></radialGradient></defs><circle cx="20" cy="20" r="16" fill="url(#sbg)" stroke="#9DBFD0" stroke-width="1"/><circle cx="14" cy="15" r="2" fill="#fff"/><circle cx="25" cy="25" r="1.6" fill="#C7DFEA"/><circle cx="27" cy="14" r="1.2" fill="#C7DFEA"/><circle cx="15" cy="27" r="1.4" fill="#D5E8F0"/></svg>';
+  const PHONES = '<svg viewBox="0 0 48 44" aria-hidden="true" focusable="false"><path d="M8 28 V22 A16 16 0 0 1 40 22 V28" fill="none" stroke="#2B2F36" stroke-width="4.5" stroke-linecap="round"/><path d="M8 28 V22 A16 16 0 0 1 40 22 V28" fill="none" stroke="#5A6270" stroke-width="1.5" stroke-linecap="round"/><rect x="3" y="24" width="11" height="17" rx="5" fill="#E53935" stroke="#8E1B18" stroke-width="1.2"/><rect x="34" y="24" width="11" height="17" rx="5" fill="#E53935" stroke="#8E1B18" stroke-width="1.2"/><rect x="5.5" y="27" width="3" height="10" rx="1.5" fill="#fff" opacity=".45"/><rect x="36.5" y="27" width="3" height="10" rx="1.5" fill="#fff" opacity=".45"/></svg>';
+  const ITEMS = { shrimp: { svg: SHRIMP, name: 'Креветка' }, candy: { svg: CANDY, name: 'Цукерка' }, cone: { svg: CONE, name: 'Шишка' }, bulb: { svg: BULB, name: 'Лампочка' }, snow: { svg: SNOWB, name: 'Сніжка' }, phones: { svg: PHONES, name: 'Навушники' } };
   const LS = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } };
   const pick = (a) => a[(Math.random() * a.length) | 0];
   let reg = null; try { reg = JSON.parse(LS('dm_reg') || 'null'); } catch (e) {}
@@ -1118,7 +1128,15 @@ renderGrid(); renderCart();
   const NO = {
     cone: ['Шишку? Я ж не білка! 🐿️', 'Сам гризи свою шишку! Бе-бе-бе 😛', 'Фу, ялинкове! Мені б креветочку 😋'],
     candy: ['Ти чого? Сам їж таке! Бе-бе-бе 😛', 'Фу, солодке! Я ж краб, а не ведмідь 🙄', 'Цукерку — собі! Мені б креветочку 😋'],
-    bulb: ['Лампочку? Я ж не ялинка! 💡', 'Світло я не їм — я краб, а не метелик 🦋', 'Хе-хе, хитро! Але лампочки не їм 😏'] };
+    bulb: ['Лампочку? Я ж не ялинка! 💡', 'Світло я не їм — я краб, а не метелик 🦋', 'Хе-хе, хитро! Але лампочки не їм 😏'],
+    snow: ['Сніжкою в мене?! Лови у відповідь! ❄️💥', 'Ага, війна сніжками! Тримай! 💥', 'Хе-хе, влучив! А тепер тікаю 🏃'],
+    phones: ['Я не меломан! 🎧🙅', 'Навушники? Я й так шум прибою чую 🌊', 'Музику не їм — я ж краб, а не діджей 😎'] };
+  function throwBack(p) {
+    const r = p.getBoundingClientRect(), f = document.createElement('div'); f.className = 'snowfly'; f.innerHTML = SNOWB;
+    f.style.left = (r.left + r.width / 2 - 18) + 'px'; f.style.top = (r.top + 6) + 'px'; document.body.appendChild(f);
+    requestAnimationFrame(() => requestAnimationFrame(() => { f.style.left = (innerWidth / 2 - 18) + 'px'; f.style.top = (innerHeight * 0.45) + 'px'; f.style.transform = 'scale(3.2) rotate(240deg)'; }));
+    setTimeout(() => { f.remove(); const sp = document.createElement('div'); sp.className = 'snowsplat'; sp.style.left = (innerWidth / 2) + 'px'; sp.style.top = (innerHeight * 0.45 + 18) + 'px'; document.body.appendChild(sp); setTimeout(() => sp.remove(), 1500); }, 620);
+  }
   const STARN = (n) => '<span class="hstar">' + STAR + '<b>' + n + '</b></span>';
   function notice(html, btn, cb) {
     const w = document.createElement('div'); w.className = 'cwin'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true');
@@ -1192,7 +1210,7 @@ renderGrid(); renderCart();
       b.style.left = (x0 + Math.sin(k * 9) * 26) + 'px'; b.style.top = (y0 + (yEnd - y0) * (k * k * 0.6 + k * 0.4)) + 'px'; b.style.transform = 'rotate(' + Math.sin(k * 7) * 25 + 'deg)'; requestAnimationFrame(step); };
     requestAnimationFrame(step);
     b.addEventListener('click', () => { falling = null; b.remove(); item = kind; LS('dm_item', kind); paintBadge();
-      toast({ shrimp: 'Є креветка! 🦐', cone: 'Є шишка! 🌲', bulb: 'Є лампочка! 💡', candy: 'Є цукерка! 🍬' }[kind] + ' Киньте крабу, як побачите', 3600); });
+      toast({ shrimp: 'Є креветка! 🦐', cone: 'Є шишка! 🌲', bulb: 'Є лампочка! 💡', candy: 'Є цукерка! 🍬', snow: 'Є сніжка! ❄️', phones: 'Є навушники! 🎧' }[kind] + ' Киньте крабу, як побачите', 3600); });
     return true;
   }
   // логотип: кілька звичайних натискань — випадає шишка (обманка)
@@ -1207,6 +1225,17 @@ renderGrid(); renderCart();
   // креветка захована в «Пивній Гренландії» (№9): вистрибує при натисканні «Замовити»
   document.addEventListener('click', (e) => { const o = e.target.closest && e.target.closest('[data-order="9"]'); if (!o) return;
     const r = o.getBoundingClientRect(); setTimeout(() => { if (fall('shrimp', r.left + r.width / 2, r.top + r.height / 2, true)) toast('Ого! З креветки вистрибнула креветочка — ловіть! 🦐', 2600); }, 250); }, true);
+  // радіо: навушники
+  const mb = document.getElementById('muBtn');
+  if (mb) mb.addEventListener('click', () => { const r = mb.getBoundingClientRect(); setTimeout(() => { if (fall('phones', r.left + r.width / 2, r.top + r.height * 0.4)) toast('З радіо випали навушники 🎧 Ловіть!', 2200); }, 250); });
+  // сніговик на вкладці «Трошки про нас»: сніжка
+  (() => { const tab = document.getElementById('tabAb'), row = tab && tab.parentNode; if (!tab) return;
+    row.style.position = 'relative';
+    const sm = document.createElement('button'); sm.type = 'button'; sm.className = 'tabsnow'; sm.setAttribute('aria-label', 'Сніговик'); sm.innerHTML = '<img src="img/snowman2.webp" alt="">'; row.appendChild(sm);
+    const place = () => { const rr = row.getBoundingClientRect(), tr = tab.getBoundingClientRect(); sm.style.left = (tr.right - rr.left - 30) + 'px'; sm.style.top = (tr.top - rr.top - 40) + 'px'; };
+    place(); addEventListener('resize', place); setTimeout(place, 800);
+    sm.addEventListener('click', (e) => { e.stopPropagation(); sm.classList.remove('wig'); void sm.offsetWidth; sm.classList.add('wig'); const r = sm.getBoundingClientRect(); if (fall('snow', r.left + r.width / 2, r.top + r.height * 0.5)) toast('Сніговик зліпив сніжку ❄️ Ловіть!', 2200); });
+  })();
   // торшер: лампочка
   const lb = document.getElementById('lampBtn');
   if (lb) lb.addEventListener('click', () => { const r = lb.getBoundingClientRect(); setTimeout(() => { if (fall('bulb', r.left + r.width / 2, r.top + r.height * 0.3)) toast('Дзинь! З торшера випала лампочка 💡 Ловіть!', 2200); }, 200); });
@@ -1248,7 +1277,7 @@ renderGrid(); renderCart();
     item = null; LS('dm_item', null); paintBadge(); clearTimeout(p._t);
     requestAnimationFrame(() => { f.style.left = (cr.left + cr.width / 2) + 'px'; f.style.top = (cr.top + cr.height - 14) + 'px'; });
     setTimeout(() => { f.remove(); if (peek !== p) return;
-      if (kind !== 'shrimp') { bubble(p, pick(NO[kind]), 2400); setTimeout(() => hideCrab('dash'), 700); tried(kind); return; }
+      if (kind !== 'shrimp') { bubble(p, pick(NO[kind]), 2400); if (kind === 'snow') { throwBack(p); setTimeout(() => hideCrab('dash'), 900); } else setTimeout(() => hideCrab('dash'), 700); tried(kind); return; }
       eating = true; p.querySelector('.sh').innerHTML = SHRIMP; p.classList.remove('look'); p.classList.add('eat'); bubble(p, 'Ням-ням! 😋', 1300); toast('Краб їсть! Швидко тисніть на нього! 👆', 2600);
       p._t = setTimeout(() => { if (peek === p && eating) { bubble(p, 'Дякую за креветку, бувай! 👋', 1800); hideCrab('duck'); } }, 4200); }, 600);
   });
