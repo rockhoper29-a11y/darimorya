@@ -547,6 +547,16 @@ input,select,textarea{font-size:16px!important}
 .cwin .fine{font-size:12px;color:#93B1B9;margin:0}
 .cwin .row2{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .cwin .ghost{background:transparent!important;color:var(--ink)!important;border:1px solid #2E5A66!important}
+.pd .blk{flex-direction:column;align-items:center;gap:5px}
+.pd .blk img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.85);box-shadow:0 3px 8px rgba(0,0,0,.3)}
+.pd.p1 .blk img{width:62px;height:62px}
+.pd.p1 .blk{height:150px}.pd.p2 .blk{height:124px}.pd.p3 .blk{height:108px}
+.hstar{position:relative;display:inline-block;width:72px;height:72px;filter:drop-shadow(0 4px 10px rgba(255,200,60,.5));animation:podst 2.6s ease-in-out infinite}
+.hstar svg,.cwin .box .hstar svg{width:72px;height:72px;display:block}.hstar b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding-top:5px;font-size:22px;font-weight:900;color:#3A2A00}
+.snow2.sng{pointer-events:auto;cursor:pointer;animation:sngin .7s cubic-bezier(.3,1.5,.5,1) both,tglow 3s ease-in-out .7s infinite;transform-origin:50% 100%}
+@keyframes sngin{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+.xmsay.sncl .cl{white-space:normal;max-width:240px;font-size:14px}
+.xmsay.sncl .t1{bottom:auto;top:-14px}.xmsay.sncl .t2{bottom:auto;top:-24px}
 .cwin{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(3,14,18,.78)}
 .cwin .box{max-width:400px;width:100%;background:var(--card);border:2px solid #F7C548;border-radius:20px;padding:22px 20px;text-align:center;color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.6)}
 .cwin .box svg{width:110px;height:92px}
@@ -1044,12 +1054,13 @@ renderGrid(); renderCart();
   const GAME_ON = true; // гра «Краб-воришка»: true — увімкнути
   if (!GAME_ON) return;
   const GAS = 'https://script.google.com/macros/s/AKfycbxGlocYzt0PkP5iY1beOuONfMMtC3WXYMqRKshkpUA_NN-UZqfTv07ry6vRGw2GrO2M/exec'; // адреса Google-таблиці (Apps Script /exec) — вставити після налаштування
-  const PRIZES = ['Ікра кети Premium — 100 г', 'Ковбаска «Скандинавська»', 'Банка тунця'];
+  const PRIZES = ['Ікра кети Premium — 100 г', 'Ковбаска «Скандинавська»', 'Банка тунця'], PIMG = ['img/p16.jpg', 'img/p56.jpg', 'img/p67.jpg'];
   const CRAB = '<svg viewBox="0 -8 120 100" aria-hidden="true" focusable="false">\n<defs>\n<radialGradient id="crsh" cx="45%" cy="30%" r="75%"><stop offset="0" stop-color="#FF8A5B"/><stop offset=".6" stop-color="#E84A2B"/><stop offset="1" stop-color="#B42A18"/></radialGradient>\n<linearGradient id="crhat" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E5383B"/><stop offset="1" stop-color="#A4161A"/></linearGradient>\n</defs>\n<g stroke="#C9381F" stroke-width="4" stroke-linecap="round" fill="none">\n<path d="M28 70 Q14 70 8 80"/><path d="M30 76 Q18 80 14 90"/><path d="M92 70 Q106 70 112 80"/><path d="M90 76 Q102 80 106 90"/>\n</g>\n<ellipse cx="60" cy="68" rx="36" ry="24" fill="url(#crsh)"/>\n<path d="M30 62 Q60 50 90 62" stroke="#FFB089" stroke-width="2" fill="none" opacity=".6"/>\n<circle cx="44" cy="74" r="2.2" fill="#FFB089" opacity=".7"/><circle cx="76" cy="74" r="2.2" fill="#FFB089" opacity=".7"/><circle cx="60" cy="80" r="2" fill="#FFB089" opacity=".6"/>\n<path d="M50 50 L46 34" stroke="#D9431F" stroke-width="4" stroke-linecap="round"/><path d="M70 50 L74 34" stroke="#D9431F" stroke-width="4" stroke-linecap="round"/>\n<circle cx="46" cy="30" r="8" fill="#fff" stroke="#8A1F10" stroke-width="1.2"/><circle cx="74" cy="30" r="8" fill="#fff" stroke="#8A1F10" stroke-width="1.2"/>\n<circle class="pu" cx="48" cy="31" r="3.6" fill="#1B1B1B"/><circle class="pu" cx="76" cy="31" r="3.6" fill="#1B1B1B"/>\n<circle cx="49.3" cy="29.6" r="1.2" fill="#fff"/><circle cx="77.3" cy="29.6" r="1.2" fill="#fff"/>\n<path d="M38 26 Q46 20 54 25 L54 28 Q46 24 38 29z" fill="#E84A2B"/><path d="M66 25 Q74 20 82 26 L82 29 Q74 24 66 28z" fill="#E84A2B"/>\n<path class="mouth" d="M48 62 Q60 72 72 62" stroke="#5A130A" stroke-width="2.4" fill="none" stroke-linecap="round"/>\n<g transform="translate(0,-7) rotate(-12 60 22)">\n<path d="M48 26 Q52 6 68 4 Q80 4 86 14 Q76 10 72 16 L74 26z" fill="url(#crhat)"/>\n<circle cx="88" cy="15" r="4.5" fill="#fff"/>\n<rect x="45" y="23" width="32" height="7" rx="3.5" fill="#fff"/>\n</g>\n<g class="cl">\n<path d="M22 84 Q10 70 20 60 Q28 56 32 66 L26 70 Q30 76 36 76 Q34 86 22 84z" fill="url(#crsh)" stroke="#8A1F10" stroke-width="1"/>\n<path d="M98 84 Q110 70 100 60 Q92 56 88 66 L94 70 Q90 76 84 76 Q86 86 98 84z" fill="url(#crsh)" stroke="#8A1F10" stroke-width="1"/>\n</g>\n</svg>\n';
   const SHRIMP = '<svg viewBox="0 0 48 40" aria-hidden="true" focusable="false"><path d="M8 28 Q4 14 18 8 Q32 3 40 14 Q44 22 36 26 Q30 30 22 28 Q16 27 12 32 Q9 35 6 33z" fill="#FF8C69" stroke="#C4472C" stroke-width="1.5"/><path d="M18 9 Q22 18 20 27 M26 6 Q30 16 28 27 M33 9 Q36 17 34 25" stroke="#C4472C" stroke-width="1.2" fill="none"/><path d="M6 33 L1 30 M6 33 L2 37 M6 33 L5 39" stroke="#C4472C" stroke-width="1.6" stroke-linecap="round"/><circle cx="38" cy="15" r="1.8" fill="#222"/><path d="M41 12 Q46 4 47 1 M40 11 Q42 3 40 0" stroke="#C4472C" stroke-width="1" fill="none"/></svg>';
   const CANDY = '<svg viewBox="0 0 48 30" aria-hidden="true" focusable="false"><path d="M14 15 L2 6 L5 15 L2 24z" fill="#F7C548" stroke="#B8891F" stroke-width="1.2"/><path d="M34 15 L46 6 L43 15 L46 24z" fill="#F7C548" stroke="#B8891F" stroke-width="1.2"/><ellipse cx="24" cy="15" rx="12" ry="10" fill="#E5383B" stroke="#A4161A" stroke-width="1.2"/><path d="M15 10 Q24 20 33 10 M14 17 Q24 26 34 17" stroke="#fff" stroke-width="2.4" fill="none" opacity=".85"/><ellipse cx="19" cy="10" rx="3" ry="1.6" fill="#fff" opacity=".6"/></svg>';
   const CONE = '<svg viewBox="0 0 40 48" aria-hidden="true" focusable="false"><path d="M20 2 Q23 6 21 9" fill="none" stroke="#5B3A1E" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="20" cy="27" rx="13" ry="18" fill="#7A4A22"/>' + [[20,12,7],[13,19,7],[27,19,7],[20,23,8],[11,28,7],[29,28,7],[16,33,7],[24,33,7],[20,40,6]].map(([x,y,r]) => '<path d="M' + (x - r) + ' ' + y + ' Q' + x + ' ' + (y + r * 1.15) + ' ' + (x + r) + ' ' + y + ' Q' + x + ' ' + (y + r * .45) + ' ' + (x - r) + ' ' + y + 'z" fill="#B5793F" stroke="#5B3A1E" stroke-width="1"/>').join('') + '<path d="M9 18 Q12 14 16 16" fill="none" stroke="#FFF" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"/></svg>';
-  const ITEMS = { shrimp: { svg: SHRIMP, name: 'Креветка' }, candy: { svg: CANDY, name: 'Цукерка' }, cone: { svg: CONE, name: 'Шишка' } };
+  const BULB = '<svg viewBox="0 0 40 48" aria-hidden="true" focusable="false"><defs><radialGradient id="blg" cx="40%" cy="35%" r="65%"><stop offset="0" stop-color="#FFFBE0"/><stop offset=".55" stop-color="#FFE066"/><stop offset="1" stop-color="#F2B705"/></radialGradient></defs><path d="M20 3C11 3 5 10 5 18c0 6 3 9 6 12 2 2 3 4 3 6h12c0-2 1-4 3-6 3-3 6-6 6-12 0-8-6-15-15-15z" fill="url(#blg)" stroke="#B88A00" stroke-width="1.2"/><path d="M15 28 Q20 18 25 28" fill="none" stroke="#C77800" stroke-width="1.4"/><rect x="13" y="36" width="14" height="4" rx="1.5" fill="#9AA4A8"/><rect x="13.5" y="40" width="13" height="3.5" rx="1.5" fill="#7F8A8E"/><path d="M16 44h8l-2 3h-4z" fill="#5F6A6E"/><path d="M11 13 Q13 8 18 7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".8"/></svg>';
+  const ITEMS = { shrimp: { svg: SHRIMP, name: 'Креветка' }, candy: { svg: CANDY, name: 'Цукерка' }, cone: { svg: CONE, name: 'Шишка' }, bulb: { svg: BULB, name: 'Лампочка' } };
   const LS = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } };
   const pick = (a) => a[(Math.random() * a.length) | 0];
   let reg = null; try { reg = JSON.parse(LS('dm_reg') || 'null'); } catch (e) {}
@@ -1061,11 +1072,11 @@ renderGrid(); renderCart();
     const box = document.getElementById('pod'); if (!box) return; box.hidden = false;
     const by = {}; winners.forEach((w) => { by[w.place] = w; });
     document.getElementById('podRow').innerHTML = [2, 1, 3].map((pl) => { const w = by[pl];
-      return '<div class="pd p' + pl + '"><div class="who' + (w ? '' : ' free') + '">' + (w ? escH(w.name) : 'Вільне місце') + '</div><div class="st">' + STAR + '<b>' + pl + '</b></div><div class="blk">' + escH(PRIZES[pl - 1]) + '</div></div>'; }).join('');
+      return '<div class="pd p' + pl + '"><div class="who' + (w ? '' : ' free') + '">' + (w ? escH(w.name) : 'Вільне місце') + '</div><div class="st">' + STAR + '<b>' + pl + '</b></div><div class="blk"><img src="' + PIMG[pl - 1] + '" alt="" loading="lazy"><span>' + escH(PRIZES[pl - 1]) + '</span></div></div>'; }).join('');
     const act = document.getElementById('podAct');
     if (winners.length >= 3) act.innerHTML = 'Усі подарунки розіграно — вітаємо переможців! 🎉';
     else if (reg) act.innerHTML = 'Ви берете участь, <b>' + escH(reg.name) + '</b> ✓ Шукайте краба!';
-    else { act.innerHTML = '<button type="button">Взяти участь</button>'; act.querySelector('button').onclick = () => regBox(() => paintPod()); }
+    else { act.innerHTML = '<button type="button">Взяти участь</button>'; act.querySelector('button').onclick = () => regBox(() => { paintPod(); notice(CRAB + '<h3>Тепер спробуй впіймати краба! 🦀</h3><p>Він визирає з-за товарів — будь уважним 👀</p>', 'Шукаю!'); }); }
   }
   function loadTop() { if (!GAS) { paintPod(); return; } fetch(GAS + '?a=top').then((r) => r.json()).then((j) => { winners = j.winners || []; paintPod(); }).catch(() => paintPod()); }
   function regBox(done, title) {
@@ -1086,7 +1097,43 @@ renderGrid(); renderCart();
   if (item && !ITEMS[item]) item = null;
   const toast = (t, ms) => { let el = document.getElementById('ctoast'); if (!el) { el = document.createElement('div'); el.id = 'ctoast'; el.className = 'ctoast'; el.setAttribute('role', 'status'); document.body.appendChild(el); } el.textContent = t; el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), ms || 3200); };
   const bubble = (p, t, ms) => { const r = p.getBoundingClientRect(); const b = document.createElement('div'); b.className = 'cbub'; b.textContent = t; b.style.left = Math.min(innerWidth - 120, Math.max(120, r.left + r.width / 2)) + 'px'; b.style.top = (r.top - 8) + 'px'; document.body.appendChild(b); setTimeout(() => b.classList.add('out'), (ms || 1700) - 300); setTimeout(() => b.remove(), ms || 1700); };
-  const TEASE = ['Хе-хе, не спіймав! 🦀', 'Мимо! 😜', 'Клац-клац — і нема!', 'А я вже не тут 😏', 'Спритніше треба! 😄', 'Ловив-ловив, та не зловив 😂', 'Бе-бе-бе 😛', 'Мене так просто не взяти!', 'Я швидший за креветку! 💨', 'Ой, лоскотно! 🤭', 'Ще б трохи — і майже 😅', 'Пошукай-но краще!', 'Без смаколика — ні-ні! 🙅', 'Хто тут? Нікого! 👀', 'Наступного разу — може 😉'];
+  const TEASE = ['Хе-хе, не спіймав! 🦀', 'Повз! 😜', 'Клац-клац — і нема!', 'А я вже не тут 😏', 'Спритніше треба! 😄', 'Ловив-ловив, та не зловив 😂', 'Бе-бе-бе 😛', 'Мене так просто не взяти!', 'Я швидший за креветку! 💨', 'Ой, лоскотно! 🤭', 'Ще б трохи — і майже 😅', 'Пошукай-но краще!', 'Без смаколика — ні-ні! 🙅', 'Хто тут? Нікого! 👀', 'Наступного разу — може 😉'];
+  const NO = {
+    cone: ['Шишку? Я ж не білка! 🐿️', 'Сам гризи свою шишку! Бе-бе-бе 😛', 'Фу, ялинкове! Мені б креветочку 😋'],
+    candy: ['Ти чого? Сам їж таке! Бе-бе-бе 😛', 'Фу, солодке! Я ж краб, а не ведмідь 🙄', 'Цукерку — собі! Мені б креветочку 😋'],
+    bulb: ['Лампочку? Я ж не ялинка! 💡', 'Світло я не їм — я краб, а не метелик 🦋', 'Хе-хе, хитро! Але лампочки не їм 😏'] };
+  const STARN = (n) => '<span class="hstar">' + STAR + '<b>' + n + '</b></span>';
+  function notice(html, btn, cb) {
+    const w = document.createElement('div'); w.className = 'cwin'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true');
+    w.innerHTML = '<div class="box">' + html + '<button type="button">' + (btn || 'Зрозуміло') + '</button></div>';
+    document.body.appendChild(w); const b = w.querySelector('button'); b.focus();
+    const close = () => { w.remove(); cb && cb(); }; b.onclick = close; w.addEventListener('click', (e) => { if (e.target === w) close(); });
+  }
+  const hintLv = () => +LS('dm_hint') || 0;
+  function hint1() { if (hintLv() >= 1 || code) return; LS('dm_hint', '1');
+    notice(STARN(1) + '<h3>Підказка</h3><p>Щоб його спіймати, шукай <b style="color:#FFE08A">наживку</b> серед декорацій 🎄</p>'); }
+  function tried(kind) {
+    const t = (LS('dm_tried') || '').split(',').filter(Boolean); if (t.indexOf(kind) < 0) t.push(kind); LS('dm_tried', t.join(','));
+    if (['candy', 'cone', 'bulb'].every((k) => t.indexOf(k) >= 0) && hintLv() < 2) { LS('dm_hint', '2'); setTimeout(() => snowman(true), 2600); }
+  }
+  let snow = null;
+  function snowSay() {
+    if (!snow) return; const r = snow.getBoundingClientRect(), b = document.createElement('div'); b.className = 'xmsay still sncl'; b.setAttribute('role', 'status');
+    b.innerHTML = '<i class="t2"></i><i class="t1"></i><div class="cl"><small>⭐ Підказка 2</small>Шукай наживку, яку любить краб — замов йому смаколик! 🦐</div>';
+    b.style.position = 'fixed'; b.style.animationDuration = '9s'; document.body.appendChild(b);
+    const ax = r.left + r.width / 2, w = b.offsetWidth, x = Math.max(8, Math.min(innerWidth - w - 8, ax - w / 2));
+    b.style.left = x + 'px'; b.style.top = (r.bottom + 22) + 'px'; b.style.transformOrigin = (ax - x) + 'px 0';
+    b.querySelector('.t1').style.left = (ax - x - 6) + 'px'; b.querySelector('.t2').style.left = (ax - x - 3) + 'px';
+    setTimeout(() => b.remove(), 9200);
+  }
+  function snowman(say) {
+    const tp = document.getElementById('top'), br = document.querySelector('.brand'), cb = document.getElementById('cartBtn'); if (!tp || !br || !cb) return;
+    if (!snow) { snow = document.createElement('img'); snow.src = 'img/snowman2.webp'; snow.alt = 'Сніговик з підказкою'; snow.className = 'snow2 sng'; snow.setAttribute('role', 'button'); snow.tabIndex = 0; tp.appendChild(snow);
+      const place = () => { const t = tp.getBoundingClientRect(), c = cb.getBoundingClientRect().left; let r = br.getBoundingClientRect().left + 40; try { const rg = document.createRange(); rg.selectNodeContents(br.lastElementChild); for (const q of rg.getClientRects()) r = Math.max(r, q.right); } catch (e) {} let h = Math.max(48, tp.offsetHeight - 10), w = h * 197 / 300; const av = c - r - 6; if (w > av) { w = Math.max(34, av); h = w * 300 / 197; } snow.style.height = h + 'px'; let pos = (r + c) / 2 - w / 2; if (pos < r + 2) pos = r + 2; snow.style.left = (pos - t.left) + 'px'; };
+      place(); addEventListener('resize', place); snow.addEventListener('load', place);
+      snow.addEventListener('click', snowSay); snow.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); snowSay(); } }); }
+    if (say) setTimeout(snowSay, 700);
+  }
   const badge = document.createElement('button'); badge.type = 'button'; badge.className = 'baitbadge'; badge.hidden = true; document.body.appendChild(badge);
   function paintBadge() {
     if (code) { badge.hidden = false; badge.classList.add('won'); badge.innerHTML = '🎁 ' + code; badge.setAttribute('aria-label', 'Ваш подарунковий код ' + code); return; }
@@ -1106,7 +1153,7 @@ renderGrid(); renderCart();
       b.style.left = (x0 + Math.sin(k * 9) * 26) + 'px'; b.style.top = (y0 + (yEnd - y0) * (k * k * 0.6 + k * 0.4)) + 'px'; b.style.transform = 'rotate(' + Math.sin(k * 7) * 25 + 'deg)'; requestAnimationFrame(step); };
     requestAnimationFrame(step);
     b.addEventListener('click', () => { falling = null; b.remove(); item = kind; LS('dm_item', kind); paintBadge();
-      toast(kind === 'shrimp' ? 'Є креветка! 🦐 Киньте крабу, як побачите' : kind === 'cone' ? 'Є шишка! 🌲 Киньте крабу, як побачите' : 'Є цукерка! 🍬 Киньте крабу, як побачите', 3600); });
+      toast({ shrimp: 'Є креветка! 🦐', cone: 'Є шишка! 🌲', bulb: 'Є лампочка! 💡', candy: 'Є цукерка! 🍬' }[kind] + ' Киньте крабу, як побачите', 3600); });
     return true;
   }
   // логотип: кілька звичайних натискань — випадає шишка (обманка)
@@ -1116,11 +1163,14 @@ renderGrid(); renderCart();
     if (code) return;
     taps++; clearTimeout(tapT); tapT = setTimeout(() => { taps = 0; }, 2500);
     lg.style.setProperty('--amp', '3deg'); lg.classList.remove('shake'); void lg.offsetWidth; lg.classList.add('shake');
-    if (taps >= 3) { taps = 0; const r = lg.getBoundingClientRect(); if (fall('cone', r.left + r.width / 2, r.top + r.height * 0.7)) toast('Ой! З логотипа щось випало — ловіть! 🌲', 2200); }
+    if (taps >= 3) { taps = 0; const r = lg.getBoundingClientRect(); if (fall('cone', r.left + r.width / 2, r.top + r.height * 0.7)) toast('Ой! З логотипу щось випало — ловіть! 🌲', 2200); }
   });
   // креветка захована в «Пивній Гренландії» (№9): вистрибує при натисканні «Замовити»
   document.addEventListener('click', (e) => { const o = e.target.closest && e.target.closest('[data-order="9"]'); if (!o) return;
     const r = o.getBoundingClientRect(); setTimeout(() => { if (fall('shrimp', r.left + r.width / 2, r.top + r.height / 2, true)) toast('Ого! З креветки вистрибнула креветочка — ловіть! 🦐', 2600); }, 250); }, true);
+  // торшер: лампочка
+  const lb = document.getElementById('lampBtn');
+  if (lb) lb.addEventListener('click', () => { const r = lb.getBoundingClientRect(); setTimeout(() => { if (fall('bulb', r.left + r.width / 2, r.top + r.height * 0.3)) toast('Дзинь! З торшера випала лампочка 💡 Ловіть!', 2200); }, 200); });
   // Санта: цукерка
   const sl = document.querySelector('.sleigh .sl');
   if (sl) sl.addEventListener('click', (e) => { e.stopPropagation(); const r = sl.getBoundingClientRect(); if (fall('candy', r.left + r.width * 0.25, r.top + r.height * 0.4)) toast('Санта щось кинув! 🍬 Ловіть!', 2000); else if (!code && item) toast('Хо-хо-хо! 🎅', 1500); });
@@ -1145,7 +1195,7 @@ renderGrid(); renderCart();
     requestAnimationFrame(() => requestAnimationFrame(() => { p.classList.add('up'); setTimeout(() => { if (peek === p) p.classList.add('look'); }, 500); }));
     p.querySelector('.cb').addEventListener('click', () => {
       if (eating) { catchIt(p); return; }
-      misses++; bubble(p, pick(TEASE), 1900); hideCrab('dash');
+      misses++; bubble(p, pick(TEASE), 1900); hideCrab('dash'); if (misses >= 2) setTimeout(hint1, 1300);
     });
     p._t = setTimeout(() => { if (peek === p && !eating) hideCrab('duck'); }, 4200);
     if (!LS('dm_crab_seen')) { LS('dm_crab_seen', '1'); toast('🦀 Краб-воришка! Спіймайте його — і отримаєте подарунок 🎁', 4200); }
@@ -1159,7 +1209,7 @@ renderGrid(); renderCart();
     item = null; LS('dm_item', null); paintBadge(); clearTimeout(p._t);
     requestAnimationFrame(() => { f.style.left = (cr.left + cr.width / 2) + 'px'; f.style.top = (cr.top + cr.height - 14) + 'px'; });
     setTimeout(() => { f.remove(); if (peek !== p) return;
-      if (kind !== 'shrimp') { bubble(p, pick(kind === 'cone' ? ['Шишку? Я ж не білка! 🐿️', 'Сам гризи свою шишку! Бе-бе-бе 😛', 'Фу, ялинкове! Мені б креветочку 😋'] : ['Ти чого? Сам їж таке! Бе-бе-бе 😛', 'Фу, солодке! Я ж краб, а не ведмідь 🙄', 'Цукерку — собі! Мені б креветочку 😋']), 2400); setTimeout(() => hideCrab('dash'), 700); return; }
+      if (kind !== 'shrimp') { bubble(p, pick(NO[kind]), 2400); setTimeout(() => hideCrab('dash'), 700); tried(kind); return; }
       eating = true; p.querySelector('.sh').innerHTML = SHRIMP; p.classList.remove('look'); p.classList.add('eat'); bubble(p, 'Ням-ням! 😋', 1300); toast('Краб їсть! Швидко тисніть на нього! 👆', 2600);
       p._t = setTimeout(() => { if (peek === p && eating) { bubble(p, 'Дякую за креветку, бувай! 👋', 1800); hideCrab('duck'); } }, 4200); }, 600);
   });
@@ -1188,6 +1238,7 @@ renderGrid(); renderCart();
     document.body.appendChild(w); const bt = w.querySelector('button'); bt.focus();
     const close = () => w.remove(); bt.addEventListener('click', close); w.addEventListener('click', (e) => { if (e.target === w) close(); });
   }
+  if (hintLv() >= 2 && !code) setTimeout(() => snowman(true), 3000);
   window.crabCode = () => (code && code.indexOf('КРАБ') === 0 ? code + (LS('dm_place') ? ' (' + LS('dm_place') + ' місце)' : '') : null);
   loadTop();
   const loop = () => { show(); setTimeout(loop, 9000 + Math.random() * 9000); };
