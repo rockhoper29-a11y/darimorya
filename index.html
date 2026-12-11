@@ -1080,7 +1080,7 @@ renderGrid(); renderCart();
     const act = document.getElementById('podAct');
     if (winners.length >= 3) act.innerHTML = 'Усі подарунки розіграно — вітаємо переможців! 🎉';
     else if (reg) act.innerHTML = 'Ви берете участь, <b>' + escH(reg.name) + '</b> ✓ Шукайте краба!';
-    else { act.innerHTML = '<button type="button">Взяти участь</button>'; act.querySelector('button').onclick = () => regBox(() => { paintPod(); notice(CRAB + '<h3>Тепер спробуй впіймати краба! 🦀</h3><p>Він визирає з-за товарів — будь уважним 👀</p>', 'Шукаю!'); }); }
+    else { act.innerHTML = '<button type="button">Взяти участь</button>'; act.querySelector('button').onclick = () => regBox(() => { paintPod(); notice(CRAB + '<h3>Гра почалась! 🎉</h3><p>Бажаємо вам <b style="color:#FFE08A">терпіння і кмітливості</b>! 🍀</p><p>Краб-воришка визирає з-за товарів — будьте уважні 👀</p>', 'Почати гру!'); }); }
   }
   function loadTop() { if (!GAS) { paintPod(); return; } fetch(GAS + '?a=top').then((r) => r.json()).then((j) => { winners = j.winners || []; paintPod(); }).catch(() => paintPod()); }
   function regBox(done, title) {
