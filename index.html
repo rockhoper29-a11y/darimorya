@@ -360,7 +360,7 @@ details p{white-space:pre-line;margin-top:6px!important}
 }
 </style>
 <section class="pod" id="pod" hidden aria-labelledby="podT">
-<h2 id="podT">🏆 Новорічна гра «Краб-воришка»</h2>
+<h2 id="podT">🏆 Новорічна гра «Хапай краба»</h2>
 <p class="podsub">Краб ховається між товарами. Перші троє, хто його впіймає, отримають подарунки!</p>
 <div class="podrow" id="podRow"></div>
 <div class="podcnt" id="podCnt" aria-live="polite"></div>
@@ -666,7 +666,7 @@ function renderGrid() {
 
 const npVal = () => ({ name: $('npName').value.trim(), phone: $('npPhone').value.trim(), city: $('npCity').value.trim(), branch: $('npBranch').value.trim() });
 function personalText() { const d = npVal(); return orderText() + '\n\nДані для Нової Пошти:\nОтримувач: ' + d.name + '\nТелефон: ' + d.phone + '\nМісто: ' + d.city + '\nВідділення / поштомат: ' + d.branch; }
-function orderText() { return 'Замовлення — Дари моря Berdyansk\n' + (npOn ? '>>> НОВА ПОШТА <<<\n' : '') + cart.map((c) => '№' + c.n + ' ' + c.name + ' — ' + c.qty + ' (' + c.price + ')').join('\n') + (window.crabCode && window.crabCode() ? '\n🎁 Подарунок за гру «Краб-воришка», код: ' + window.crabCode() : ''); }
+function orderText() { return 'Замовлення — Дари моря Berdyansk\n' + (npOn ? '>>> НОВА ПОШТА <<<\n' : '') + cart.map((c) => '№' + c.n + ' ' + c.name + ' — ' + c.qty + ' (' + c.price + ')').join('\n') + (window.crabCode && window.crabCode() ? '\n🎁 Подарунок за гру «Хапай краба», код: ' + window.crabCode() : ''); }
 
 function renderCart() {
   $('cartCount').textContent = cart.length;
@@ -1086,7 +1086,7 @@ renderGrid(); renderCart();
     const act = document.getElementById('podAct');
     if (winners.length >= 3) act.innerHTML = 'Усі подарунки розіграно — вітаємо переможців! 🎉';
     else if (reg) act.innerHTML = 'Ви берете участь, <b>' + escH(reg.name) + '</b> ✓ Шукайте краба!';
-    else { act.innerHTML = '<button type="button">Взяти участь</button>'; act.querySelector('button').onclick = () => regBox(() => { paintPod(); notice(CRAB + '<h3>Гра почалась! 🎉</h3><p>Бажаємо вам <b style="color:#FFE08A">терпіння і кмітливості</b>! 🍀</p><p>Краб-воришка визирає з-за товарів — будьте уважні 👀</p>', 'Почати гру!'); }); }
+    else { act.innerHTML = '<button type="button">Взяти участь</button>'; act.querySelector('button').onclick = () => regBox(() => { paintPod(); notice(CRAB + '<h3>Гра почалась! 🎉</h3><p>Бажаємо вам <b style="color:#FFE08A">терпіння і кмітливості</b>! 🍀</p><p>Краб визирає з-за товарів — будьте уважні 👀</p>', 'Почати гру!'); }); }
   }
   function loadTop() { if (!GAS) { paintPod(); return; } fetch(GAS + '?a=top').then((r) => r.json()).then((j) => { winners = j.winners || []; if (typeof j.players === 'number') players = j.players; paintPod(); }).catch(() => paintPod()); }
   function regBox(done, title) {
@@ -1223,7 +1223,7 @@ renderGrid(); renderCart();
     const el = pick(ts), r = el.getBoundingClientRect();
     const p = document.createElement('div'); p.className = 'crabpk';
     p.style.left = (r.left + scrollX + 8 + Math.random() * Math.max(0, r.width - 82)) + 'px'; p.style.top = (r.top + scrollY - 54) + 'px';
-    p.innerHTML = '<button type="button" class="cb" aria-label="Краб-воришка">' + CRAB + '<span class="sh"></span></button>';
+    p.innerHTML = '<button type="button" class="cb" aria-label="Краб — хапай його!">' + CRAB + '<span class="sh"></span></button>';
     document.body.appendChild(p); peek = p;
     requestAnimationFrame(() => requestAnimationFrame(() => { p.classList.add('up'); setTimeout(() => { if (peek === p) p.classList.add('look'); }, 500); }));
     p.querySelector('.cb').addEventListener('click', () => {
@@ -1231,7 +1231,7 @@ renderGrid(); renderCart();
       misses++; bubble(p, pick(TEASE), 1900); hideCrab('dash'); if (misses >= 5) setTimeout(hint1, 1300);
     });
     p._t = setTimeout(() => { if (peek === p && !eating) hideCrab('duck'); }, 4200);
-    if (!LS('dm_crab_seen')) { LS('dm_crab_seen', '1'); toast('🦀 Краб-воришка! Спіймайте його — і отримаєте подарунок 🎁', 4200); }
+    if (!LS('dm_crab_seen')) { LS('dm_crab_seen', '1'); toast('🦀 Гра «Хапай краба»! Спіймайте його — і отримаєте подарунок 🎁', 4200); }
   }
   badge.addEventListener('click', () => {
     if (code) { winBox(); return; }
@@ -1267,7 +1267,7 @@ renderGrid(); renderCart();
       document.body.appendChild(w); const b = w.querySelector('button'); b.focus(); b.onclick = () => w.remove(); return; }
     const pl = +LS('dm_place') || 0;
     const w = document.createElement('div'); w.className = 'cwin'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true');
-    w.innerHTML = '<div class="box">' + CRAB + '<h3>Спіймали краба-воришку! 🎉</h3>' + (pl ? '<p><b style="color:#FFE08A">' + pl + ' місце!</b> Ваш подарунок: <b style="color:#FFE08A">' + escH(PRIZES[pl - 1]) + '</b> 🎁</p>' : '<p>Вас чекає <b style="color:#FFE08A">подарунок 🎁</b> до замовлення!</p>') + '<div class="code">' + code + '</div><p>Код автоматично додається до вашого замовлення — Антон покладе подарунок разом із вашими покупками 🎁</p><button type="button">Ура!</button></div>';
+    w.innerHTML = '<div class="box">' + CRAB + '<h3>Ви схопили краба! 🎉</h3>' + (pl ? '<p><b style="color:#FFE08A">' + pl + ' місце!</b> Ваш подарунок: <b style="color:#FFE08A">' + escH(PRIZES[pl - 1]) + '</b> 🎁</p>' : '<p>Вас чекає <b style="color:#FFE08A">подарунок 🎁</b> до замовлення!</p>') + '<div class="code">' + code + '</div><p>Код автоматично додається до вашого замовлення — Антон покладе подарунок разом із вашими покупками 🎁</p><button type="button">Ура!</button></div>';
     document.body.appendChild(w); const bt = w.querySelector('button'); bt.focus();
     const close = () => w.remove(); bt.addEventListener('click', close); w.addEventListener('click', (e) => { if (e.target === w) close(); });
   }
