@@ -772,15 +772,15 @@ renderGrid(); renderCart();
 <script>
 (() => {
   const ST = [
-    { n: "Jolly Ol' Soul", u: ['https://ice1.somafm.com/jollysoul-128-aac', 'https://ice1.somafm.com/jollysoul-128-mp3', 'https://ice4.somafm.com/jollysoul-128-mp3'] },
-    { n: 'Christmas Lounge', u: ['https://ice1.somafm.com/christmas-128-aac', 'https://ice1.somafm.com/christmas-128-mp3', 'https://ice4.somafm.com/christmas-128-mp3'] },
-    { n: 'Christmas Rocks!', u: ['https://ice1.somafm.com/xmasrocks-128-aac', 'https://ice1.somafm.com/xmasrocks-128-mp3'] },
+    { n: 'Magic Christmas', u: ['https://stream.laut.fm/magic-christmas'] },
+    { n: '181.FM Christmas Mix', u: ['https://listen.181fm.com/181-xmix_128k.mp3'] },
+    { n: '181.FM Christmas Standards', u: ['https://listen.181fm.com/181-xstandards_128k.mp3'] },
     { n: 'Christmas FM', u: ['https://christmasfm.cdnstream1.com/2547_128.mp3'] }
   ];
   const btn = document.getElementById('muBtn'), hint = document.getElementById('muHint');
   if (!btn) return;
   const au = document.createElement('audio'); au.setAttribute('playsinline', ''); au.preload = 'none'; au.volume = 0.5; au.style.display = 'none'; document.body.appendChild(au);
-  let on = false, si = Math.floor(Math.random() * 3), ui = 0, tries = 0, hintT = null, okT = null;
+  let on = false, si = 0, ui = 0, tries = 0, hintT = null, okT = null;
   const showHint = (t, ms) => { hint.textContent = t; hint.hidden = false; clearTimeout(hintT); if (ms !== 0) hintT = setTimeout(() => { hint.hidden = true; }, ms || 4500); };
   const paint = () => { btn.classList.toggle('on', on); btn.setAttribute('aria-label', on ? 'Вимкнути новорічне радіо' : 'Увімкнути новорічне радіо'); };
   function fail(why) {
@@ -791,7 +791,7 @@ renderGrid(); renderCart();
   function play() {
     const st = ST[si]; au.src = st.u[ui % st.u.length]; au.load();
     showHint('📻 Підключаю радіо…', 0);
-    clearTimeout(okT); okT = setTimeout(() => { if (on && au.paused) fail('таймаут'); }, 9000);
+    clearTimeout(okT); okT = setTimeout(() => { if (on && au.paused) fail('таймаут'); }, 6000);
     const p = au.play();
     if (p && p.catch) p.catch((e) => { if (e && e.name === 'NotAllowedError') { on = false; paint(); showHint('Натисніть 🔊 ще раз', 4000); } else fail(e && e.name || 'помилка'); });
   }
