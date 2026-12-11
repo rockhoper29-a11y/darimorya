@@ -1222,7 +1222,7 @@ renderGrid(); renderCart();
     requestAnimationFrame(() => requestAnimationFrame(() => { p.classList.add('up'); setTimeout(() => { if (peek === p) p.classList.add('look'); }, 500); }));
     p.querySelector('.cb').addEventListener('click', () => {
       if (eating) { catchIt(p); return; }
-      misses++; bubble(p, pick(TEASE), 1900); hideCrab('dash'); if (misses >= 4) setTimeout(hint1, 1300);
+      misses++; bubble(p, pick(TEASE), 1900); hideCrab('dash'); if (misses >= 5) setTimeout(hint1, 1300);
     });
     p._t = setTimeout(() => { if (peek === p && !eating) hideCrab('duck'); }, 4200);
     if (!LS('dm_crab_seen')) { LS('dm_crab_seen', '1'); toast('🦀 Краб-воришка! Спіймайте його — і отримаєте подарунок 🎁', 4200); }
