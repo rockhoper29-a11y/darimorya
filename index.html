@@ -565,7 +565,7 @@ input,select,textarea{font-size:16px!important}
 .pd.p1 .blk{height:118px}.pd.p2 .blk{height:96px}.pd.p3 .blk{height:82px}
 .podcnt{display:inline-block;margin-top:12px;padding:6px 14px;border-radius:999px;background:rgba(247,197,72,.14);border:1px solid rgba(247,197,72,.45);font-size:14px;font-weight:700;color:#FFE08A}
 .podcnt b{font-size:16px;color:#fff}
-.tabsnow{position:absolute;z-index:3;width:40px;height:56px;padding:0;border:0;background:transparent;cursor:pointer;filter:drop-shadow(0 3px 5px rgba(0,0,0,.35));transform-origin:50% 100%}
+.tabsnow{position:absolute;z-index:3;width:50px;height:76px;padding:0;border:0;background:transparent;cursor:pointer;filter:drop-shadow(0 3px 5px rgba(0,0,0,.35));transform-origin:50% 100%}
 .tabsnow img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}
 .tabsnow.wig{animation:snwig .5s ease-in-out}
 @keyframes snwig{25%{transform:rotate(-12deg)}50%{transform:rotate(9deg)}75%{transform:rotate(-5deg)}}
@@ -1238,7 +1238,7 @@ renderGrid(); renderCart();
   (() => { const tab = document.getElementById('tabAb'), row = tab && tab.parentNode; if (!tab) return;
     row.style.position = 'relative';
     const sm = document.createElement('button'); sm.type = 'button'; sm.className = 'tabsnow'; sm.setAttribute('aria-label', 'Сніговик'); sm.innerHTML = '<img src="img/snowman2.webp" alt="">'; row.appendChild(sm);
-    const place = () => { const rr = row.getBoundingClientRect(), tr = tab.getBoundingClientRect(); sm.style.left = (tr.right - rr.left - 30) + 'px'; sm.style.top = (tr.top - rr.top - 40) + 'px'; };
+    const place = () => { const rr = row.getBoundingClientRect(), tr = tab.getBoundingClientRect(); sm.style.left = (tr.right - rr.left - 14) + 'px'; sm.style.top = (tr.top - rr.top - 72) + 'px'; };
     place(); addEventListener('resize', place); setTimeout(place, 800);
     sm.addEventListener('click', (e) => { e.stopPropagation(); if (used('snow')) { empty('snow'); return; } sm.classList.remove('wig'); void sm.offsetWidth; sm.classList.add('wig'); const r = sm.getBoundingClientRect(); if (fall('snow', r.left + r.width / 2, r.top + r.height * 0.5)) toast('Сніговик зліпив сніжку ❄️ Ловіть!', 2200); });
   })();
