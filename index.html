@@ -363,6 +363,7 @@ details p{white-space:pre-line;margin-top:6px!important}
 <h2 id="podT">🏆 Новорічна гра «Краб-воришка»</h2>
 <p class="podsub">Краб ховається між товарами. Перші троє, хто його впіймає, отримають подарунки!</p>
 <div class="podrow" id="podRow"></div>
+<div class="podcnt" id="podCnt" aria-live="polite"></div>
 <div class="podact" id="podAct"></div>
 </section>
 <main class="shop">
@@ -394,53 +395,48 @@ footer p{margin:0 0 10px;font-size:17px;color:var(--mute)}
 <div style="color:var(--gold);font-weight:700">Доставка по Києву</div>
 </div>
 </div>
-<div class="wrap rate" id="rate"><span class="rq">Вам подобається наш сайт?</span><span class="rs" role="radiogroup" aria-label="Оцінка сайту"><button type="button" role="radio" aria-checked="false" aria-label="1 з 5" data-v="1">★</button><button type="button" role="radio" aria-checked="false" aria-label="2 з 5" data-v="2">★</button><button type="button" role="radio" aria-checked="false" aria-label="3 з 5" data-v="3">★</button><button type="button" role="radio" aria-checked="false" aria-label="4 з 5" data-v="4">★</button><button type="button" role="radio" aria-checked="false" aria-label="5 з 5" data-v="5">★</button></span><span class="rt" aria-live="polite"></span></div>
+<section class="poll" id="poll" aria-labelledby="pollT"><h3 id="pollT">Як вам наш прайс?</h3><div class="pe" aria-hidden="true">🙂</div><div class="pv" aria-live="polite"></div><input type="range" min="0" max="10" step="1" value="5" aria-label="Оцінка прайсу від 0 до 10"><div class="ends"><span>0</span><span>10 — максимум</span></div><button type="button">Оцінити</button><div class="thx" hidden></div></section>
 <div class="wrap" style="margin-top:28px;font-size:14px;color:#93B1B9;gap:6px 18px;justify-content:flex-start"><span>© Дари моря Berdyansk · Київ</span><span>Розробник і арт-дизайн — Коваленко Антон</span></div>
 </footer>
 <style>
-.rate{margin-top:26px;display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;padding:0;font-size:14px;color:#93B1B9}
-.rate .rs{display:inline-flex}
-.rate .rs button{all:unset;cursor:pointer;font-size:24px;line-height:1;padding:4px 3px;color:rgba(147,177,185,.35);transition:color .15s,transform .15s}
-.rate .rs button.on{color:#FFC94A;text-shadow:0 0 8px rgba(255,201,74,.45)}
-.rate .rs button:focus-visible{outline:2px solid #FFC94A;border-radius:4px}
-.rate .rs button.pop{animation:rpop .35s ease}
-@keyframes rpop{50%{transform:scale(1.35)}}
-.rate.done .rs button{cursor:default}
-.rate .rt{color:#FFE08A}
+.poll{max-width:560px;margin:26px auto 0;padding:16px 18px;border-radius:18px;background:#123A45;border:1px solid #2E5A66;text-align:center;width:calc(100% - 40px);box-sizing:border-box}
+.poll h3{margin:0 0 4px;font-size:17px;color:var(--ink)}
+.poll .pe{font-size:40px;line-height:1.1;margin:6px 0 2px;transition:transform .2s}
+.poll .pv{font-size:14px;color:#FFE08A;font-weight:800;min-height:1.3em}
+.poll input[type=range]{width:100%;margin:10px 0 4px;accent-color:#F7C548;height:30px}
+.poll .ends{display:flex;justify-content:space-between;font-size:12px;color:#93B1B9}
+.poll button{margin-top:10px;min-height:44px;padding:0 22px;border-radius:12px;border:0;background:#F7C548;color:#1B1407;font-weight:800;font-size:15px;cursor:pointer}
+.poll .thx{margin-top:8px;color:#FFE08A;font-weight:700}
 .rstat{position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;max-width:340px;margin:0 auto;background:#0C2730;color:#E8F2F4;border:1px solid #2E5A66;border-radius:14px;padding:14px 16px;font:14px/1.55 system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 .rstat b{color:#FFC94A}.rstat button{all:unset;cursor:pointer;float:right;font-size:18px;padding:0 4px}
 </style>
 <script>
+window.DM_GAS = 'https://script.google.com/macros/s/AKfycbxGlocYzt0PkP5iY1beOuONfMMtC3WXYMqRKshkpUA_NN-UZqfTv07ry6vRGw2GrO2M/exec';
 (() => {
-  const API = 'https://abacus.jasoncameron.dev', NS = 'darimorya-berdyansk';
+  const GAS = window.DM_GAS; if (!GAS) return;
   const LS = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } };
-  const hit = (k) => fetch(API + '/hit/' + NS + '/' + k).catch(() => {});
-  const get = (k) => fetch(API + '/get/' + NS + '/' + k).then((r) => r.ok ? r.json() : { value: 0 }).then((j) => +j.value || 0).catch(() => null);
-  const box = document.getElementById('rate'); if (!box) return;
-  const btns = [...box.querySelectorAll('.rs button')], txt = box.querySelector('.rt');
-  const paint = (n) => btns.forEach((b, i) => { b.classList.toggle('on', i < n); b.setAttribute('aria-checked', i === n - 1 ? 'true' : 'false'); });
-  const THX = ['Шкода 😔 Напишіть, що покращити!', 'Дякуємо, будемо кращими 🙏', 'Дякуємо за оцінку!', 'Дякуємо! Раді, що подобається 😊', 'Дякуємо! Ви найкращі ❤️'];
-  const prev = +LS('dm_rate') || 0;
-  if (prev) { paint(prev); box.classList.add('done'); txt.textContent = 'Ваша оцінка — дякуємо!'; }
-  btns.forEach((b) => {
-    b.addEventListener('mouseenter', () => { if (!box.classList.contains('done')) paint(+b.dataset.v); });
-    b.addEventListener('mouseleave', () => { if (!box.classList.contains('done')) paint(0); });
-    b.addEventListener('click', () => {
-      if (box.classList.contains('done')) return;
-      const v = +b.dataset.v; LS('dm_rate', String(v)); paint(v); box.classList.add('done');
-      btns.slice(0, v).forEach((x, i) => setTimeout(() => { x.classList.remove('pop'); void x.offsetWidth; x.classList.add('pop'); }, i * 60));
-      txt.textContent = THX[v - 1]; hit('star' + v);
-    });
-  });
-  try { if (!sessionStorage.getItem('dm_view')) { sessionStorage.setItem('dm_view', '1'); hit('views'); } } catch (e) {}
+  const post = (b) => fetch(GAS, { method: 'POST', body: JSON.stringify(b) }).then((r) => r.json()).catch(() => null);
+  try { if (!sessionStorage.getItem('dm_visit')) { sessionStorage.setItem('dm_visit', '1'); post({ a: 'visit' }); } } catch (e) {}
+  const box = document.getElementById('poll');
+  if (box) {
+    const EM = ['😞', '😕', '😐', '🙂', '😊', '😃', '😄', '😁', '🤩', '😍', '🥳'], TX = ['Дуже погано', 'Погано', 'Так собі', 'Непогано', 'Нормально', 'Добре', 'Добре', 'Дуже добре', 'Чудово', 'Супер!', 'Максимум! Найкращий прайс 🔥'];
+    const r = box.querySelector('input'), e = box.querySelector('.pe'), v = box.querySelector('.pv'), b = box.querySelector('button'), t = box.querySelector('.thx');
+    const paint = () => { const n = +r.value; e.textContent = EM[n]; v.textContent = n + ' з 10 — ' + TX[n]; e.style.transform = 'scale(' + (1 + n * 0.03) + ')'; };
+    r.addEventListener('input', paint); paint();
+    const done = LS('dm_poll');
+    if (done !== null) { r.value = done; paint(); r.disabled = true; b.hidden = true; t.hidden = false; t.textContent = 'Дякуємо за вашу оцінку! 🙏'; }
+    b.addEventListener('click', () => { const n = +r.value; LS('dm_poll', String(n)); r.disabled = true; b.hidden = true; t.hidden = false;
+      t.textContent = n === 10 ? 'Ура! Дякуємо за максимум! 🥳' : n >= 7 ? 'Дякуємо! Раді, що подобається 😊' : 'Дякуємо! Будемо кращими 🙏';
+      let id = LS('dm_uid'); if (!id) { id = 'v' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); LS('dm_uid', id); }
+      post({ a: 'rate', v: n, id: id }); });
+  }
   if (/[?&]stats\b/.test(location.search)) {
-    const p = document.createElement('div'); p.className = 'rstat'; p.innerHTML = 'Рахую…'; document.body.appendChild(p);
-    Promise.all(['star1', 'star2', 'star3', 'star4', 'star5', 'views'].map(get)).then((v) => {
-      if (v.some((x) => x === null)) { p.textContent = 'Не вдалося отримати статистику. Спробуйте пізніше.'; return; }
-      const n = v.slice(0, 5), tot = n.reduce((a, b) => a + b, 0), avg = tot ? (n.reduce((a, b, i) => a + b * (i + 1), 0) / tot).toFixed(1) : '—';
-      p.innerHTML = '<button type="button" aria-label="Закрити">✕</button><b>Статистика сайту</b><br>Візитів: <b>' + v[5] + '</b><br>Оцінок: <b>' + tot + '</b> · середня <b>' + avg + '</b> ★<br>' + n.map((c, i) => '★'.repeat(5 - i) + ' — ' + n[4 - i]).join('<br>');
+    const p = document.createElement('div'); p.className = 'rstat'; p.textContent = 'Рахую…'; document.body.appendChild(p);
+    fetch(GAS + '?a=stats').then((r) => r.json()).then((j) => {
+      const rows = Object.keys(j.rates || {}).sort((a, b) => b - a).map((k) => k + ' — ' + j.rates[k]).join('<br>');
+      p.innerHTML = '<button type="button" aria-label="Закрити">✕</button><b>Статистика сайту</b><br>Відвідувань: <b>' + j.visits + '</b> (сьогодні ' + j.today + ')<br>Учасників гри: <b>' + j.players + '</b><br>Оцінок: <b>' + j.n + '</b> · середня <b>' + (j.avg === null ? '—' : j.avg) + '</b> з 10<br>' + (rows ? '<span style="font-size:13px;color:#C9DADE">' + rows + '</span>' : '');
       p.querySelector('button').onclick = () => p.remove();
-    });
+    }).catch(() => { p.textContent = 'Не вдалося отримати статистику. Спробуйте пізніше.'; });
   }
 })();
 </script>
@@ -561,6 +557,12 @@ input,select,textarea{font-size:16px!important}
 .h1star svg{width:100%;height:100%;display:block}.h1star b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding-top:3px;font-size:13px;font-weight:900;color:#3A2A00}
 @keyframes h1p{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.18) rotate(10deg)}}
 .xmsay.h1cl .cl{white-space:normal;max-width:230px;font-size:14px}
+.pd .gift{display:block;width:58px;height:58px;margin-top:4px;animation:gbob 2.4s ease-in-out infinite;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
+.pd.p1 .gift{width:70px;height:70px}.pd.p2 .gift{animation-delay:.4s}.pd.p3 .gift{animation-delay:.8s}
+.pd .gift svg{width:100%;height:100%;display:block}
+@keyframes gbob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-4px) rotate(-4deg)}}
+.pd.p1 .blk{height:118px}.pd.p2 .blk{height:96px}.pd.p3 .blk{height:82px}
+.podcnt{margin-top:12px;font-size:14px;font-weight:700;color:#FFE08A;min-height:1em}
 .cwin{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(3,14,18,.78)}
 .cwin .box{max-width:400px;width:100%;background:var(--card);border:2px solid #F7C548;border-radius:20px;padding:22px 20px;text-align:center;color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.6)}
 .cwin .box svg{width:110px;height:92px}
@@ -1057,8 +1059,11 @@ renderGrid(); renderCart();
 (() => {
   const GAME_ON = true; // гра «Краб-воришка»: true — увімкнути
   if (!GAME_ON) return;
-  const GAS = 'https://script.google.com/macros/s/AKfycbxGlocYzt0PkP5iY1beOuONfMMtC3WXYMqRKshkpUA_NN-UZqfTv07ry6vRGw2GrO2M/exec'; // адреса Google-таблиці (Apps Script /exec) — вставити після налаштування
-  const PRIZES = ['Ікра кети Premium — 100 г', 'Ковбаска «Скандинавська»', 'Банка тунця'], PIMG = ['img/p16.jpg', 'img/p56.jpg', 'img/p67.jpg'];
+  const GAS = window.DM_GAS || ''; // адреса Google-таблиці (Apps Script /exec)
+  const PRIZES = ['Ікра кети Premium — 100 г', 'Ковбаска «Скандинавська»', 'Банка тунця'];
+  const GIFT = (c, d, rb) => '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 18c-4-9-15-11-16-4-1 5 8 6 16 4zM32 18c4-9 15-11 16-4 1 5-8 6-16 4z" fill="' + rb + '" stroke="rgba(0,0,0,.25)" stroke-width="1"/><rect x="10" y="26" width="44" height="32" rx="4" fill="' + c + '"/><rect x="10" y="26" width="44" height="32" rx="4" fill="url(#gsh)" opacity=".35"/><rect x="7" y="17" width="50" height="12" rx="3" fill="' + d + '"/><rect x="28" y="17" width="8" height="41" fill="' + rb + '"/><rect x="13" y="30" width="5" height="22" rx="2.5" fill="#fff" opacity=".25"/><defs><linearGradient id="gsh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient></defs></svg>';
+  const GIFTS = [GIFT('#E53935', '#C62828', '#FFD54F'), GIFT('#FBC02D', '#F9A825', '#D32F2F'), GIFT('#43A047', '#2E7D32', '#FFD54F')];
+  let players = null;
   const CRAB = '<svg viewBox="0 -8 120 100" aria-hidden="true" focusable="false">\n<defs>\n<radialGradient id="crsh" cx="45%" cy="30%" r="75%"><stop offset="0" stop-color="#FF8A5B"/><stop offset=".6" stop-color="#E84A2B"/><stop offset="1" stop-color="#B42A18"/></radialGradient>\n<linearGradient id="crhat" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E5383B"/><stop offset="1" stop-color="#A4161A"/></linearGradient>\n</defs>\n<g stroke="#C9381F" stroke-width="4" stroke-linecap="round" fill="none">\n<path d="M28 70 Q14 70 8 80"/><path d="M30 76 Q18 80 14 90"/><path d="M92 70 Q106 70 112 80"/><path d="M90 76 Q102 80 106 90"/>\n</g>\n<ellipse cx="60" cy="68" rx="36" ry="24" fill="url(#crsh)"/>\n<path d="M30 62 Q60 50 90 62" stroke="#FFB089" stroke-width="2" fill="none" opacity=".6"/>\n<circle cx="44" cy="74" r="2.2" fill="#FFB089" opacity=".7"/><circle cx="76" cy="74" r="2.2" fill="#FFB089" opacity=".7"/><circle cx="60" cy="80" r="2" fill="#FFB089" opacity=".6"/>\n<path d="M50 50 L46 34" stroke="#D9431F" stroke-width="4" stroke-linecap="round"/><path d="M70 50 L74 34" stroke="#D9431F" stroke-width="4" stroke-linecap="round"/>\n<circle cx="46" cy="30" r="8" fill="#fff" stroke="#8A1F10" stroke-width="1.2"/><circle cx="74" cy="30" r="8" fill="#fff" stroke="#8A1F10" stroke-width="1.2"/>\n<circle class="pu" cx="48" cy="31" r="3.6" fill="#1B1B1B"/><circle class="pu" cx="76" cy="31" r="3.6" fill="#1B1B1B"/>\n<circle cx="49.3" cy="29.6" r="1.2" fill="#fff"/><circle cx="77.3" cy="29.6" r="1.2" fill="#fff"/>\n<path d="M38 26 Q46 20 54 25 L54 28 Q46 24 38 29z" fill="#E84A2B"/><path d="M66 25 Q74 20 82 26 L82 29 Q74 24 66 28z" fill="#E84A2B"/>\n<path class="mouth" d="M48 62 Q60 72 72 62" stroke="#5A130A" stroke-width="2.4" fill="none" stroke-linecap="round"/>\n<g transform="translate(0,-7) rotate(-12 60 22)">\n<path d="M48 26 Q52 6 68 4 Q80 4 86 14 Q76 10 72 16 L74 26z" fill="url(#crhat)"/>\n<circle cx="88" cy="15" r="4.5" fill="#fff"/>\n<rect x="45" y="23" width="32" height="7" rx="3.5" fill="#fff"/>\n</g>\n<g class="cl">\n<path d="M22 84 Q10 70 20 60 Q28 56 32 66 L26 70 Q30 76 36 76 Q34 86 22 84z" fill="url(#crsh)" stroke="#8A1F10" stroke-width="1"/>\n<path d="M98 84 Q110 70 100 60 Q92 56 88 66 L94 70 Q90 76 84 76 Q86 86 98 84z" fill="url(#crsh)" stroke="#8A1F10" stroke-width="1"/>\n</g>\n</svg>\n';
   const SHRIMP = '<svg viewBox="0 0 48 40" aria-hidden="true" focusable="false"><path d="M8 28 Q4 14 18 8 Q32 3 40 14 Q44 22 36 26 Q30 30 22 28 Q16 27 12 32 Q9 35 6 33z" fill="#FF8C69" stroke="#C4472C" stroke-width="1.5"/><path d="M18 9 Q22 18 20 27 M26 6 Q30 16 28 27 M33 9 Q36 17 34 25" stroke="#C4472C" stroke-width="1.2" fill="none"/><path d="M6 33 L1 30 M6 33 L2 37 M6 33 L5 39" stroke="#C4472C" stroke-width="1.6" stroke-linecap="round"/><circle cx="38" cy="15" r="1.8" fill="#222"/><path d="M41 12 Q46 4 47 1 M40 11 Q42 3 40 0" stroke="#C4472C" stroke-width="1" fill="none"/></svg>';
   const CANDY = '<svg viewBox="0 0 48 30" aria-hidden="true" focusable="false"><path d="M14 15 L2 6 L5 15 L2 24z" fill="#F7C548" stroke="#B8891F" stroke-width="1.2"/><path d="M34 15 L46 6 L43 15 L46 24z" fill="#F7C548" stroke="#B8891F" stroke-width="1.2"/><ellipse cx="24" cy="15" rx="12" ry="10" fill="#E5383B" stroke="#A4161A" stroke-width="1.2"/><path d="M15 10 Q24 20 33 10 M14 17 Q24 26 34 17" stroke="#fff" stroke-width="2.4" fill="none" opacity=".85"/><ellipse cx="19" cy="10" rx="3" ry="1.6" fill="#fff" opacity=".6"/></svg>';
@@ -1076,13 +1081,14 @@ renderGrid(); renderCart();
     const box = document.getElementById('pod'); if (!box) return; box.hidden = false;
     const by = {}; winners.forEach((w) => { by[w.place] = w; });
     document.getElementById('podRow').innerHTML = [2, 1, 3].map((pl) => { const w = by[pl];
-      return '<div class="pd p' + pl + '"><div class="who' + (w ? '' : ' free') + '">' + (w ? escH(w.name) : 'Вільне місце') + '</div><div class="st">' + STAR + '<b>' + pl + '</b></div><div class="blk"><img src="' + PIMG[pl - 1] + '" alt="" loading="lazy"><span>' + escH(PRIZES[pl - 1]) + '</span></div></div>'; }).join('');
+      return '<div class="pd p' + pl + '"><div class="who' + (w ? '' : ' free') + '">' + (w ? escH(w.name) : 'Вільне місце') + '</div><div class="st">' + STAR + '<b>' + pl + '</b></div><div class="blk"><span class="gift" role="img" aria-label="Подарунок за ' + pl + ' місце">' + GIFTS[pl - 1] + '</span></div></div>'; }).join('');
+    const pc = document.getElementById('podCnt'); if (pc) pc.textContent = players === null ? '' : '👥 Учасників у грі: ' + players;
     const act = document.getElementById('podAct');
     if (winners.length >= 3) act.innerHTML = 'Усі подарунки розіграно — вітаємо переможців! 🎉';
     else if (reg) act.innerHTML = 'Ви берете участь, <b>' + escH(reg.name) + '</b> ✓ Шукайте краба!';
     else { act.innerHTML = '<button type="button">Взяти участь</button>'; act.querySelector('button').onclick = () => regBox(() => { paintPod(); notice(CRAB + '<h3>Гра почалась! 🎉</h3><p>Бажаємо вам <b style="color:#FFE08A">терпіння і кмітливості</b>! 🍀</p><p>Краб-воришка визирає з-за товарів — будьте уважні 👀</p>', 'Почати гру!'); }); }
   }
-  function loadTop() { if (!GAS) { paintPod(); return; } fetch(GAS + '?a=top').then((r) => r.json()).then((j) => { winners = j.winners || []; paintPod(); }).catch(() => paintPod()); }
+  function loadTop() { if (!GAS) { paintPod(); return; } fetch(GAS + '?a=top').then((r) => r.json()).then((j) => { winners = j.winners || []; if (typeof j.players === 'number') players = j.players; paintPod(); }).catch(() => paintPod()); }
   function regBox(done, title) {
     const w = document.createElement('div'); w.className = 'cwin'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true');
     w.innerHTML = '<div class="box">' + CRAB + '<h3>' + (title || 'Реєстрація у грі') + '</h3><p>Щоб ми знали, кому вручити подарунок.</p><form novalidate><label>Ваше ім\'я<input name="n" autocomplete="given-name" maxlength="30" required></label><label>Телефон<input name="p" type="tel" inputmode="tel" autocomplete="tel" placeholder="0XX XXX XX XX" maxlength="18" required></label><p class="fine">На п\'єдесталі покажемо лише ім\'я. Телефон бачить тільки продавець.</p><div class="err" aria-live="polite"></div><div class="row2"><button type="submit">Готово</button><button type="button" class="ghost">Пізніше</button></div></form></div>';
@@ -1094,7 +1100,7 @@ renderGrid(); renderCart();
       if (n.length < 2) { er.textContent = 'Вкажіть ім\'я.'; f.n.focus(); return; }
       if (p.replace(/\D/g, '').length < 10) { er.textContent = 'Вкажіть номер телефону повністю.'; f.p.focus(); return; }
       reg = { name: n, phone: p, id: (reg && reg.id) || ('u' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7)) }; LS('dm_reg', JSON.stringify(reg));
-      if (GAS) api(Object.assign({ a: 'reg' }, reg)).catch(() => {});
+      if (GAS) api(Object.assign({ a: 'reg' }, reg)).then((j) => { if (j && typeof j.players === 'number') { players = j.players; paintPod(); } }).catch(() => {});
       close(); done && done(); };
   }
   let item = LS('dm_item'), code = LS('dm_crab_code'), falling = null, peek = null, eating = false, misses = 0, toastT = null;
