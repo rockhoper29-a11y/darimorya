@@ -1239,7 +1239,7 @@ renderGrid(); renderCart();
     row.style.position = 'relative';
     const sm = document.createElement('button'); sm.type = 'button'; sm.className = 'tabsnow'; sm.setAttribute('aria-label', 'Сніговик'); sm.innerHTML = '<img src="img/snowman2.webp" alt="">'; row.appendChild(sm);
     const place = () => { const rr = row.getBoundingClientRect(), tr = tab.getBoundingClientRect(); let cx = tr.right - 30; try { const tn = [...tab.childNodes].find((n) => n.nodeType === 3 && n.textContent.indexOf('про') >= 0); if (tn) { const i = tn.textContent.indexOf('про'), rg = document.createRange(); rg.setStart(tn, i); rg.setEnd(tn, i + 3); const q = rg.getBoundingClientRect(); if (q.width) cx = q.left + q.width / 2; } } catch (e) {} sm.style.left = (cx - rr.left - 25) + 'px'; sm.style.top = (tr.top - rr.top - 72) + 'px'; };
-    place(); addEventListener('resize', place); setTimeout(place, 800);
+    place(); addEventListener('resize', place); setTimeout(place, 800); setTimeout(place, 2500); if (document.fonts && document.fonts.ready) document.fonts.ready.then(place); if (window.ResizeObserver) new ResizeObserver(place).observe(row);
     sm.addEventListener('click', (e) => { e.stopPropagation(); if (used('snow')) { empty('snow'); return; } sm.classList.remove('wig'); void sm.offsetWidth; sm.classList.add('wig'); const r = sm.getBoundingClientRect(); if (fall('snow', r.left + r.width / 2, r.top + r.height * 0.5)) toast('Сніговик зліпив сніжку ❄️ Ловіть!', 2200); });
   })();
   // торшер: лампочка
