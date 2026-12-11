@@ -934,6 +934,37 @@ renderGrid(); renderCart();
   L.addEventListener('click', () => { L.classList.add('pull'); setTimeout(() => { L.classList.remove('pull'); on = !on; paint(); try { localStorage.setItem('dm_lamp', on ? '1' : '0'); } catch (e) {} }, 160); });
 })();
 </script>
+<style>
+.xmsay{position:absolute;z-index:22;left:0;top:0;pointer-events:none;transform-origin:22px 0;animation:xmsay 4.2s ease-out forwards}
+.xmsay .cl{position:relative;padding:9px 16px 10px;border-radius:999px;background:#FFFDF6;color:#B3261E;font:800 15px/1.15 system-ui,-apple-system,sans-serif;white-space:nowrap;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.28),inset 0 -3px 0 rgba(0,0,0,.05)}
+.xmsay .cl small{display:block;font-size:11px;font-weight:800;color:#1F6F5C;letter-spacing:.5px}
+.xmsay .cl::before,.xmsay .cl::after{content:"";position:absolute;background:#FFFDF6;border-radius:50%;z-index:-1}
+.xmsay .cl::before{width:44px;height:36px;left:18%;top:-14px}
+.xmsay .cl::after{width:54px;height:42px;right:14%;top:-17px}
+.xmsay i{position:absolute;background:#FFFDF6;border-radius:50%;box-shadow:0 2px 5px rgba(0,0,0,.18)}
+.xmsay .t1{width:11px;height:11px;left:16px;top:-14px}.xmsay .t2{width:6px;height:6px;left:12px;top:-24px}
+@keyframes xmsay{0%{opacity:0;transform:scale(.3)}9%{opacity:1;transform:scale(1.08)}14%{transform:scale(1)}62%{opacity:1;filter:blur(0);transform:scale(1) translateY(0)}100%{opacity:0;filter:blur(7px);transform:scale(1.22) translateY(-16px)}}
+@media (prefers-reduced-motion:reduce){.xmsay{animation-duration:3s}}
+</style>
+<script>
+(() => { const sl = document.querySelector('.sleigh .sl'); if (!sl) return;
+  let prev = null;
+  setInterval(() => {
+    if (document.hidden) { prev = null; return; }
+    const r = sl.getBoundingClientRect(), cx = r.left + r.width / 2, mid = innerWidth / 2;
+    if (prev !== null && prev < mid && cx >= mid && r.bottom > 0) {
+      const ax = r.left + r.width * 0.19, b = document.createElement('div'); b.className = 'xmsay'; b.setAttribute('role', 'status');
+      b.innerHTML = '<i class="t2"></i><i class="t1"></i><div class="cl"><small>Хо-хо-хо!</small>Щасливого Різдва! 🎄</div>';
+      document.body.appendChild(b);
+      const w = b.offsetWidth, x = Math.max(8, Math.min(innerWidth - w - 8, ax - 22));
+      b.style.left = x + 'px'; b.style.top = (r.bottom + scrollY + 24) + 'px'; b.style.transformOrigin = (ax - x) + 'px 0';
+      const t1 = b.querySelector('.t1'), t2 = b.querySelector('.t2'); t1.style.left = (ax - x - 4) + 'px'; t2.style.left = (ax - x - 6) + 'px';
+      setTimeout(() => b.remove(), 4400);
+    }
+    prev = cx;
+  }, 100);
+})();
+</script>
 <script>
 (() => {
   const GAME_ON = false; // гра «Краб-воришка»: true — увімкнути
