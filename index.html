@@ -1199,7 +1199,7 @@ renderGrid(); renderCart();
   // ---- падіння предмета ----
   function fall(kind, x0, y0, jump) {
     if (code || item || falling) return false;
-    const b = document.createElement('button'); b.type = 'button'; b.className = 'bait'; b.setAttribute('aria-label', 'Зловити: ' + ITEMS[kind].name); b.innerHTML = ITEMS[kind].svg; document.body.appendChild(b);
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'bait'; b.dataset.k = kind; b.setAttribute('aria-label', 'Зловити: ' + ITEMS[kind].name); b.innerHTML = ITEMS[kind].svg; document.body.appendChild(b);
     const J = jump ? 1100 : 0, t0 = performance.now() + J, dur = jump ? 4600 : 3600, yEnd = innerHeight + 40; falling = b;
     if (jump) { const ys = y0; y0 = Math.max(70, y0 - 150); const tj = performance.now(); b.classList.add('pop');
       const up = (t) => { if (falling !== b) return; const k = Math.min(1, (t - tj) / J), e = 1 - Math.pow(1 - Math.min(1, k * 1.6), 3); b.style.left = x0 + 'px'; b.style.top = (ys + (y0 - ys) * e + (k > .62 ? Math.sin((k - .62) * 26) * 5 : 0)) + 'px'; b.style.transform = 'scale(' + (0.3 + 0.7 * e) + ') rotate(' + (k * 360 * (k < .62 ? 1 : 0) + Math.sin(k * 20) * 12) + 'deg)'; if (k < 1) requestAnimationFrame(up); };
@@ -1241,7 +1241,10 @@ renderGrid(); renderCart();
   })();
   // торшер: лампочка
   const lb = document.getElementById('lampBtn');
-  if (lb) lb.addEventListener('click', () => { if (used('bulb')) { empty('bulb', true); return; } const r = lb.getBoundingClientRect(); setTimeout(() => { if (fall('bulb', r.left + r.width / 2, r.top + r.height * 0.3)) toast('Дзинь! З торшера випала лампочка 💡 Ловіть!', 2200); }, 200); });
+  if (lb) lb.addEventListener('click', () => { if (used('bulb')) { empty('bulb', true); return; } const r = lb.getBoundingClientRect(); setTimeout(() => { if (fall('bulb', r.left + r.width / 2, r.top + r.height * 0.3)) toast('Клац! Торшер згас — лампочка випала 💡 Ловіть!', 2200); lampSync(); }, 200); });
+  // торшер не світить, поки лампочка «гуляє»: падає, у вас у руках або віддана крабу
+  function lampSync() { if (!lb) return; const out = used('bulb') || item === 'bulb' || (falling && falling.dataset.k === 'bulb'); lb.classList.toggle('on', !out); }
+  if (lb) { lampSync(); setInterval(lampSync, 400); }
   // Санта: цукерка
   const sl = document.querySelector('.sleigh .sl');
   if (sl) sl.addEventListener('click', (e) => { e.stopPropagation(); if (used('candy')) { empty('candy'); return; } const r = sl.getBoundingClientRect(); if (fall('candy', r.left + r.width * 0.25, r.top + r.height * 0.4)) toast('Санта щось кинув! 🍬 Ловіть!', 2000); else if (!code && item) toast('Хо-хо-хо! 🎅', 1500); });
