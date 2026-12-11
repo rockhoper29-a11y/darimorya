@@ -1269,7 +1269,7 @@ renderGrid(); renderCart();
     requestAnimationFrame(() => requestAnimationFrame(() => { p.classList.add('up'); setTimeout(() => { if (peek === p) p.classList.add('look'); }, 500); }));
     p.querySelector('.cb').addEventListener('click', () => {
       if (eating) { catchIt(p); return; }
-      misses++; bubble(p, tease(), 2300); hideCrab('dash');
+      misses++; bubble(p, tease(), 3800); hideCrab('dash');
     });
     p._t = setTimeout(() => { if (peek === p && !eating) hideCrab('duck'); }, 4200);
     if (!LS('dm_crab_seen')) { LS('dm_crab_seen', '1'); toast('🦀 Гра «Хапай краба»! Спіймайте його — і отримаєте подарунок 🎁', 4200); }
@@ -1283,9 +1283,9 @@ renderGrid(); renderCart();
     item = null; LS('dm_item', null); paintBadge(); clearTimeout(p._t);
     requestAnimationFrame(() => { f.style.left = (cr.left + cr.width / 2) + 'px'; f.style.top = (cr.top + cr.height - 14) + 'px'; });
     setTimeout(() => { f.remove(); if (peek !== p) return;
-      if (kind !== 'shrimp') { bubble(p, pick(NO[kind]), 2400); if (kind === 'snow') { throwBack(p); setTimeout(() => hideCrab('dash'), 900); } else setTimeout(() => hideCrab('dash'), 700); tried(kind); return; }
+      if (kind !== 'shrimp') { bubble(p, pick(NO[kind]), 4000); if (kind === 'snow') { throwBack(p); setTimeout(() => hideCrab('dash'), 900); } else setTimeout(() => hideCrab('dash'), 700); tried(kind); return; }
       eating = true; p.querySelector('.sh').innerHTML = SHRIMP; p.classList.remove('look'); p.classList.add('eat'); bubble(p, 'Ням-ням! 😋', 1300); toast('Краб їсть! Швидко тисніть на нього! 👆', 2600);
-      p._t = setTimeout(() => { if (peek === p && eating) { bubble(p, 'Дякую за креветку, бувай! 👋', 1800); hideCrab('duck'); } }, 4200); }, 600);
+      p._t = setTimeout(() => { if (peek === p && eating) { bubble(p, 'Дякую за креветку, бувай! 👋', 3200); hideCrab('duck'); } }, 4200); }, 600);
   });
   function catchIt(p) {
     eating = false; clearTimeout(p._t); p.classList.remove('eat'); p.classList.add('caught');
