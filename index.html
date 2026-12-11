@@ -949,7 +949,7 @@ renderGrid(); renderCart();
     requestAnimationFrame(() => requestAnimationFrame(() => { p.classList.add('up'); setTimeout(() => { if (peek === p) p.classList.add('look'); }, 500); }));
     p.querySelector('.cb').addEventListener('click', () => {
       if (eating) { catchIt(p); return; }
-      misses++; bubble(p, misses > 4 && !item && misses % 3 === 0 ? 'Шукай смаколик… логотип щось приховує 😉' : pick(TEASE), 1900); hideCrab('dash');
+      misses++; bubble(p, pick(TEASE), 1900); hideCrab('dash');
     });
     p._t = setTimeout(() => { if (peek === p && !eating) hideCrab('duck'); }, 4200);
     if (!LS('dm_crab_seen')) { LS('dm_crab_seen', '1'); toast('🦀 Краб-воришка! Спіймайте його — і отримаєте банку тунця в подарунок 🥫', 4200); }
