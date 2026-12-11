@@ -1038,6 +1038,7 @@ renderGrid(); renderCart();
 (() => { const c = document.querySelector('.hcc'); if (!c) return;
   c.querySelector('.hcr').innerHTML = '<svg viewBox="0 -40 120 132" aria-hidden="true" focusable="false"><defs><radialGradient id="hcsh" cx="45%" cy="30%" r="75%"><stop offset="0" stop-color="#FF8A5B"/><stop offset=".6" stop-color="#E84A2B"/><stop offset="1" stop-color="#B42A18"/></radialGradient><linearGradient id="hchat" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E5383B"/><stop offset="1" stop-color="#A4161A"/></linearGradient></defs><g class="arm"><path d="M90 66 Q104 52 104 30" stroke="#C9381F" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M104 32 Q90 22 96 8 Q100 0 108 6 L104 12 Q110 16 114 12 Q120 24 104 32z" fill="url(#hcsh)" stroke="#8A1F10" stroke-width="1"/></g><ellipse cx="60" cy="68" rx="36" ry="24" fill="url(#hcsh)"/><path d="M30 62 Q60 50 90 62" stroke="#FFB089" stroke-width="2" fill="none" opacity=".6"/><path d="M50 50 L46 34" stroke="#D9431F" stroke-width="4" stroke-linecap="round"/><path d="M70 50 L74 34" stroke="#D9431F" stroke-width="4" stroke-linecap="round"/><circle cx="46" cy="30" r="8" fill="#fff" stroke="#8A1F10" stroke-width="1.2"/><circle cx="74" cy="30" r="8" fill="#fff" stroke="#8A1F10" stroke-width="1.2"/><circle cx="48" cy="31" r="3.6" fill="#1B1B1B"/><circle cx="76" cy="31" r="3.6" fill="#1B1B1B"/><circle cx="49.3" cy="29.6" r="1.2" fill="#fff"/><circle cx="77.3" cy="29.6" r="1.2" fill="#fff"/><path d="M38 26 Q46 20 54 25 L54 28 Q46 24 38 29z" fill="#E84A2B"/><path d="M66 25 Q74 20 82 26 L82 29 Q74 24 66 28z" fill="#E84A2B"/><path d="M48 60 Q60 70 72 60" stroke="#5A130A" stroke-width="2.4" fill="none" stroke-linecap="round"/><g transform="translate(0,-7) rotate(-12 60 22)"><path d="M48 26 Q52 6 68 4 Q80 4 86 14 Q76 10 72 16 L74 26z" fill="url(#hchat)"/><circle cx="88" cy="15" r="4.5" fill="#fff"/><rect x="45" y="23" width="32" height="7" rx="3.5" fill="#fff"/></g><path d="M22 84 Q10 70 20 60 Q28 56 32 66 L26 70 Q30 76 36 76 Q34 86 22 84z" fill="url(#hcsh)" stroke="#8A1F10" stroke-width="1"/></svg>';
   const LINES = ['Скоро новорічна гра — спіймай мене! 🎁', 'Готуйтеся — скоро новорічна гра! 🎄', 'Скоро гра! Хто мене впіймає — отримає подарунок 🎁'];
+  const LIVE = ['Гра почалась! Спіймай мене! 🦀', 'Гра почалась! Ану, спіймай мене! 😜', 'Гра почалась! Хто перший мене схопить? 🎁'];
   let k = 0;
   const show = () => {
     if (document.hidden) return;
@@ -1045,7 +1046,7 @@ renderGrid(); renderCart();
     c.classList.remove('down'); c.classList.add('up');
     setTimeout(() => {
       const r2 = c.getBoundingClientRect(), b = document.createElement('div'); b.className = 'xmsay still'; b.setAttribute('role', 'status');
-      b.innerHTML = '<i class="t2"></i><i class="t1"></i><div class="cl"><small>Хе-хе-хе!</small>' + LINES[k++ % LINES.length] + '</div>';
+      b.innerHTML = '<i class="t2"></i><i class="t1"></i><div class="cl"><small>Хе-хе-хе!</small>' + (window.DM_GAME_ON ? LIVE : LINES)[k++ % (window.DM_GAME_ON ? LIVE : LINES).length] + '</div>';
       b.style.animationDuration = '6.6s'; document.body.appendChild(b);
       const ax = r2.left + r2.width / 2 + 6, w = b.offsetWidth, x = Math.max(8, Math.min(innerWidth - w - 8, ax - w / 2));
       b.style.left = x + 'px'; const hr = c.querySelector('.hcr').getBoundingClientRect(); b.style.top = (hr.top + 14 + scrollY - b.offsetHeight - 26) + 'px'; b.style.transformOrigin = (ax - x) + 'px 100%';
@@ -1060,6 +1061,7 @@ renderGrid(); renderCart();
 <script>
 (() => {
   const GAME_ON = true; // гра «Краб-воришка»: true — увімкнути
+  window.DM_GAME_ON = GAME_ON;
   if (!GAME_ON) return;
   const GAS = window.DM_GAS || ''; // адреса Google-таблиці (Apps Script /exec)
   const PRIZES = ['Ікра кети Premium — 100 г', 'Ковбаска «Скандинавська»', 'Банка тунця'];
