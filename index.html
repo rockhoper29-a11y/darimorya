@@ -916,7 +916,7 @@ renderGrid(); renderCart();
   });
   let seen = false; try { seen = !!localStorage.getItem('dm_mu_seen'); } catch (e) {}
   // підказка — через ~2,5 с після того, як сани пролетіли (виліт на 3-й с, проліт 13,6 с, цикл 34 с)
-  const T0 = 3000 + 13600 + 2500, CYCLE = 34000; let k = 0;
+  const T0 = 31500, CYCLE = 34000; let k = 0;
   const tip = () => { if (!document.hidden && !(on && au.paused)) showHint(on ? '🔊 Натисніть, щоб вимкнути звук' : (k === 0 && !seen ? '🎵 Увімкніть новорічне радіо!' : '🎵 Новорічне радіо — натисніть'), 4500); k++; };
   setTimeout(() => { tip(); setInterval(tip, CYCLE * 2); }, T0);
   paint();
@@ -980,7 +980,7 @@ renderGrid(); renderCart();
 .hcc.up .hcr{transform:translateY(16%)}
 .hcc.down .hcr{transition:transform .45s ease-in;transform:translateY(105%)}
 .hcr .arm{transform-origin:90px 66px;transform-box:view-box}
-.hcc.up .hcr .arm{animation:hcwave .5s ease-in-out .5s 7 alternate}
+.hcc.up .hcr .arm{animation:hcwave .5s ease-in-out .5s 12 alternate}
 @keyframes hcwave{from{transform:rotate(0)}to{transform:rotate(-24deg)}}
 .xmsay.still{animation-name:crsay}
 @keyframes crsay{0%{opacity:0;transform:scale(.3)}9%{opacity:1;transform:scale(1.08)}14%{transform:scale(1)}72%{opacity:1;filter:blur(0);transform:scale(1)}100%{opacity:0;filter:blur(6px);transform:scale(1.15) translateY(-12px)}}
@@ -997,13 +997,13 @@ renderGrid(); renderCart();
     setTimeout(() => {
       const r2 = c.getBoundingClientRect(), b = document.createElement('div'); b.className = 'xmsay still'; b.setAttribute('role', 'status');
       b.innerHTML = '<i class="t2"></i><i class="t1"></i><div class="cl"><small>Хе-хе-хе!</small>' + LINES[k++ % LINES.length] + '</div>';
-      b.style.animationDuration = '3.8s'; document.body.appendChild(b);
+      b.style.animationDuration = '6.6s'; document.body.appendChild(b);
       const ax = r2.left + r2.width / 2 + 6, w = b.offsetWidth, x = Math.max(8, Math.min(innerWidth - w - 8, ax - w / 2));
       b.style.left = x + 'px'; const hr = c.querySelector('.hcr').getBoundingClientRect(); b.style.top = (hr.top + 14 + scrollY - b.offsetHeight - 26) + 'px'; b.style.transformOrigin = (ax - x) + 'px 100%';
       b.querySelector('.t1').style.left = (ax - x - 4) + 'px'; b.querySelector('.t2').style.left = (ax - x - 2) + 'px';
-      setTimeout(() => b.remove(), 4000);
+      setTimeout(() => b.remove(), 6800);
     }, 550);
-    setTimeout(() => { c.classList.remove('up'); c.classList.add('down'); }, 4300);
+    setTimeout(() => { c.classList.remove('up'); c.classList.add('down'); }, 7400);
   };
   setTimeout(() => { show(); setInterval(show, 34000); }, 22000);
 })();
