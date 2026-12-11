@@ -1111,7 +1111,10 @@ renderGrid(); renderCart();
   if (item && !ITEMS[item]) item = null;
   const toast = (t, ms) => { let el = document.getElementById('ctoast'); if (!el) { el = document.createElement('div'); el.id = 'ctoast'; el.className = 'ctoast'; el.setAttribute('role', 'status'); document.body.appendChild(el); } el.textContent = t; el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), ms || 3200); };
   const bubble = (p, t, ms) => { const r = p.getBoundingClientRect(); const b = document.createElement('div'); b.className = 'cbub'; b.textContent = t; b.style.left = Math.min(innerWidth - 120, Math.max(120, r.left + r.width / 2)) + 'px'; b.style.top = (r.top - 8) + 'px'; document.body.appendChild(b); setTimeout(() => b.classList.add('out'), (ms || 1700) - 300); setTimeout(() => b.remove(), ms || 1700); };
-  const TEASE = ['Хе-хе, не спіймав! 🦀', 'Повз! 😜', 'Клац-клац — і нема!', 'А я вже не тут 😏', 'Спритніше треба! 😄', 'Ловив-ловив, та не зловив 😂', 'Бе-бе-бе 😛', 'Мене так просто не взяти!', 'Я швидший за креветку! 💨', 'Ой, лоскотно! 🤭', 'Ще б трохи — і майже 😅', 'Пошукай-но краще!', 'Без смаколика — ні-ні! 🙅', 'Хто тут? Нікого! 👀', 'Наступного разу — може 😉'];
+  const TEASE = ['Хе-хе, не спіймав! 🦀', 'Повз! 😜', 'Клац-клац — і нема!', 'А я вже не тут 😏', 'Спритніше треба! 😄', 'Ловив-ловив, та не зловив 😂', 'Бе-бе-бе 😛', 'Мене так просто не взяти!', 'Я швидший за креветку! 💨', 'Ой, лоскотно! 🤭', 'Ще б трохи — і майже 😅', 'Хто тут? Нікого! 👀', 'Наступного разу — може 😉',
+    'Я бічком-бічком — і втік! 🦀💨', 'Не щипайся! Це я тут щипаюсь 😤', 'Ой, ледь не схопив! Серце в клешнях 😮', 'Хапай краба, поки не втік! Ой… вже втік 😂', 'Я сьогодні в шапці — святковий і невловимий 🎅', 'Ще разок? Ну спробуй-спробуй 😜', 'Клешнями махаю — тебе не боюся! 👋', 'Мій дід ловив — не зловив. І ти не зловиш 😆', 'Шукай-шукай, я тут ненадовго 🫣', 'Ти мене лоскочеш, а не ловиш 🤭'];
+  const HINTS = ['Без смаколика — ні-ні! 🙅', 'Хто шукає серед прикрас — той щось та знайде 😉🎄', 'Санта, лампа, логотип… а що, як там щось сховано? 🤫', 'Ех, зараз би креветочку… 🦐', 'Хто мені смаколик замовить — той мене і схопить 😋', 'Голодний краб — невловимий краб! Нагодуй мене 😏'];
+  const tease = () => Math.random() < 0.35 ? pick(HINTS) : pick(TEASE);
   const NO = {
     cone: ['Шишку? Я ж не білка! 🐿️', 'Сам гризи свою шишку! Бе-бе-бе 😛', 'Фу, ялинкове! Мені б креветочку 😋'],
     candy: ['Ти чого? Сам їж таке! Бе-бе-бе 😛', 'Фу, солодке! Я ж краб, а не ведмідь 🙄', 'Цукерку — собі! Мені б креветочку 😋'],
@@ -1147,11 +1150,10 @@ renderGrid(); renderCart();
     LS('dm_hint', '1'); LS('dm_hint1n', cards[Math.floor(cards.length / 2)].dataset.order); h1Place();
     toast('⭐ Серед товарів з\'явилась зірочка-підказка — знайди її біля кнопки «Замовити»!', 4200);
   }
-  const grd = document.getElementById('grid'); if (grd && window.MutationObserver) new MutationObserver(() => { if (hintLv() >= 1) h1Place(); }).observe(grd, { childList: true });
-  setTimeout(() => { if (hintLv() >= 1) h1Place(); }, 500);
+
   function tried(kind) {
     const t = (LS('dm_tried') || '').split(',').filter(Boolean); if (t.indexOf(kind) < 0) t.push(kind); LS('dm_tried', t.join(','));
-    if (['candy', 'cone', 'bulb'].every((k) => t.indexOf(k) >= 0) && hintLv() < 2) { LS('dm_hint', '2'); setTimeout(() => snowman(true), 2600); }
+    
   }
   let snow = null;
   function snowSay() {
@@ -1232,7 +1234,7 @@ renderGrid(); renderCart();
     requestAnimationFrame(() => requestAnimationFrame(() => { p.classList.add('up'); setTimeout(() => { if (peek === p) p.classList.add('look'); }, 500); }));
     p.querySelector('.cb').addEventListener('click', () => {
       if (eating) { catchIt(p); return; }
-      misses++; bubble(p, pick(TEASE), 1900); hideCrab('dash'); if (misses >= 5) setTimeout(hint1, 1300);
+      misses++; bubble(p, tease(), 2300); hideCrab('dash');
     });
     p._t = setTimeout(() => { if (peek === p && !eating) hideCrab('duck'); }, 4200);
     if (!LS('dm_crab_seen')) { LS('dm_crab_seen', '1'); toast('🦀 Гра «Хапай краба»! Спіймайте його — і отримаєте подарунок 🎁', 4200); }
@@ -1275,7 +1277,6 @@ renderGrid(); renderCart();
     document.body.appendChild(w); const bt = w.querySelector('button'); bt.focus();
     const close = () => w.remove(); bt.addEventListener('click', close); w.addEventListener('click', (e) => { if (e.target === w) close(); });
   }
-  if (hintLv() >= 2 && !code) setTimeout(() => snowman(true), 3000);
   window.crabCode = () => (code && code.indexOf('КРАБ') === 0 ? code + (LS('dm_place') ? ' (' + LS('dm_place') + ' місце)' : '') : null);
   loadTop();
   const loop = () => { show(); setTimeout(loop, 9000 + Math.random() * 9000); };
