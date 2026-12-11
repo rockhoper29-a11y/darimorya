@@ -942,8 +942,8 @@ renderGrid(); renderCart();
 .xmsay .cl::before{width:44px;height:36px;left:18%;top:-14px}
 .xmsay .cl::after{width:54px;height:42px;right:14%;top:-17px}
 .xmsay i{position:absolute;background:#FFFDF6;border-radius:50%;box-shadow:0 2px 5px rgba(0,0,0,.18)}
-.xmsay .t1{width:11px;height:11px;left:16px;top:-14px}.xmsay .t2{width:6px;height:6px;left:12px;top:-24px}
-@keyframes xmsay{0%{opacity:0;transform:scale(.3)}9%{opacity:1;transform:scale(1.08)}14%{transform:scale(1)}62%{opacity:1;filter:blur(0);transform:scale(1) translateY(0)}100%{opacity:0;filter:blur(7px);transform:scale(1.22) translateY(-16px)}}
+.xmsay .t1{width:11px;height:11px;left:16px;bottom:-14px}.xmsay .t2{width:6px;height:6px;left:12px;bottom:-24px}
+@keyframes xmsay{0%{opacity:0;transform:scale(.3)}9%{opacity:1;transform:scale(1.08)}14%{transform:scale(1)}62%{opacity:1;filter:blur(0);transform:scale(1) translateY(0)}100%{opacity:0;filter:blur(7px);transform:scale(1.22) translateY(-18px)}}
 @media (prefers-reduced-motion:reduce){.xmsay{animation-duration:3s}}
 </style>
 <script>
@@ -953,11 +953,11 @@ renderGrid(); renderCart();
     if (document.hidden) { prev = null; return; }
     const r = sl.getBoundingClientRect(), cx = r.left + r.width / 2, mid = innerWidth / 2;
     if (prev !== null && prev < mid && cx >= mid && r.bottom > 0) {
-      const ax = r.left + r.width * 0.19, b = document.createElement('div'); b.className = 'xmsay'; b.setAttribute('role', 'status');
+      const ax = r.left + r.width * 0.21, b = document.createElement('div'); b.className = 'xmsay'; b.setAttribute('role', 'status');
       b.innerHTML = '<i class="t2"></i><i class="t1"></i><div class="cl"><small>Хо-хо-хо!</small>Щасливого Різдва! 🎄</div>';
       document.body.appendChild(b);
       const w = b.offsetWidth, x = Math.max(8, Math.min(innerWidth - w - 8, ax - 22));
-      b.style.left = x + 'px'; b.style.top = (r.bottom + scrollY + 24) + 'px'; b.style.transformOrigin = (ax - x) + 'px 0';
+      b.style.left = x + 'px'; b.style.top = (r.top + scrollY - b.offsetHeight - 22) + 'px'; b.style.transformOrigin = (ax - x) + 'px 100%';
       const t1 = b.querySelector('.t1'), t2 = b.querySelector('.t2'); t1.style.left = (ax - x - 4) + 'px'; t2.style.left = (ax - x - 6) + 'px';
       setTimeout(() => b.remove(), 4400);
     }
