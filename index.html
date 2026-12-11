@@ -1220,28 +1220,33 @@ renderGrid(); renderCart();
     if (code) return;
     taps++; clearTimeout(tapT); tapT = setTimeout(() => { taps = 0; }, 2500);
     lg.style.setProperty('--amp', ['2deg', '7deg', '14deg'][Math.min(taps, 3) - 1]); lg.classList.remove('shake'); void lg.offsetWidth; lg.classList.add('shake');
-    if (taps >= 3) { taps = 0; const r = lg.getBoundingClientRect(); if (fall('cone', r.left + r.width / 2, r.top + r.height * 0.7)) toast('Ой! З логотипу щось випало — ловіть! 🌲', 2200); }
+    if (taps >= 3) { taps = 0; if (used('cone')) { empty('cone'); return; } const r = lg.getBoundingClientRect(); if (fall('cone', r.left + r.width / 2, r.top + r.height * 0.7)) toast('Ой! З логотипу щось випало — ловіть! 🌲', 2200); }
   });
   // креветка захована в «Пивній Гренландії» (№9): вистрибує при натисканні «Замовити»
   document.addEventListener('click', (e) => { const o = e.target.closest && e.target.closest('[data-order="9"]'); if (!o) return;
     const r = o.getBoundingClientRect(); setTimeout(() => { if (fall('shrimp', r.left + r.width / 2, r.top + r.height / 2, true)) toast('Ого! З креветки вистрибнула креветочка — ловіть! 🦐', 2600); }, 250); }, true);
+  const used = (k) => (LS('dm_tried') || '').split(',').indexOf(k) >= 0;
+  let quiet = {};
+  const empty = (k, soft) => { if (code) return;
+    if (soft && quiet[k]) { toast('Тут приманки вже немає 🙃', 1800); return; } quiet[k] = 1;
+    notice('<div style="font-size:48px;line-height:1">🙃</div><h3>Тут уже порожньо</h3><p>Ви вже знайшли тут приманку — більше немає. Шукайте далі! 🔎</p>', 'Добре'); };
   // радіо: навушники
   const mb = document.getElementById('muBtn');
-  if (mb) mb.addEventListener('click', () => { const r = mb.getBoundingClientRect(); setTimeout(() => { if (fall('phones', r.left + r.width / 2, r.top + r.height * 0.4)) toast('З радіо випали навушники 🎧 Ловіть!', 2200); }, 250); });
+  if (mb) mb.addEventListener('click', () => { if (used('phones')) { empty('phones', true); return; } const r = mb.getBoundingClientRect(); setTimeout(() => { if (fall('phones', r.left + r.width / 2, r.top + r.height * 0.4)) toast('З радіо випали навушники 🎧 Ловіть!', 2200); }, 250); });
   // сніговик на вкладці «Трошки про нас»: сніжка
   (() => { const tab = document.getElementById('tabAb'), row = tab && tab.parentNode; if (!tab) return;
     row.style.position = 'relative';
     const sm = document.createElement('button'); sm.type = 'button'; sm.className = 'tabsnow'; sm.setAttribute('aria-label', 'Сніговик'); sm.innerHTML = '<img src="img/snowman2.webp" alt="">'; row.appendChild(sm);
     const place = () => { const rr = row.getBoundingClientRect(), tr = tab.getBoundingClientRect(); sm.style.left = (tr.right - rr.left - 30) + 'px'; sm.style.top = (tr.top - rr.top - 40) + 'px'; };
     place(); addEventListener('resize', place); setTimeout(place, 800);
-    sm.addEventListener('click', (e) => { e.stopPropagation(); sm.classList.remove('wig'); void sm.offsetWidth; sm.classList.add('wig'); const r = sm.getBoundingClientRect(); if (fall('snow', r.left + r.width / 2, r.top + r.height * 0.5)) toast('Сніговик зліпив сніжку ❄️ Ловіть!', 2200); });
+    sm.addEventListener('click', (e) => { e.stopPropagation(); if (used('snow')) { empty('snow'); return; } sm.classList.remove('wig'); void sm.offsetWidth; sm.classList.add('wig'); const r = sm.getBoundingClientRect(); if (fall('snow', r.left + r.width / 2, r.top + r.height * 0.5)) toast('Сніговик зліпив сніжку ❄️ Ловіть!', 2200); });
   })();
   // торшер: лампочка
   const lb = document.getElementById('lampBtn');
-  if (lb) lb.addEventListener('click', () => { const r = lb.getBoundingClientRect(); setTimeout(() => { if (fall('bulb', r.left + r.width / 2, r.top + r.height * 0.3)) toast('Дзинь! З торшера випала лампочка 💡 Ловіть!', 2200); }, 200); });
+  if (lb) lb.addEventListener('click', () => { if (used('bulb')) { empty('bulb', true); return; } const r = lb.getBoundingClientRect(); setTimeout(() => { if (fall('bulb', r.left + r.width / 2, r.top + r.height * 0.3)) toast('Дзинь! З торшера випала лампочка 💡 Ловіть!', 2200); }, 200); });
   // Санта: цукерка
   const sl = document.querySelector('.sleigh .sl');
-  if (sl) sl.addEventListener('click', (e) => { e.stopPropagation(); const r = sl.getBoundingClientRect(); if (fall('candy', r.left + r.width * 0.25, r.top + r.height * 0.4)) toast('Санта щось кинув! 🍬 Ловіть!', 2000); else if (!code && item) toast('Хо-хо-хо! 🎅', 1500); });
+  if (sl) sl.addEventListener('click', (e) => { e.stopPropagation(); if (used('candy')) { empty('candy'); return; } const r = sl.getBoundingClientRect(); if (fall('candy', r.left + r.width * 0.25, r.top + r.height * 0.4)) toast('Санта щось кинув! 🍬 Ловіть!', 2000); else if (!code && item) toast('Хо-хо-хо! 🎅', 1500); });
   // ---- краб ----
   function targets() {
     const top = (document.getElementById('top') || { offsetHeight: 80 }).offsetHeight + 50;
