@@ -552,7 +552,7 @@ function renderGrid() {
 
 const npVal = () => ({ name: $('npName').value.trim(), phone: $('npPhone').value.trim(), city: $('npCity').value.trim(), branch: $('npBranch').value.trim() });
 function personalText() { const d = npVal(); return orderText() + '\n\nДані для Нової Пошти:\nОтримувач: ' + d.name + '\nТелефон: ' + d.phone + '\nМісто: ' + d.city + '\nВідділення / поштомат: ' + d.branch; }
-function orderText() { return 'Замовлення — Дари моря Berdyansk\n' + (npOn ? '>>> НОВА ПОШТА <<<\n' : '') + cart.map((c) => '№' + c.n + ' ' + c.name + ' — ' + c.qty + ' (' + c.price + ')').join('\n') + (window.crabCode && window.crabCode() ? '\n🎁 Подарунковий код (гра «Краб-воришка»): ' + window.crabCode() : ''); }
+function orderText() { return 'Замовлення — Дари моря Berdyansk\n' + (npOn ? '>>> НОВА ПОШТА <<<\n' : '') + cart.map((c) => '№' + c.n + ' ' + c.name + ' — ' + c.qty + ' (' + c.price + ')').join('\n') + (window.crabCode && window.crabCode() ? '\n🎁 Подарунок за гру «Краб-воришка» — банка тунця, код: ' + window.crabCode() : ''); }
 
 function renderCart() {
   $('cartCount').textContent = cart.length;
@@ -921,7 +921,7 @@ renderGrid(); renderCart();
       toast(hasBait ? 'Хе-хе! Спершу киньте приманку 🦐 (кнопка внизу зліва)' : (misses < 3 ? 'Хе-хе! Без приманки не зловиш 🦀' : 'Підказка: приманка ховається в лампі або в логотипі 😉'), 3200);
     });
     p._t = setTimeout(() => { if (peek === p && !eating) hideCrab(); }, 3800);
-    if (!LS('dm_crab_seen')) { LS('dm_crab_seen', '1'); toast('🦀 Краб-воришка! Спіймайте його — отримаєте новорічний подарунок', 4200); }
+    if (!LS('dm_crab_seen')) { LS('dm_crab_seen', '1'); toast('🦀 Краб-воришка! Спіймайте його — і отримаєте банку тунця в подарунок 🥫', 4200); }
   }
   badge.addEventListener('click', () => {
     if (code) { winBox(); return; }
@@ -941,7 +941,7 @@ renderGrid(); renderCart();
   }
   function winBox() {
     const w = document.createElement('div'); w.className = 'cwin'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true');
-    w.innerHTML = '<div class="box">' + CRAB + '<h3>Спіймали краба-воришку! 🎉</h3><p>Ваш новорічний подарунковий код:</p><div class="code">' + code + '</div><p>Код автоматично додається до вашого замовлення. Антон підготує для вас новорічний сюрприз 🎁</p><button type="button">Ура!</button></div>';
+    w.innerHTML = '<div class="box">' + CRAB + '<h3>Спіймали краба-воришку! 🎉</h3><p>Ваш подарунок — <b style="color:#FFE08A">банка тунця 🐟🥫</b> до замовлення!</p><div class="code">' + code + '</div><p>Код автоматично додається до вашого замовлення — Антон покладе банку тунця разом із вашими покупками 🎁</p><button type="button">Ура!</button></div>';
     document.body.appendChild(w); const bt = w.querySelector('button'); bt.focus();
     const close = () => w.remove(); bt.addEventListener('click', close); w.addEventListener('click', (e) => { if (e.target === w) close(); });
   }
