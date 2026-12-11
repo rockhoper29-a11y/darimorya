@@ -411,6 +411,7 @@ footer p{margin:0 0 10px;font-size:17px;color:var(--mute)}
 .rstat b{color:#FFC94A}.rstat button{all:unset;cursor:pointer;float:right;font-size:18px;padding:0 4px}
 </style>
 <script>
+try { if (/[?&]reset\b/.test(location.search)) { Object.keys(localStorage).filter((k) => /^dm_(reg|item|crab|place|hint|tried|poll|uid)/.test(k)).forEach((k) => localStorage.removeItem(k)); sessionStorage.clear(); history.replaceState(null, '', location.pathname); } } catch (e) {}
 window.DM_GAS = 'https://script.google.com/macros/s/AKfycbyA_YODL8fRHusoWQFPIb4KL13nlEGE2MrdXMWyctxITmFeJgHe8xqBNkyPqlPI7-aA/exec';
 (() => {
   const GAS = window.DM_GAS; if (!GAS) return;
