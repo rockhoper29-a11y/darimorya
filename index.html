@@ -953,27 +953,27 @@ renderGrid(); renderCart();
   const btn = document.getElementById('muBtn'), hint = document.getElementById('muHint');
   if (!btn) return;
   const au = document.createElement('audio'); au.setAttribute('playsinline', ''); au.preload = 'none'; au.volume = 0.5; au.style.display = 'none'; document.body.appendChild(au);
-  let on = false, si = 0, ui = 0, tries = 0, hintT = null, okT = null, unlocked = false, gen = 0;
+  let on = false, si = 0, ui = 0, tries = 0, hintT = null, okT = null, unlocked = false, gen = 0, failedGen = -1;
   const SILENT = 'data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YSADAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==';
   const unlock = () => { if (unlocked) return Promise.resolve(); au.src = SILENT; let p; try { p = au.play(); } catch (e) { p = null; } return (p && p.then ? p : Promise.resolve()).then(() => { unlocked = true; }, () => { unlocked = true; }); };
   const showHint = (t, ms) => { hint.textContent = t; hint.hidden = false; clearTimeout(hintT); if (ms !== 0) hintT = setTimeout(() => { hint.hidden = true; }, ms || 4500); };
   const nx = document.getElementById('muNext');
   const paint = () => { if (nx) nx.hidden = !on; btn.classList.toggle('on', on); btn.setAttribute('aria-label', on ? 'Вимкнути новорічне радіо' : 'Увімкнути новорічне радіо'); };
   function fail(why) {
-    if (!on) return;
-    if (++tries >= ST.reduce((a, s) => a + s.u.length, 0)) { on = false; paint(); au.pause(); showHint('Радіо зараз недоступне 😔 (' + why + ')', 6000); return; }
+    if (!on || failedGen === gen) return; failedGen = gen; // одна помилка — один перехід, без пропуску станцій
+    if (++tries >= ST.reduce((a, s) => a + s.u.length, 0)) { on = false; paint(); au.pause(); showHint('Радіо зараз не підключилось 😔 Спробуйте ще раз (' + why + ')', 7000); return; }
     ui++; if (ui >= ST[si].u.length) { ui = 0; si = (si + 1) % ST.length; } play();
   }
   function play() {
     const st = ST[si]; au.src = st.u[ui % st.u.length]; au.load();
     showHint('📻 Підключаю радіо…', 0);
-    clearTimeout(okT); okT = setTimeout(() => { if (on && au.paused) fail('таймаут'); }, 8000);
+    clearTimeout(okT); okT = setTimeout(() => { if (on && au.paused) fail('таймаут'); }, 9000);
     const my = ++gen, p = au.play();
     if (p && p.catch) p.catch((e) => { if (my !== gen || !on || (e && e.name === 'AbortError')) return; if (e && e.name === 'NotAllowedError') { on = false; paint(); showHint('Натисніть 🔊 ще раз', 4000); } else fail(e && e.name || 'помилка'); });
   }
   au.addEventListener('canplay', () => { if (on && au.paused) { const p = au.play(); if (p && p.catch) p.catch(() => {}); } });
   au.addEventListener('playing', () => { tries = 0; clearTimeout(okT); if (on) showHint('📻 Новорічне радіо · ' + ST[si].n, 4000); });
-  au.addEventListener('error', () => { if (au.src.startsWith('data:')) return; fail('код ' + (au.error ? au.error.code : '?')); });
+  au.addEventListener('error', () => { if (!au.error || !au.src || au.src.startsWith('data:')) return; fail('код ' + au.error.code); });
   if (nx) nx.addEventListener('click', () => { if (!on) return; tries = 0; ui = 0; si = (si + 1) % ST.length; play(); });
   btn.addEventListener('click', () => {
     on = !on; paint();
