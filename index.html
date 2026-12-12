@@ -640,7 +640,7 @@ input,select,textarea{font-size:16px!important}
 <a class="btn send" id="sendMe" style="background:#DA291C" href="https://viber.click/380956406563" target="_blank" rel="noopener">1. Надіслати Антону — з адресою</a>
 <a class="btn send" id="sendOn" style="background:#7360F2" href="https://invite.viber.com/?g2=AQAw6yAGHVHfXkpc2OJvtvBg6EOz6tBMFJNY3zgWB4NTRY%2FUZr1TVCoyb8PHSb3p" target="_blank" rel="noopener">Надіслати замовлення в групу Viber</a>
 <p id="sendHint" style="margin:0;font-size:14px;color:var(--mute)">Текст замовлення скопіюється автоматично — вставте його в групі «Дари моря Київ».</p>
-<p id="sendHintNp" style="margin:0;font-size:14px;color:#E8D9BF">Спочатку натисніть кнопку 1 — відкриється чат з Антоном, вставте текст з адресою. Потім кнопку 2 — вставте в групі замовлення без адреси.</p>
+<p id="sendHintNp" style="margin:0;font-size:14px;color:#E8D9BF">Натисніть кнопку — відкриється чат з Антоном у Viber. Текст замовлення з адресою вже скопійовано: вставте його й надішліть.</p>
 <div id="copied" class="recmsg" hidden>Текст скопійовано — вставте його в чаті й надішліть.</div>
 <div id="cTextMe" hidden style="display:flex;flex-direction:column;gap:6px"><label for="orderTextMe" style="font-size:14px;color:#E8D9BF;font-weight:700">Текст для Антона (з адресою)</label><textarea id="orderTextMe" readonly></textarea><button type="button" class="btn ghost" id="copyMe">Скопіювати текст для Антона</button></div>
 <div id="cText" hidden style="display:flex;flex-direction:column;gap:6px"><label for="orderText" id="orderTextLbl" style="font-size:14px;color:var(--lite);font-weight:700">Текст замовлення</label><textarea id="orderText" readonly></textarea><button type="button" class="btn ghost" id="copyOrder">Скопіювати текст</button></div>
@@ -703,6 +703,7 @@ function renderGrid() {
   }).join('') || (qStr.trim() ? '<div class="nores">Нічого не знайдено за запитом «' + esc(qStr.trim()) + '». Спробуйте інше слово або номер товару.' + (cats.size ? '<br>Можливо, заважає обрана категорія — зніміть галочку.' : '') + '</div>' : '');
 }
 
+const meHref = () => 'viber://chat?number=%2B380956406563&draft=' + encodeURIComponent(personalText());
 const npVal = () => ({ name: $('npName').value.trim(), phone: $('npPhone').value.trim(), city: $('npCity').value.trim(), branch: $('npBranch').value.trim() });
 function personalText() { const d = npVal(); return orderText() + '\n\nДані для Нової Пошти:\nОтримувач: ' + d.name + '\nТелефон: ' + d.phone + '\nМісто: ' + d.city + '\nВідділення / поштомат: ' + d.branch; }
 function orderText() { return 'Замовлення — Дари моря Berdyansk\n' + (npOn ? '>>> НОВА ПОШТА <<<\n' : '') + cart.map((c) => '№' + c.n + ' ' + c.name + ' — ' + c.qty + ' (' + c.price + ')').join('\n') + (window.crabCode && window.crabCode() ? '\n🎁 Подарунок за гру «Хапай краба», код: ' + window.crabCode() : ''); }
@@ -739,7 +740,7 @@ function renderCart() {
   $('cClosed').hidden = ZAPYS_VIDKRYTO;
   $('sendOff').hidden = ZAPYS_VIDKRYTO;
   $('sendOn').hidden = !(ZAPYS_VIDKRYTO && cart.length);
-  $('sendOn').style.display = (ZAPYS_VIDKRYTO && cart.length) ? '' : 'none';
+  $('sendOn').style.display = (ZAPYS_VIDKRYTO && cart.length && !(npOn && cart.length)) ? '' : 'none';
   $('sendHint').hidden = !(ZAPYS_VIDKRYTO && cart.length);
   $('cText').hidden = !cart.length;
   $('cText').style.display = cart.length ? 'flex' : 'none';
@@ -748,15 +749,16 @@ function renderCart() {
   $('npForm').hidden = !np; $('npForm').style.display = np ? 'flex' : 'none';
   const sendMe = np && ZAPYS_VIDKRYTO;
   $('sendMe').hidden = !sendMe; $('sendMe').style.display = sendMe ? '' : 'none';
-  $('sendOn').textContent = np ? '2. Надіслати в групу — без адреси' : 'Надіслати замовлення в групу Viber';
+  $('sendOn').textContent = 'Надіслати замовлення в групу Viber'; $('sendMe').textContent = 'Надіслати замовлення Антону — з адресою';
   $('sendHint').hidden = !(ZAPYS_VIDKRYTO && cart.length) || np; $('sendHintNp').hidden = !sendMe;
   $('cTextMe').hidden = !np; $('cTextMe').style.display = np ? 'flex' : 'none'; $('orderTextMe').value = personalText();
-  $('orderTextLbl').textContent = np ? 'Текст для групи (без адреси)' : 'Текст замовлення';
+  $('orderTextLbl').textContent = 'Текст замовлення'; $('cText').hidden = np || !cart.length; $('cText').style.display = (!np && cart.length) ? 'flex' : 'none';
   $('copyOrder').textContent = np ? 'Скопіювати текст для групи' : 'Скопіювати текст';
   if (MOBILE) {
     $('sendOn').href = 'viber://forward?text=' + encodeURIComponent(orderText()); $('sendOn').removeAttribute('target');
     $('sendHint').textContent = 'Відкриється Viber з готовим замовленням — оберіть групу «Дари моря Київ» і натисніть «Надіслати».';
-    $('sendHintNp').textContent = 'Спочатку кнопка 1 — відкриється чат з Антоном, вставте текст з адресою. Потім кнопка 2 — Viber відкриється з готовим замовленням без адреси: оберіть групу «Дари моря Київ» і надішліть.';
+    $('sendMe').href = meHref(); $('sendMe').removeAttribute('target');
+    $('sendHintNp').textContent = 'Відкриється чат з Антоном у Viber — замовлення з адресою вже буде вписане, просто натисніть «Надіслати». Текст також скопійовано: якщо поле порожнє — вставте його.';
   }
 }
 
@@ -855,7 +857,7 @@ $('pcs').addEventListener('keydown', (e) => { if (e.key === 'Enter') addToCart()
 $('qtyOv').addEventListener('click', (e) => { if (e.target === $('qtyOv')) closeQty(); });
 $('cartBtn').addEventListener('click', () => { renderCart(); $('cartOv').classList.add('open'); });
 $('npChk').addEventListener('change', () => { npOn = $('npChk').checked; try { localStorage.setItem('dm_np', npOn ? '1' : '0'); } catch (e) {} $('copied').hidden = true; renderCart(); });
-['npName', 'npPhone', 'npCity', 'npBranch'].forEach((id) => $(id).addEventListener('input', () => { $('orderTextMe').value = personalText(); $('npErr').hidden = true; }));
+['npName', 'npPhone', 'npCity', 'npBranch'].forEach((id) => $(id).addEventListener('input', () => { $('orderTextMe').value = personalText(); $('npErr').hidden = true; if (MOBILE) $('sendMe').href = meHref(); }));
 const npOk = () => { const d = npVal(); return d.name && d.phone && d.city && d.branch; };
 $('sendMe').addEventListener('click', (e) => { if (!npOk()) { e.preventDefault(); $('npErr').hidden = false; $('npName').focus(); return; } copy(personalText()); $('copied').hidden = false; });
 $('copyMe').addEventListener('click', async () => { if (!npOk()) { $('npErr').hidden = false; return; } const ok = await copy(personalText()); if (!ok) $('orderTextMe').select(); $('copied').hidden = false; });
