@@ -1064,6 +1064,8 @@ renderGrid(); renderCart();
   const T0 = 15500, CYCLE = 34000; let k = 0;
   const tip = () => { if (!document.hidden && !(on && au.paused && !boxOn)) showHint(on ? '🔊 Натисніть, щоб вимкнути звук' : (k === 0 && !seen ? '🎵 Увімкніть новорічне радіо!' : '🎵 Новорічне радіо — натисніть'), 4500); k++; };
   setTimeout(() => { tip(); setInterval(tip, CYCLE * 2); }, T0);
+  // одразу при вході: підказка про радіо й торшер
+  setTimeout(() => { if (!on && !document.hidden) showHint('🎵 Натисніть на радіо — заграє новорічна музика! А торшер вмикає світло 💡', 6500); }, 1200);
   paint();
 })();
 </script>
