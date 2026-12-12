@@ -975,7 +975,7 @@ renderGrid(); renderCart();
   });
   let seen = false; try { seen = !!localStorage.getItem('dm_mu_seen'); } catch (e) {}
   // підказка — через ~2,5 с після того, як сани пролетіли (виліт на 3-й с, проліт 13,6 с, цикл 34 с)
-  const T0 = 31500, CYCLE = 34000; let k = 0;
+  const T0 = 15500, CYCLE = 34000; let k = 0;
   const tip = () => { if (!document.hidden && !(on && au.paused)) showHint(on ? '🔊 Натисніть, щоб вимкнути звук' : (k === 0 && !seen ? '🎵 Увімкніть новорічне радіо!' : '🎵 Новорічне радіо — натисніть'), 4500); k++; };
   setTimeout(() => { tip(); setInterval(tip, CYCLE * 2); }, T0);
   paint();
