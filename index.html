@@ -527,8 +527,9 @@ input,select,textarea{font-size:16px!important}
 .baitfly svg{width:30px;height:26px}
 .baitbadge{position:fixed;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:65;display:flex;align-items:center;gap:6px;padding:8px 14px 8px 10px;border-radius:999px;border:2px solid #F7C548;background:rgba(11,35,43,.95);color:#FFE7A8;font-weight:800;font-size:14px;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.45);animation:bbpulse 1.6s ease-in-out infinite}
 .baitbadge svg{width:28px;height:24px}
-.baitcnt{position:fixed;right:12px;bottom:calc(66px + env(safe-area-inset-bottom));z-index:65;padding:5px 12px;border-radius:999px;background:rgba(11,35,43,.92);border:1px solid rgba(247,197,72,.6);color:#FFE7A8;font-weight:800;font-size:13px;box-shadow:0 6px 16px rgba(0,0,0,.4);pointer-events:none}
-.baitcnt b{color:#fff;font-size:14px}
+.baitcnt.fixed{position:fixed;right:12px;bottom:calc(66px + env(safe-area-inset-bottom));z-index:65}
+.baitcnt{display:block;width:max-content;margin-top:4px;font-family:Inter,system-ui,sans-serif;letter-spacing:0;padding:3px 9px;border-radius:999px;background:rgba(11,35,43,.92);border:1px solid rgba(247,197,72,.6);color:#FFE7A8;font-weight:800;font-size:11.5px;box-shadow:0 3px 8px rgba(0,0,0,.3);pointer-events:none;white-space:nowrap}
+.baitcnt b{color:#fff;font-size:12.5px}
 .baitcnt.bump{animation:cbump .5s ease}
 @keyframes cbump{40%{transform:scale(1.25)}}
 .baitbadge.won{border-color:#7BD389;color:#D8FFE0;animation:none}
@@ -1249,9 +1250,9 @@ renderGrid(); renderCart();
     if (say) setTimeout(snowSay, 700);
   }
   const DECOYS = ['candy', 'cone', 'bulb', 'snow', 'phones', 'shrimp']; // усі 6 приманок, разом з креветкою
-  const cnt = document.createElement('div'); cnt.className = 'baitcnt'; cnt.setAttribute('aria-live', 'polite'); document.body.appendChild(cnt);
+  const cnt = document.createElement('div'); cnt.className = 'baitcnt'; cnt.setAttribute('aria-live', 'polite'); const bTxt = document.querySelector('.brand > div:last-child'); (bTxt || document.body).appendChild(cnt); if (!bTxt) cnt.classList.add('fixed');
   const foundList = () => (LS('dm_found') || '').split(',').filter((k) => DECOYS.indexOf(k) >= 0);
-  const paintCnt = (bump) => { const n = foundList().length; cnt.innerHTML = '🎯 Знайдено приманок: <b>' + n + '/' + DECOYS.length + '</b>'; cnt.hidden = !!code; if (bump) { cnt.classList.remove('bump'); void cnt.offsetWidth; cnt.classList.add('bump'); } };
+  const paintCnt = (bump) => { const n = foundList().length; cnt.innerHTML = '🎯 Приманки: <b>' + n + '/' + DECOYS.length + '</b>'; cnt.hidden = !!code; if (bump) { cnt.classList.remove('bump'); void cnt.offsetWidth; cnt.classList.add('bump'); } };
   function found(kind) { if (DECOYS.indexOf(kind) < 0) return; const f = foundList(); if (f.indexOf(kind) >= 0) return; f.push(kind); LS('dm_found', f.join(',')); paintCnt(true); if (kind !== 'shrimp' && allDecoys()) setTimeout(() => { toast('☃️ Сніговик щось хоче вам сказати… Загляньте до нього!', 3600); window.DM_snowHint && window.DM_snowHint(); }, 1500); }
   paintCnt();
   const allDecoys = () => { const f = foundList(); return ['candy', 'cone', 'bulb', 'snow', 'phones'].every((k) => f.indexOf(k) >= 0); };
