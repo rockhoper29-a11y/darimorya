@@ -400,7 +400,7 @@ footer p{margin:0 0 10px;font-size:17px;color:var(--mute)}
 <div style="color:var(--gold);font-weight:700">Доставка по Києву</div>
 </div>
 </div>
-<section class="poll" id="poll" aria-labelledby="pollT"><h3 id="pollT">Як вам наш прайс?</h3><div class="pe" aria-hidden="true">🙂</div><div class="pv" aria-live="polite"></div><input type="range" min="0" max="10" step="1" value="5" aria-label="Оцінка прайсу від 0 до 10"><div class="ends"><span>0</span><span>10 — максимум</span></div><button type="button">Оцінити</button><div class="thx" hidden></div></section>
+<section class="poll" id="poll" aria-labelledby="pollT"><h3 id="pollT">Як вам наш сайт?</h3><div class="pe" aria-hidden="true">🙂</div><div class="pv" aria-live="polite"></div><input type="range" min="3" max="10" step="1" value="7" aria-label="Оцінка сайту від 3 до 10"><div class="ends"><span>3</span><span>10 — максимум</span></div><button type="button">Оцінити</button><div class="thx" hidden></div></section>
 <div class="wrap" style="margin-top:28px;font-size:14px;color:#93B1B9;gap:6px 18px;justify-content:flex-start"><span>© Дари моря Berdyansk · Київ</span><span>Розробник і арт-дизайн — Коваленко Антон</span></div>
 </footer>
 <style>
@@ -425,9 +425,9 @@ window.DM_GAS = 'https://script.google.com/macros/s/AKfycbyA_YODL8fRHusoWQFPIb4K
   try { if (!sessionStorage.getItem('dm_visit')) { sessionStorage.setItem('dm_visit', '1'); post({ a: 'visit' }); } } catch (e) {}
   const box = document.getElementById('poll');
   if (box) {
-    const EM = ['😞', '😕', '😐', '🙂', '😊', '😃', '😄', '😁', '🤩', '😍', '🥳'], TX = ['Дуже погано', 'Погано', 'Так собі', 'Непогано', 'Нормально', 'Добре', 'Добре', 'Дуже добре', 'Чудово', 'Супер!', 'Максимум! Найкращий прайс 🔥'];
+    const EM = ['', '', '', '😐', '🙂', '😊', '😃', '😄', '🤩', '😍', '🥳'], TX = ['', '', '', 'Так собі', 'Непогано', 'Нормально', 'Добре', 'Дуже добре', 'Чудово', 'Супер!', 'Максимум! Найкращий сайт 🔥'];
     const r = box.querySelector('input'), e = box.querySelector('.pe'), v = box.querySelector('.pv'), b = box.querySelector('button'), t = box.querySelector('.thx');
-    const paint = () => { const n = +r.value; e.textContent = EM[n]; v.textContent = n + ' з 10 — ' + TX[n]; e.style.transform = 'scale(' + (1 + n * 0.03) + ')'; };
+    const paint = () => { const n = +r.value; e.textContent = EM[n]; v.textContent = n + ' з 10 — ' + TX[n]; e.style.transform = 'scale(' + (1 + (n - 3) * 0.04) + ')'; };
     r.addEventListener('input', paint); paint();
     const done = LS('dm_poll');
     if (done !== null) { r.value = done; paint(); r.disabled = true; b.hidden = true; t.hidden = false; t.textContent = 'Дякуємо за вашу оцінку! 🙏'; }
