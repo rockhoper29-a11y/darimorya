@@ -998,7 +998,7 @@ renderGrid(); renderCart();
       if (noteI >= notes.length) { noteI = 0; songI = (songI + 1) % SONGS.length; nextT += 1.4; showHint('🎶 Музична скринька · ' + SONGS[songI].n, 3500); continue; }
       const [nt, du] = notes[noteI].trim().split(' '); const d = parseFloat(du) * beat; bell(hz(nt), nextT, d); nextT += d; noteI++; } };
   // музичну скриньку вимкнено на прохання власника: якщо станції не відповідають — просто повідомляємо
-  function startBox() { clearTimeout(okT); clearTimeout(dlT); on = false; paint(); au.pause(); showHint('Радіо зараз не підключилось 😔 Спробуйте ще раз трохи пізніше або відкрийте сайт у Safari / Chrome', 8000); }
+  function startBox(why) { clearTimeout(okT); clearTimeout(dlT); on = false; paint(); au.pause(); showHint('Радіо не підключилось 😔 Спробуйте ще раз або відкрийте сайт у Safari' + (why ? ' (' + why + ')' : ''), 9000); }
   function startBoxOld() { ensureCtx(); if (!actx) { on = false; paint(); showHint('Звук на цьому пристрої недоступний 😔', 5000); return; } if (boxOn) return; boxOn = true; clearTimeout(okT); clearTimeout(dlT); au.pause();
     try { if (!sil) { sil = new Audio(SILENT); sil.loop = true; sil.setAttribute('playsinline', ''); } sil.play().catch(() => {}); } catch (e) {}
     noteI = 0; nextT = actx.currentTime + 0.15; clearInterval(boxT); boxT = setInterval(tick, 100); tick(); showHint('🎶 Новорічна музична скринька · ' + SONGS[songI].n, 4500); }
@@ -1009,7 +1009,7 @@ renderGrid(); renderCart();
   const paint = () => { if (nx) nx.hidden = !on; btn.classList.toggle('on', on); btn.setAttribute('aria-label', on ? 'Вимкнути новорічне радіо' : 'Увімкнути новорічне радіо'); };
   function fail(why) {
     if (!on || boxOn || failedGen === gen) return; failedGen = gen; // одна помилка — один перехід, без пропуску станцій
-    if (++tries >= ST.reduce((a, s) => a + s.u.length, 0)) { startBox(); return; }
+    if (++tries >= ST.reduce((a, s) => a + s.u.length, 0)) { startBox(why); return; }
     ui++; if (ui >= ST[si].u.length) { ui = 0; si = (si + 1) % ST.length; } play();
   }
   function play() {
@@ -1022,10 +1022,10 @@ renderGrid(); renderCart();
   au.addEventListener('canplay', () => { if (on && au.paused && !boxOn && !au.src.startsWith('data:')) { const p = au.play(); if (p && p.catch) p.catch(() => {}); } });
   au.addEventListener('playing', () => { if (au.src.startsWith('data:')) return; if (!on) { au.pause(); return; } if (boxOn) { au.pause(); return; } tries = 0; clearTimeout(okT); clearTimeout(dlT); if (on) showHint('📻 Новорічне радіо · ' + ST[si].n, 4000); });
   au.addEventListener('error', () => { if (!au.error || !au.src || au.src.startsWith('data:')) return; fail('код ' + au.error.code); });
-  if (nx) nx.addEventListener('click', () => { if (!on) return; ensureCtx(); tries = 0; ui = 0; if (boxOn) { stopBox(); si = 0; } else if (si === ST.length - 1) { au.pause(); startBox(); return; } else si = (si + 1) % ST.length; play(); clearTimeout(dlT); dlT = setTimeout(() => { if (on && au.paused) startBox(); }, 9000); });
+  if (nx) nx.addEventListener('click', () => { if (!on) return; tries = 0; ui = 0; si = (si + 1) % ST.length; play(); });
   btn.addEventListener('click', () => {
     on = !on; paint();
-    if (on) { ensureCtx(); tries = 0; ui = 0; clearTimeout(dlT); dlT = setTimeout(() => { if (on && au.paused && !boxOn) startBox(); }, 8000); if (unlocked) play(); else { showHint('📻 Підключаю радіо…', 0); unlock().then(() => { if (on) play(); }); } try { localStorage.setItem('dm_mu_seen', '1'); } catch (e) {} setTimeout(() => { if (on && !au.paused) showHint('🔊 Натисніть, щоб вимкнути звук', 5000); }, 12000); }
+    if (on) { tries = 0; ui = 0; if (unlocked) play(); else { showHint('📻 Підключаю радіо…', 0); unlock().then(() => { if (on) play(); }); } try { localStorage.setItem('dm_mu_seen', '1'); } catch (e) {} setTimeout(() => { if (on && !au.paused) showHint('🔊 Натисніть, щоб вимкнути звук', 5000); }, 12000); }
     else { clearTimeout(okT); clearTimeout(dlT); stopBox(); hint.hidden = true; au.pause(); au.removeAttribute('src'); au.load(); }
   });
   let seen = false; try { seen = !!localStorage.getItem('dm_mu_seen'); } catch (e) {}
