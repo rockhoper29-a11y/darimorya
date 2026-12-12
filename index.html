@@ -997,7 +997,9 @@ renderGrid(); renderCart();
   const tick = () => { if (!boxOn || !actx) return; while (nextT < actx.currentTime + 0.4) { const song = SONGS[songI], notes = song.s.split(','), beat = 60 / song.bpm;
       if (noteI >= notes.length) { noteI = 0; songI = (songI + 1) % SONGS.length; nextT += 1.4; showHint('🎶 Музична скринька · ' + SONGS[songI].n, 3500); continue; }
       const [nt, du] = notes[noteI].trim().split(' '); const d = parseFloat(du) * beat; bell(hz(nt), nextT, d); nextT += d; noteI++; } };
-  function startBox() { ensureCtx(); if (!actx) { on = false; paint(); showHint('Звук на цьому пристрої недоступний 😔', 5000); return; } if (boxOn) return; boxOn = true; clearTimeout(okT); clearTimeout(dlT); au.pause();
+  // музичну скриньку вимкнено на прохання власника: якщо станції не відповідають — просто повідомляємо
+  function startBox() { clearTimeout(okT); clearTimeout(dlT); on = false; paint(); au.pause(); showHint('Радіо зараз не підключилось 😔 Спробуйте ще раз трохи пізніше або відкрийте сайт у Safari / Chrome', 8000); }
+  function startBoxOld() { ensureCtx(); if (!actx) { on = false; paint(); showHint('Звук на цьому пристрої недоступний 😔', 5000); return; } if (boxOn) return; boxOn = true; clearTimeout(okT); clearTimeout(dlT); au.pause();
     try { if (!sil) { sil = new Audio(SILENT); sil.loop = true; sil.setAttribute('playsinline', ''); } sil.play().catch(() => {}); } catch (e) {}
     noteI = 0; nextT = actx.currentTime + 0.15; clearInterval(boxT); boxT = setInterval(tick, 100); tick(); showHint('🎶 Новорічна музична скринька · ' + SONGS[songI].n, 4500); }
   function stopBox() { if (!boxOn) return; boxOn = false; clearInterval(boxT); try { sil && sil.pause(); } catch (e) {} try { master.gain.cancelScheduledValues(actx.currentTime); master.gain.setValueAtTime(0, actx.currentTime); setTimeout(() => { if (!boxOn && master) master.gain.value = 0.22; }, 2000); } catch (e) {} }
