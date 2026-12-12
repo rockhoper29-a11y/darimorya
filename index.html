@@ -1207,8 +1207,19 @@ renderGrid(); renderCart();
   const cnt = document.createElement('div'); cnt.className = 'baitcnt'; cnt.setAttribute('aria-live', 'polite'); document.body.appendChild(cnt);
   const foundList = () => (LS('dm_found') || '').split(',').filter((k) => DECOYS.indexOf(k) >= 0);
   const paintCnt = (bump) => { const n = foundList().length; cnt.innerHTML = '🎯 Знайдено приманок: <b>' + n + '/' + DECOYS.length + '</b>'; cnt.hidden = !!code; if (bump) { cnt.classList.remove('bump'); void cnt.offsetWidth; cnt.classList.add('bump'); } };
-  function found(kind) { if (DECOYS.indexOf(kind) < 0) return; const f = foundList(); if (f.indexOf(kind) >= 0) return; f.push(kind); LS('dm_found', f.join(',')); paintCnt(true); }
+  function found(kind) { if (DECOYS.indexOf(kind) < 0) return; const f = foundList(); if (f.indexOf(kind) >= 0) return; f.push(kind); LS('dm_found', f.join(',')); paintCnt(true); if (kind !== 'shrimp' && allDecoys()) setTimeout(() => { toast('☃️ Сніговик щось хоче вам сказати… Загляньте до нього!', 3600); window.DM_snowHint && window.DM_snowHint(); }, 1500); }
   paintCnt();
+  const allDecoys = () => { const f = foundList(); return ['candy', 'cone', 'bulb', 'snow', 'phones'].every((k) => f.indexOf(k) >= 0); };
+  function smSay(el) {
+    if (!el || code) return; document.querySelectorAll('.smcl').forEach((x) => x.remove());
+    const r = el.getBoundingClientRect(), b = document.createElement('div'); b.className = 'xmsay still sncl smcl'; b.setAttribute('role', 'status');
+    b.innerHTML = '<i class="t2"></i><i class="t1"></i><div class="cl"><small>☃️ Сніговик шепоче:</small>Хто крабу смаколик замовить — той його і схопить 😋</div>';
+    b.style.animationDuration = '8s'; document.body.appendChild(b);
+    const ax = r.left + r.width / 2, w = b.offsetWidth, x = Math.max(8, Math.min(innerWidth - w - 8, ax - w / 2));
+    b.style.left = x + 'px'; b.style.top = (r.bottom + scrollY + 20) + 'px'; b.style.transformOrigin = (ax - x) + 'px 0';
+    b.querySelector('.t1').style.left = (ax - x - 6) + 'px'; b.querySelector('.t2').style.left = (ax - x - 3) + 'px';
+    setTimeout(() => b.remove(), 8200);
+  }
   const badge = document.createElement('button'); badge.type = 'button'; badge.className = 'baitbadge'; badge.hidden = true; document.body.appendChild(badge);
   function paintBadge() {
     if (code) { badge.hidden = false; badge.classList.add('won'); badge.innerHTML = '🎁 ' + code; badge.setAttribute('aria-label', 'Ваш подарунковий код ' + code); return; }
@@ -1257,7 +1268,7 @@ renderGrid(); renderCart();
     const sm = document.createElement('button'); sm.type = 'button'; sm.className = 'tabsnow'; sm.setAttribute('aria-label', 'Сніговик'); sm.innerHTML = '<img src="img/snowman2.webp" alt="">'; row.appendChild(sm);
     const place = () => { const rr = row.getBoundingClientRect(), tr = tab.getBoundingClientRect(); let cx = tr.right - 30; try { const tn = [...tab.childNodes].find((n) => n.nodeType === 3 && n.textContent.indexOf('про') >= 0); if (tn) { const i = tn.textContent.indexOf('про'), rg = document.createRange(); rg.setStart(tn, i); rg.setEnd(tn, i + 3); const q = rg.getBoundingClientRect(); if (q.width) cx = q.left + q.width / 2; } } catch (e) {} sm.style.left = (cx - rr.left - 25) + 'px'; sm.style.top = (tr.top - rr.top - 72) + 'px'; };
     place(); addEventListener('resize', place); setTimeout(place, 800); setTimeout(place, 2500); if (document.fonts && document.fonts.ready) document.fonts.ready.then(place); if (window.ResizeObserver) new ResizeObserver(place).observe(row);
-    sm.addEventListener('click', (e) => { e.stopPropagation(); if (used('snow')) { empty('snow'); return; } sm.classList.remove('wig'); void sm.offsetWidth; sm.classList.add('wig'); const r = sm.getBoundingClientRect(); if (fall('snow', r.left + r.width / 2, r.top + r.height * 0.5)) toast('Сніговик зліпив сніжку ❄️ Ловіть!', 2200); });
+    window.DM_snowHint = () => smSay(sm); sm.addEventListener('click', (e) => { e.stopPropagation(); if (allDecoys()) { smSay(sm); return; } if (used('snow')) { empty('snow'); return; } sm.classList.remove('wig'); void sm.offsetWidth; sm.classList.add('wig'); const r = sm.getBoundingClientRect(); if (fall('snow', r.left + r.width / 2, r.top + r.height * 0.5)) toast('Сніговик зліпив сніжку ❄️ Ловіть!', 2200); });
   })();
   // торшер: лампочка
   const lb = document.getElementById('lampBtn');
