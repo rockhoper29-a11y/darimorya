@@ -956,12 +956,34 @@ renderGrid(); renderCart();
   let on = false, si = 0, ui = 0, tries = 0, hintT = null, okT = null, unlocked = false, gen = 0, failedGen = -1;
   const SILENT = 'data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YSADAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==';
   const unlock = () => { if (unlocked) return Promise.resolve(); au.src = SILENT; let p; try { p = au.play(); } catch (e) { p = null; } return (p && p.then ? p : Promise.resolve()).then(() => { unlocked = true; }, () => { unlocked = true; }); };
+  // 🎶 Вбудована «музична скринька»: грає завжди, навіть якщо всі радіостанції недоступні (ноти — народні колядки, суспільне надбання)
+  const SONGS = [
+    { n: 'Jingle Bells', bpm: 200, s: 'E5 1,E5 1,E5 2,E5 1,E5 1,E5 2,E5 1,G5 1,C5 1.5,D5 .5,E5 4,F5 1,F5 1,F5 1.5,F5 .5,F5 1,E5 1,E5 1,E5 .5,E5 .5,E5 1,D5 1,D5 1,E5 1,D5 2,G5 2,E5 1,E5 1,E5 2,E5 1,E5 1,E5 2,E5 1,G5 1,C5 1.5,D5 .5,E5 4,F5 1,F5 1,F5 1.5,F5 .5,F5 1,E5 1,E5 1,E5 .5,E5 .5,G5 1,G5 1,F5 1,D5 1,C5 4' },
+    { n: 'We Wish You a Merry Christmas', bpm: 170, s: 'G4 1,C5 1,C5 .5,D5 .5,C5 .5,B4 .5,A4 1,A4 1,A4 1,D5 1,D5 .5,E5 .5,D5 .5,C5 .5,B4 1,G4 1,G4 1,E5 1,E5 .5,F5 .5,E5 .5,D5 .5,C5 1,A4 1,G4 .5,G4 .5,A4 1,D5 1,B4 1,C5 3' },
+    { n: 'Deck the Halls', bpm: 180, s: 'G5 1.5,F5 .5,E5 1,D5 1,C5 1,D5 1,E5 1,C5 1,D5 .5,E5 .5,F5 .5,D5 .5,E5 1.5,D5 .5,C5 1,B4 1,C5 2,G5 1.5,F5 .5,E5 1,D5 1,C5 1,D5 1,E5 1,C5 1,D5 .5,E5 .5,F5 .5,D5 .5,E5 1.5,D5 .5,C5 1,B4 1,C5 2,D5 1.5,E5 .5,F5 1,D5 1,E5 1.5,F5 .5,G5 1,D5 1,E5 .5,F#5 .5,G5 1,A5 .5,B5 .5,C6 1,B5 1,A5 1,G5 2,G5 1.5,F5 .5,E5 1,D5 1,C5 1,D5 1,E5 1,C5 1,A5 .5,A5 .5,A5 .5,A5 .5,G5 1.5,F5 .5,E5 1,D5 1,C5 2' },
+    { n: 'O Tannenbaum', bpm: 120, s: 'D5 1,G5 .75,G5 .25,G5 1.5,A5 .5,B5 .75,B5 .25,B5 1.5,B5 .5,A5 .5,B5 .5,C6 1,F#5 1,A5 1,G5 2,D6 .5,D6 .5,B5 .5,E6 1.5,D6 .5,D6 .5,C6 .5,C6 1.5,C6 .5,C6 .5,A5 .5,D6 1.5,C6 .5,C6 .5,B5 .5,B5 2' }
+  ];
+  const NOTE = { C: 0, 'C#': 1, D: 2, 'D#': 3, E: 4, F: 5, 'F#': 6, G: 7, 'G#': 8, A: 9, 'A#': 10, B: 11 };
+  const hz = (t) => { const m = /^([A-G]#?)(\d)$/.exec(t); return 440 * Math.pow(2, (NOTE[m[1]] + (+m[2] + 1) * 12 - 69) / 12); };
+  let actx = null, master = null, boxOn = false, boxT = null, songI = 0, noteI = 0, nextT = 0, sil = null;
+  const ensureCtx = () => { try { if (!actx) { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return; actx = new AC(); master = actx.createGain(); master.gain.value = 0.22; master.connect(actx.destination); } if (actx.state !== 'running') actx.resume(); } catch (e) {} };
+  const bell = (f, t, d) => { const o1 = actx.createOscillator(), o2 = actx.createOscillator(), g = actx.createGain(), g2 = actx.createGain(); o1.type = 'sine'; o2.type = 'sine'; o1.frequency.value = f; o2.frequency.value = f * 3; g2.gain.value = 0.18;
+    const len = Math.max(0.6, Math.min(1.8, d * 1.6)); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(1, t + 0.008); g.gain.exponentialRampToValueAtTime(0.0008, t + len);
+    o1.connect(g); o2.connect(g2); g2.connect(g); g.connect(master); o1.start(t); o2.start(t); o1.stop(t + len + 0.05); o2.stop(t + len + 0.05); };
+  const tick = () => { if (!boxOn || !actx) return; while (nextT < actx.currentTime + 0.4) { const song = SONGS[songI], notes = song.s.split(','), beat = 60 / song.bpm;
+      if (noteI >= notes.length) { noteI = 0; songI = (songI + 1) % SONGS.length; nextT += 1.4; showHint('🎶 Музична скринька · ' + SONGS[songI].n, 3500); continue; }
+      const [nt, du] = notes[noteI].trim().split(' '); const d = parseFloat(du) * beat; bell(hz(nt), nextT, d); nextT += d; noteI++; } };
+  function startBox() { ensureCtx(); if (!actx) { on = false; paint(); showHint('Звук на цьому пристрої недоступний 😔', 5000); return; } if (boxOn) return; boxOn = true; clearTimeout(okT); clearTimeout(dlT); au.pause();
+    try { if (!sil) { sil = new Audio(SILENT); sil.loop = true; sil.setAttribute('playsinline', ''); } sil.play().catch(() => {}); } catch (e) {}
+    noteI = 0; nextT = actx.currentTime + 0.15; clearInterval(boxT); boxT = setInterval(tick, 100); tick(); showHint('🎶 Новорічна музична скринька · ' + SONGS[songI].n, 4500); }
+  function stopBox() { if (!boxOn) return; boxOn = false; clearInterval(boxT); try { sil && sil.pause(); } catch (e) {} try { master.gain.cancelScheduledValues(actx.currentTime); master.gain.setValueAtTime(0, actx.currentTime); setTimeout(() => { if (!boxOn && master) master.gain.value = 0.22; }, 2000); } catch (e) {} }
+  let dlT = null;
   const showHint = (t, ms) => { hint.textContent = t; hint.hidden = false; clearTimeout(hintT); if (ms !== 0) hintT = setTimeout(() => { hint.hidden = true; }, ms || 4500); };
   const nx = document.getElementById('muNext');
   const paint = () => { if (nx) nx.hidden = !on; btn.classList.toggle('on', on); btn.setAttribute('aria-label', on ? 'Вимкнути новорічне радіо' : 'Увімкнути новорічне радіо'); };
   function fail(why) {
-    if (!on || failedGen === gen) return; failedGen = gen; // одна помилка — один перехід, без пропуску станцій
-    if (++tries >= ST.reduce((a, s) => a + s.u.length, 0)) { on = false; paint(); au.pause(); showHint('Радіо зараз не підключилось 😔 Спробуйте ще раз (' + why + ')', 7000); return; }
+    if (!on || boxOn || failedGen === gen) return; failedGen = gen; // одна помилка — один перехід, без пропуску станцій
+    if (++tries >= ST.reduce((a, s) => a + s.u.length, 0)) { startBox(); return; }
     ui++; if (ui >= ST[si].u.length) { ui = 0; si = (si + 1) % ST.length; } play();
   }
   function play() {
@@ -971,19 +993,19 @@ renderGrid(); renderCart();
     const my = ++gen, p = au.play();
     if (p && p.catch) p.catch((e) => { if (my !== gen || !on || (e && e.name === 'AbortError')) return; if (e && e.name === 'NotAllowedError') { on = false; paint(); showHint('Натисніть 🔊 ще раз', 4000); } else fail(e && e.name || 'помилка'); });
   }
-  au.addEventListener('canplay', () => { if (on && au.paused) { const p = au.play(); if (p && p.catch) p.catch(() => {}); } });
-  au.addEventListener('playing', () => { tries = 0; clearTimeout(okT); if (on) showHint('📻 Новорічне радіо · ' + ST[si].n, 4000); });
+  au.addEventListener('canplay', () => { if (on && au.paused && !boxOn && !au.src.startsWith('data:')) { const p = au.play(); if (p && p.catch) p.catch(() => {}); } });
+  au.addEventListener('playing', () => { if (au.src.startsWith('data:')) return; if (!on) { au.pause(); return; } if (boxOn) { au.pause(); return; } tries = 0; clearTimeout(okT); clearTimeout(dlT); if (on) showHint('📻 Новорічне радіо · ' + ST[si].n, 4000); });
   au.addEventListener('error', () => { if (!au.error || !au.src || au.src.startsWith('data:')) return; fail('код ' + au.error.code); });
-  if (nx) nx.addEventListener('click', () => { if (!on) return; tries = 0; ui = 0; si = (si + 1) % ST.length; play(); });
+  if (nx) nx.addEventListener('click', () => { if (!on) return; ensureCtx(); tries = 0; ui = 0; if (boxOn) { stopBox(); si = 0; } else if (si === ST.length - 1) { au.pause(); startBox(); return; } else si = (si + 1) % ST.length; play(); clearTimeout(dlT); dlT = setTimeout(() => { if (on && au.paused) startBox(); }, 9000); });
   btn.addEventListener('click', () => {
     on = !on; paint();
-    if (on) { tries = 0; ui = 0; if (unlocked) play(); else { showHint('📻 Підключаю радіо…', 0); unlock().then(() => { if (on) play(); }); } try { localStorage.setItem('dm_mu_seen', '1'); } catch (e) {} setTimeout(() => { if (on && !au.paused) showHint('🔊 Натисніть, щоб вимкнути звук', 5000); }, 12000); }
-    else { clearTimeout(okT); hint.hidden = true; au.pause(); au.removeAttribute('src'); au.load(); }
+    if (on) { ensureCtx(); tries = 0; ui = 0; clearTimeout(dlT); dlT = setTimeout(() => { if (on && au.paused && !boxOn) startBox(); }, 8000); if (unlocked) play(); else { showHint('📻 Підключаю радіо…', 0); unlock().then(() => { if (on) play(); }); } try { localStorage.setItem('dm_mu_seen', '1'); } catch (e) {} setTimeout(() => { if (on && !au.paused) showHint('🔊 Натисніть, щоб вимкнути звук', 5000); }, 12000); }
+    else { clearTimeout(okT); clearTimeout(dlT); stopBox(); hint.hidden = true; au.pause(); au.removeAttribute('src'); au.load(); }
   });
   let seen = false; try { seen = !!localStorage.getItem('dm_mu_seen'); } catch (e) {}
   // підказка — через ~2,5 с після того, як сани пролетіли (виліт на 3-й с, проліт 13,6 с, цикл 34 с)
   const T0 = 15500, CYCLE = 34000; let k = 0;
-  const tip = () => { if (!document.hidden && !(on && au.paused)) showHint(on ? '🔊 Натисніть, щоб вимкнути звук' : (k === 0 && !seen ? '🎵 Увімкніть новорічне радіо!' : '🎵 Новорічне радіо — натисніть'), 4500); k++; };
+  const tip = () => { if (!document.hidden && !(on && au.paused && !boxOn)) showHint(on ? '🔊 Натисніть, щоб вимкнути звук' : (k === 0 && !seen ? '🎵 Увімкніть новорічне радіо!' : '🎵 Новорічне радіо — натисніть'), 4500); k++; };
   setTimeout(() => { tip(); setInterval(tip, CYCLE * 2); }, T0);
   paint();
 })();
