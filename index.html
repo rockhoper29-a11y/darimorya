@@ -46,6 +46,7 @@ a{color:var(--gold)}
 .hdcnt{font-family:inherit;font-size:13px;font-weight:700;letter-spacing:0;text-transform:none;padding:4px 10px;border-radius:999px;background:#0F2C35;border:1px solid var(--line);color:#FFE08A;white-space:nowrap}
 .drawer{overscroll-behavior:contain;-webkit-overflow-scrolling:touch;height:100dvh;max-height:100%}
 html.ovlock,html.ovlock body{overflow:hidden}
+.hdclr{margin-left:auto;margin-right:8px;font-family:inherit;font-size:13px;font-weight:700;letter-spacing:0;text-transform:none;min-height:36px;padding:0 12px;border-radius:999px;background:#3A1F1F;border:1px solid rgba(232,120,110,.5);color:#FFB4AA;cursor:pointer;white-space:nowrap}.cntline{font-size:15px;font-weight:700;color:#FFE08A}.sentok{padding:12px 14px;border-radius:12px;background:rgba(60,140,90,.18);border:1px solid rgba(110,200,140,.45);font-weight:700}
 </style>
 </head>
 <body>
@@ -643,7 +644,9 @@ input,select,textarea{font-size:16px!important}
 
 <div class="ov side" id="cartOv">
 <div class="drawer" role="dialog" aria-modal="true" aria-label="Кошик">
-<div style="display:flex;align-items:center;justify-content:space-between"><h2 class="u" style="margin:0;font-size:24px;display:flex;align-items:center;gap:10px">Кошик<span id="cHdCount" class="hdcnt" hidden></span></h2><button type="button" class="btn ghost" id="cartClose" aria-label="Закрити кошик" style="width:44px;padding:0">✕</button></div>
+<div style="display:flex;align-items:center;justify-content:space-between"><h2 class="u" style="margin:0;font-size:24px;display:flex;align-items:center;gap:10px">Кошик</h2><button type="button" id="cClear" class="hdclr" hidden>🗑 Очистити кошик</button><button type="button" class="btn ghost" id="cartClose" aria-label="Закрити кошик" style="width:44px;padding:0">✕</button></div>
+<div id="cHdCount" class="cntline" hidden></div>
+<div id="cSent" class="sentok" hidden>✅ Замовлення відправлено! Кошик очищено — дякуємо 🙂</div>
 <p id="cEmpty" style="margin:0;color:var(--mute)">Кошик порожній. Оберіть товар і натисніть «Замовити».</p>
 <div id="cList" style="display:flex;flex-direction:column;gap:10px"></div>
 <div id="cSum" class="csum" hidden></div>
@@ -751,7 +754,7 @@ function renderSum() { const box = $('cSum'); if (!box) return; if (!cart.length
 function renderCart() {
   setTimeout(renderSum, 0);
   $('cartCount').textContent = cart.length;
-  { const n = cart.length, m10 = n % 10, m100 = n % 100; $('cHdCount').hidden = !n; $('cHdCount').textContent = n + ' ' + (m10 === 1 && m100 !== 11 ? 'позиція' : m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? 'позиції' : 'позицій'); }
+  { const n = cart.length, m10 = n % 10, m100 = n % 100; $('cHdCount').hidden = !n; $('cClear').hidden = !n; if (n) $('cSent').hidden = true; $('cHdCount').textContent = 'У кошику: ' + n + ' ' + (m10 === 1 && m100 !== 11 ? 'позиція' : m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? 'позиції' : 'позицій'); }
   $('cartBtn').setAttribute('aria-label', 'Кошик, товарів: ' + cart.length);
   $('cartBtn').classList.toggle('off', !ZAPYS_VIDKRYTO);
   $('cartNote').hidden = ZAPYS_VIDKRYTO;
@@ -891,6 +894,9 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeQty
 $('cList').addEventListener('click', (e) => { const d = e.target.closest('[data-del]'); if (d) { cart = cart.filter((c, ci) => ci !== +d.dataset.del); saveCart(); renderCart(); renderGrid(); } });
 const copy = async (t) => { try { await navigator.clipboard.writeText(t); return true; } catch (e) { return false; } };
 $('sendOn').addEventListener('click', (e) => { if (npOn && cart.length && !np1Done) { e.preventDefault(); $('sendHintNp').innerHTML = '⚠️ Спочатку натисніть <b>«1. Надіслати замовлення з адресою Адміну»</b>.'; $('sendMe').scrollIntoView({ block: 'center', behavior: 'smooth' }); return; } if (MOBILE && orderText().length > VMAX) { e.preventDefault(); const href = $('sendOn').href; copy(orderText()).then((ok) => { $('copied').hidden = false; if (!ok) { $('copied').textContent = 'Не вдалося скопіювати автоматично — натисніть «Скопіювати текст» нижче, потім відкрийте групу й вставте.'; $('orderText').select(); return; } $('copied').textContent = '✅ Замовлення скопійовано повністю. У Viber утримуйте палець на полі повідомлення → «Вставити» → «Надіслати».'; setTimeout(() => { location.href = href; }, 900); }); return; } copy(orderText()); if (!MOBILE) $('copied').hidden = false; });
+function clearCart(sent) { cart = []; saveCart(); try { localStorage.removeItem('dm_cmt'); } catch (e) {} $('cmt').value = ''; np1Done = false; $('copied').hidden = true; $('cSent').hidden = !sent; renderCart(); renderGrid(); }
+$('cClear').addEventListener('click', () => clearCart(false));
+$('sendOn').addEventListener('click', (e) => { if (!cart.length || (npOn && !np1Done)) return; setTimeout(() => { if (cart.length) clearCart(true); }, 2500); });
 $('copyOrder').addEventListener('click', async () => { const ok = await copy(orderText()); if (!ok) { $('orderText').select(); } $('copied').hidden = false; });
 $('phoneBtn').addEventListener('click', () => { const o = $('pmenu').classList.toggle('open'); $('phoneBtn').setAttribute('aria-expanded', o); });
 $('copyNum').addEventListener('click', async () => { const ok = await copy('+380956406563'); $('copyHint').textContent = ok ? 'Номер +380 95 640 65 63 скопійовано — вставте його в нові контакти й підпишіть, як вам зручно.' : 'Номер: +380 95 640 65 63 — додайте його в контакти й підпишіть, як вам зручно.'; });
