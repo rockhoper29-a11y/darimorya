@@ -712,7 +712,7 @@ const GROUP_URL = 'https://invite.viber.com/?g2=AQAw6yAGHVHfXkpc2OJvtvBg6EOz6tBM
 const meHref = () => personalText().length > VMAX ? 'viber://chat?number=%2B380956406563' : 'viber://chat?number=%2B380956406563&draft=' + encodeURIComponent(personalText());
 const npVal = () => ({ name: $('npName').value.trim(), phone: $('npPhone').value.trim(), city: $('npCity').value.trim(), branch: $('npBranch').value.trim() });
 function personalText() { const d = npVal(); return orderText() + '\n\nДані для Нової Пошти:\nОтримувач: ' + d.name + '\nТелефон: ' + d.phone + '\nМісто: ' + d.city + '\nВідділення / поштомат: ' + d.branch; }
-function orderText() { const cm = cmtVal(); return (cm ? cm + '\n\n' : '') + (npOn ? '>>> НОВА ПОШТА <<<\n' : '') + cart.map((c) => c.name + ' — ' + c.qty).join('\n') + (cart.length ? '\n\nКількість позицій: ' + cart.length : '') + (window.crabCode && window.crabCode() ? '\n🎁 Подарунок за гру «Хапай краба», код: ' + window.crabCode() : ''); }
+function orderText() { const cm = cmtVal(); return (cm ? cm + '\n\n' : '') + (npOn ? '>>> НОВА ПОШТА <<<\n' : '') + cart.map((c) => '• ' + c.name + ' — ' + c.qty).join('\n') + (cart.length ? '\n\nКількість позицій: ' + cart.length : '') + (window.crabCode && window.crabCode() ? '\n🎁 Подарунок за гру «Хапай краба», код: ' + window.crabCode() : ''); }
 
 // орієнтовна сума кошика
 const numIn = (t) => { const m = /(\d[\d\s]*(?:[.,]\d+)?)/.exec(t || ''); return m ? parseFloat(m[1].replace(/\s/g, '').replace(',', '.')) : NaN; };
