@@ -32,7 +32,7 @@ a{color:var(--gold)}
 .pill{font-size:13px;font-weight:500;border-radius:999px;padding:5px 10px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media (prefers-reduced-motion:reduce){.sleigh{animation:fly 34s linear 3s infinite!important}}
-#sendOn.wait{opacity:.5}#sendMe.go,#sendOn.go{animation:npGo 1.4s ease-in-out infinite}@keyframes npGo{0%,100%{box-shadow:0 0 0 0 rgba(218,41,28,.7)}50%{box-shadow:0 0 0 8px rgba(218,41,28,0)}}
+#sendMe{white-space:normal;display:block;flex-shrink:0;line-height:1.25;padding-top:10px;padding-bottom:10px;text-align:center;height:auto}#sendOn.wait{opacity:.5}#sendMe.go,#sendOn.go{animation:npGo 1.4s ease-in-out infinite}@keyframes npGo{0%,100%{box-shadow:0 0 0 0 rgba(218,41,28,.7)}50%{box-shadow:0 0 0 8px rgba(218,41,28,0)}}
 </style>
 </head>
 <body>
@@ -638,6 +638,7 @@ input,select,textarea{font-size:16px!important}
 <div class="closed" id="cClosed">Наступна роздача — у неділю, 20 грудня. Запис відкриється в суботу, 12 грудня. Ваше замовлення збережеться в кошику — надіслати його в групу можна буде в день запису.</div>
 <button type="button" class="btn send" id="sendOff" disabled>Надіслати замовлення в групу</button>
 <a class="btn send" id="sendMe" style="background:#DA291C" href="https://viber.click/380956406563" target="_blank" rel="noopener">2. Надіслати адресу доставки</a>
+<p id="npMid" hidden style="margin:-2px 0;text-align:center;font-size:15px;font-weight:700;color:#FFE08A">⬇️ Обов'язково надішліть замовлення в групу — воно буде без адреси</p>
 <a class="btn send" id="sendOn" style="background:#7360F2" href="https://invite.viber.com/?g2=AQAw6yAGHVHfXkpc2OJvtvBg6EOz6tBMFJNY3zgWB4NTRY%2FUZr1TVCoyb8PHSb3p" target="_blank" rel="noopener">Надіслати замовлення в групу «Дари моря»</a>
 <p id="sendHint" style="margin:0;font-size:14px;color:var(--mute)">Текст замовлення скопіюється автоматично — вставте його в групі «Дари моря Київ».</p>
 <p id="sendHintNp" style="margin:0;font-size:14px;color:#E8D9BF">Крок 1 — замовлення з адресою в особисті повідомлення.<br>Крок 2 — замовлення в групу (без адреси).</p>
@@ -749,7 +750,7 @@ function renderCart() {
   $('npForm').hidden = !np; $('npForm').style.display = np ? 'flex' : 'none';
   const sendMe = np && ZAPYS_VIDKRYTO;
   $('sendMe').hidden = !sendMe; $('sendMe').style.display = sendMe ? '' : 'none';
-  $('sendOn').textContent = np ? '2. Надіслати в групу «Дари моря»' : 'Надіслати замовлення в групу «Дари моря»'; $('sendMe').textContent = '1. Надіслати замовлення з адресою'; $('sendOn').classList.toggle('wait', np && !np1Done); $('sendOn').classList.toggle('go', np && np1Done); $('sendMe').classList.toggle('go', np && !np1Done);
+  $('sendOn').textContent = np ? '2. Надіслати в групу «Дари моря»' : 'Надіслати замовлення в групу «Дари моря»'; $('sendMe').innerHTML = '1. Надіслати замовлення з адресою Адміну в особисті<br><small style="font-size:13px;font-weight:600;opacity:.9">(це важливо)</small>'; $('npMid').hidden = !sendMe; $('sendOn').classList.toggle('wait', np && !np1Done); $('sendOn').classList.toggle('go', np && np1Done); $('sendMe').classList.toggle('go', np && !np1Done);
   $('sendHint').hidden = !(ZAPYS_VIDKRYTO && cart.length) || np; $('sendHintNp').hidden = !sendMe;
   $('cTextMe').hidden = true; $('cTextMe').style.display = 'none'; $('orderTextMe').value = personalText();
   $('orderTextLbl').textContent = 'Текст замовлення'; $('cText').hidden = !cart.length; $('cText').style.display = cart.length ? 'flex' : 'none';
@@ -865,7 +866,7 @@ $('cartOv').addEventListener('click', (e) => { if (e.target === $('cartOv')) $('
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeQty(); $('cartOv').classList.remove('open'); $('pmenu').classList.remove('open'); } });
 $('cList').addEventListener('click', (e) => { const d = e.target.closest('[data-del]'); if (d) { cart = cart.filter((c, ci) => ci !== +d.dataset.del); saveCart(); renderCart(); renderGrid(); } });
 const copy = async (t) => { try { await navigator.clipboard.writeText(t); return true; } catch (e) { return false; } };
-$('sendOn').addEventListener('click', (e) => { if (npOn && cart.length && !np1Done) { e.preventDefault(); $('sendHintNp').innerHTML = '⚠️ Спочатку натисніть <b>«1. Надіслати замовлення з адресою»</b>.'; $('sendMe').scrollIntoView({ block: 'center', behavior: 'smooth' }); return; } copy(orderText()); if (!MOBILE) $('copied').hidden = false; });
+$('sendOn').addEventListener('click', (e) => { if (npOn && cart.length && !np1Done) { e.preventDefault(); $('sendHintNp').innerHTML = '⚠️ Спочатку натисніть <b>«1. Надіслати замовлення з адресою Адміну»</b>.'; $('sendMe').scrollIntoView({ block: 'center', behavior: 'smooth' }); return; } copy(orderText()); if (!MOBILE) $('copied').hidden = false; });
 $('copyOrder').addEventListener('click', async () => { const ok = await copy(orderText()); if (!ok) { $('orderText').select(); } $('copied').hidden = false; });
 $('phoneBtn').addEventListener('click', () => { const o = $('pmenu').classList.toggle('open'); $('phoneBtn').setAttribute('aria-expanded', o); });
 $('copyNum').addEventListener('click', async () => { const ok = await copy('+380956406563'); $('copyHint').textContent = ok ? 'Номер +380 95 640 65 63 скопійовано — вставте його в нові контакти й підпишіть, як вам зручно.' : 'Номер: +380 95 640 65 63 — додайте його в контакти й підпишіть, як вам зручно.'; });
