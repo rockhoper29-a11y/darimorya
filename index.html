@@ -735,8 +735,9 @@ function changeInfo() { const st = getSent(); if (!st) return null;
   const chg = cart.filter((c) => c.name in was && was[c.name] !== c.qty).map((c) => '• ' + c.name + ' — було ' + was[c.name] + ', стало ' + c.qty);
   const del = st.items.filter((i) => !(i.k in now)).map((i) => '• ' + i.k);
   return { add, chg, del, any: !!(add.length || chg.length || del.length) }; }
-function orderText() { const ch = changeInfo(); if (ch && ch.any) { const cm = cmtVal();
-    return (cm ? cm + '\n\n' : '') + '✏️ ЗМІНА ДО ЗАМОВЛЕННЯ' + (npOn ? '\n>>> НОВА ПОШТА <<<' : '') + (ch.add.length ? '\n\n➕ Додати:\n' + ch.add.join('\n') : '') + (ch.chg.length ? '\n\n✏️ Змінити:\n' + ch.chg.join('\n') : '') + (ch.del.length ? '\n\n➖ Прибрати:\n' + ch.del.join('\n') : '') + '\n\nТепер у замовленні позицій: ' + cart.length; }
+function orderText() { const ch = changeInfo(); if (ch && ch.any) { const cm = cmtVal(), st = getSent(), was = {}; st.items.forEach((i) => { was[i.k] = i.q; });
+    const lines = cart.map((c) => !(c.name in was) ? '➕ ' + c.name + ' — ' + c.qty : (was[c.name] !== c.qty ? '✏️ ' + c.name + ' — ' + c.qty + ' (було ' + was[c.name] + ')' : '• ' + c.name + ' — ' + c.qty));
+    return (cm ? cm + '\n\n' : '') + '✏️ ЗМІНЕНЕ ЗАМОВЛЕННЯ (замість попереднього)' + (npOn ? '\n>>> НОВА ПОШТА <<<' : '') + '\n\n' + lines.join('\n') + (ch.del.length ? '\n\n➖ Прибрано:\n' + ch.del.join('\n') : '') + '\n\nКількість позицій: ' + cart.length; }
   const cm = cmtVal(); return (cm ? cm + '\n\n' : '') + (npOn ? '>>> НОВА ПОШТА <<<\n' : '') + cart.map((c) => '• ' + c.name + ' — ' + c.qty).join('\n') + (cart.length ? '\n\nКількість позицій: ' + cart.length : '') + (window.crabCode && window.crabCode() ? '\n🎁 Подарунок за гру «Хапай краба», код: ' + window.crabCode() : ''); }
 
 // орієнтовна сума кошика
@@ -788,8 +789,8 @@ function renderCart() {
   $('copyOrder').textContent = 'Скопіювати текст';
   const ch = changeInfo(), same = !!(ch && !ch.any && cart.length);
   $('sentBox').hidden = !(ch && cart.length); $('sentBox').style.display = (ch && cart.length) ? 'flex' : 'none';
-  if (ch) $('sentMsg').innerHTML = same ? '✅ <b>Замовлення надіслано.</b> Щоб щось змінити чи додати — змініть кошик, і ми надішлемо лише зміни.' : '✏️ <b>Ви змінили надіслане замовлення.</b> Надішліть зміни — у повідомленні буде лише те, що додано, змінено або прибрано.';
-  if (ch && ch.any) { $('sendOn').textContent = np ? '2. Надіслати зміни в групу' : 'Надіслати зміни до замовлення'; $('sendMe').innerHTML = '1. Надіслати зміни з адресою Адміну в особисті<br><small style="font-size:13px;font-weight:600;opacity:.9">(це важливо)</small>'; $('orderTextLbl').textContent = 'Текст змін'; }
+  if (ch) $('sentMsg').innerHTML = same ? '✅ <b>Замовлення надіслано.</b> Щоб щось змінити чи додати — змініть кошик, і ми надішлемо лише зміни.' : '✏️ <b>Ви змінили надіслане замовлення.</b> Надішліть його ще раз — це буде повне замовлення з позначками, що додано ➕, змінено ✏️ або прибрано ➖.';
+  if (ch && ch.any) { $('sendOn').textContent = np ? '2. Надіслати змінене замовлення в групу' : 'Надіслати змінене замовлення'; $('sendMe').innerHTML = '1. Надіслати змінене замовлення з адресою Адміну в особисті<br><small style="font-size:13px;font-weight:600;opacity:.9">(це важливо)</small>'; $('orderTextLbl').textContent = 'Текст зміненого замовлення'; }
   if (same) { ['sendOn', 'sendMe', 'sendHint', 'sendHintNp', 'cText', 'npMid'].forEach((id) => { $(id).hidden = true; $(id).style.display = 'none'; }); }
   else { $('npMid').style.display = ''; }
   if (MOBILE) {
