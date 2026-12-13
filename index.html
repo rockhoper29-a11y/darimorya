@@ -43,6 +43,7 @@ a{color:var(--gold)}
 .cald{display:flex;align-items:center;justify-content:center;aspect-ratio:1;border-radius:50%;font-size:15px}
 .cald.on{background:#C8463C;color:#fff;font-weight:800;box-shadow:0 0 0 3px rgba(200,70,60,.3)}.cald.past{opacity:.35}
 .call{margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.12);font-size:15px;line-height:1.4}.call b{color:#F08A80}.cald.today{box-shadow:inset 0 0 0 2px #F7C548;color:#F7C548;font-weight:800}.cald.on.today{box-shadow:inset 0 0 0 2px #F7C548,0 0 0 3px rgba(200,70,60,.3);color:#fff}
+.sentbox{flex-direction:column;gap:10px;padding:12px 14px;border-radius:12px;background:rgba(60,140,90,.16);border:1px solid rgba(110,200,140,.45);font-size:14px;line-height:1.45;color:var(--ink)}.newo{align-self:flex-start;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:#0F2C35;color:var(--ink);font:inherit;font-weight:700;font-size:14px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -644,6 +645,7 @@ input,select,textarea{font-size:16px!important}
 <p id="cEmpty" style="margin:0;color:var(--mute)">Кошик порожній. Оберіть товар і натисніть «Замовити».</p>
 <div id="cList" style="display:flex;flex-direction:column;gap:10px"></div>
 <div id="cSum" class="csum" hidden></div>
+<div id="sentBox" hidden class="sentbox"><div id="sentMsg"></div><button type="button" id="newOrder" class="newo">🧺 Почати нове замовлення</button></div>
 <label id="cmtBox" hidden style="display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--lite);font-weight:700">💬 Ваш коментар<textarea id="cmt" maxlength="200" rows="2" placeholder="Наприклад: Доброго дня, спільното! 🙂" style="min-height:64px;font-weight:400;color:var(--ink)"></textarea></label>
 <label id="npBox" style="display:flex;align-items:center;gap:12px;min-height:52px;padding:10px 14px;border-radius:12px;border:2px solid #F2B65A;background:#2A2412;cursor:pointer;font-weight:700"><input type="checkbox" id="npChk" style="width:22px;height:22px;accent-color:#DA291C;flex:0 0 22px"><img src="img/np.png" alt="" aria-hidden="true" style="width: 26px; height: 26px; object-fit: contain; flex: 0 0 26px"><span>Відправка Новою Поштою<br><span style="font-weight:500;font-size:13px;color:#E8D9BF">від 2000 грн, після повної оплати</span></span></label>
 <div id="npForm" hidden style="display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:12px;background:#2A2412;border:1px solid #6B5524"><div style="font-weight:700">Дані для Нової Пошти</div><label style="display:flex;flex-direction:column;gap:5px;font-size:13px;color:#E8D9BF">Прізвище та ім'я<input id="npName" type="text" autocomplete="name" style="min-height:46px;padding:0 12px;border-radius:10px;border:1px solid #F2B65A;background:var(--deep);color:var(--ink);font-size:16px"></label><label style="display:flex;flex-direction:column;gap:5px;font-size:13px;color:#E8D9BF">Телефон<input id="npPhone" type="tel" autocomplete="tel" placeholder="0XX XXX XX XX" style="min-height:46px;padding:0 12px;border-radius:10px;border:1px solid #F2B65A;background:var(--deep);color:var(--ink);font-size:16px"></label><label style="display:flex;flex-direction:column;gap:5px;font-size:13px;color:#E8D9BF">Місто<input id="npCity" type="text" autocomplete="address-level2" style="min-height:46px;padding:0 12px;border-radius:10px;border:1px solid #F2B65A;background:var(--deep);color:var(--ink);font-size:16px"></label><label style="display:flex;flex-direction:column;gap:5px;font-size:13px;color:#E8D9BF">Відділення або поштомат №<input id="npBranch" type="text" style="min-height:46px;padding:0 12px;border-radius:10px;border:1px solid #F2B65A;background:var(--deep);color:var(--ink);font-size:16px"></label><div style="font-size:13px;color:#E8D9BF">🔒 Ці дані не потрапляють у групу — їх буде надіслано окремо, в особисті повідомлення (крок 1).</div><div class="err" id="npErr" hidden>Заповніть усі поля для Нової Пошти.</div></div>
@@ -723,7 +725,19 @@ const GROUP_URL = 'https://invite.viber.com/?g2=AQAw6yAGHVHfXkpc2OJvtvBg6EOz6tBM
 const meHref = () => personalText().length > VMAX ? 'viber://chat?number=%2B380956406563' : 'viber://chat?number=%2B380956406563&draft=' + encodeURIComponent(personalText());
 const npVal = () => ({ name: $('npName').value.trim(), phone: $('npPhone').value.trim(), city: $('npCity').value.trim(), branch: $('npBranch').value.trim() });
 function personalText() { const d = npVal(); return orderText() + '\n\nДані для Нової Пошти:\nОтримувач: ' + d.name + '\nТелефон: ' + d.phone + '\nМісто: ' + d.city + '\nВідділення / поштомат: ' + d.branch; }
-function orderText() { const cm = cmtVal(); return (cm ? cm + '\n\n' : '') + (npOn ? '>>> НОВА ПОШТА <<<\n' : '') + cart.map((c) => '• ' + c.name + ' — ' + c.qty).join('\n') + (cart.length ? '\n\nКількість позицій: ' + cart.length : '') + (window.crabCode && window.crabCode() ? '\n🎁 Подарунок за гру «Хапай краба», код: ' + window.crabCode() : ''); }
+// --- зміни до вже надісланого замовлення ---
+const SENT_DAYS = 4;
+const getSent = () => { try { const o = JSON.parse(localStorage.getItem('dm_sent') || 'null'); if (o && Date.now() - o.at < SENT_DAYS * 864e5) return o; localStorage.removeItem('dm_sent'); } catch (e) {} return null; };
+const markSent = () => { try { localStorage.setItem('dm_sent', JSON.stringify({ at: Date.now(), items: cart.map((c) => ({ k: c.name, q: c.qty })) })); } catch (e) {} np1Done = false; renderCart(); };
+function changeInfo() { const st = getSent(); if (!st) return null;
+  const was = {}; st.items.forEach((i) => { was[i.k] = i.q; }); const now = {}; cart.forEach((c) => { now[c.name] = c.qty; });
+  const add = cart.filter((c) => !(c.name in was)).map((c) => '• ' + c.name + ' — ' + c.qty);
+  const chg = cart.filter((c) => c.name in was && was[c.name] !== c.qty).map((c) => '• ' + c.name + ' — було ' + was[c.name] + ', стало ' + c.qty);
+  const del = st.items.filter((i) => !(i.k in now)).map((i) => '• ' + i.k);
+  return { add, chg, del, any: !!(add.length || chg.length || del.length) }; }
+function orderText() { const ch = changeInfo(); if (ch && ch.any) { const cm = cmtVal();
+    return (cm ? cm + '\n\n' : '') + '✏️ ЗМІНА ДО ЗАМОВЛЕННЯ' + (npOn ? '\n>>> НОВА ПОШТА <<<' : '') + (ch.add.length ? '\n\n➕ Додати:\n' + ch.add.join('\n') : '') + (ch.chg.length ? '\n\n✏️ Змінити:\n' + ch.chg.join('\n') : '') + (ch.del.length ? '\n\n➖ Прибрати:\n' + ch.del.join('\n') : '') + '\n\nТепер у замовленні позицій: ' + cart.length; }
+  const cm = cmtVal(); return (cm ? cm + '\n\n' : '') + (npOn ? '>>> НОВА ПОШТА <<<\n' : '') + cart.map((c) => '• ' + c.name + ' — ' + c.qty).join('\n') + (cart.length ? '\n\nКількість позицій: ' + cart.length : '') + (window.crabCode && window.crabCode() ? '\n🎁 Подарунок за гру «Хапай краба», код: ' + window.crabCode() : ''); }
 
 // орієнтовна сума кошика
 const numIn = (t) => { const m = /(\d[\d\s]*(?:[.,]\d+)?)/.exec(t || ''); return m ? parseFloat(m[1].replace(/\s/g, '').replace(',', '.')) : NaN; };
@@ -772,6 +786,12 @@ function renderCart() {
   $('cTextMe').hidden = true; $('cTextMe').style.display = 'none'; $('orderTextMe').value = personalText();
   $('orderTextLbl').textContent = 'Текст замовлення'; $('cText').hidden = !cart.length; $('cText').style.display = cart.length ? 'flex' : 'none';
   $('copyOrder').textContent = 'Скопіювати текст';
+  const ch = changeInfo(), same = !!(ch && !ch.any && cart.length);
+  $('sentBox').hidden = !(ch && cart.length); $('sentBox').style.display = (ch && cart.length) ? 'flex' : 'none';
+  if (ch) $('sentMsg').innerHTML = same ? '✅ <b>Замовлення надіслано.</b> Щоб щось змінити чи додати — змініть кошик, і ми надішлемо лише зміни.' : '✏️ <b>Ви змінили надіслане замовлення.</b> Надішліть зміни — у повідомленні буде лише те, що додано, змінено або прибрано.';
+  if (ch && ch.any) { $('sendOn').textContent = np ? '2. Надіслати зміни в групу' : 'Надіслати зміни до замовлення'; $('sendMe').innerHTML = '1. Надіслати зміни з адресою Адміну в особисті<br><small style="font-size:13px;font-weight:600;opacity:.9">(це важливо)</small>'; $('orderTextLbl').textContent = 'Текст змін'; }
+  if (same) { ['sendOn', 'sendMe', 'sendHint', 'sendHintNp', 'cText', 'npMid'].forEach((id) => { $(id).hidden = true; $(id).style.display = 'none'; }); }
+  else { $('npMid').style.display = ''; }
   if (MOBILE) {
     const longO = orderText().length > VMAX;
     $('sendOn').href = longO ? GROUP_URL : 'viber://forward?text=' + encodeURIComponent(orderText()); $('sendOn').removeAttribute('target');
@@ -887,6 +907,10 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeQty
 $('cList').addEventListener('click', (e) => { const d = e.target.closest('[data-del]'); if (d) { cart = cart.filter((c, ci) => ci !== +d.dataset.del); saveCart(); renderCart(); renderGrid(); } });
 const copy = async (t) => { try { await navigator.clipboard.writeText(t); return true; } catch (e) { return false; } };
 $('sendOn').addEventListener('click', (e) => { if (npOn && cart.length && !np1Done) { e.preventDefault(); $('sendHintNp').innerHTML = '⚠️ Спочатку натисніть <b>«1. Надіслати замовлення з адресою Адміну»</b>.'; $('sendMe').scrollIntoView({ block: 'center', behavior: 'smooth' }); return; } if (MOBILE && orderText().length > VMAX) { e.preventDefault(); const href = $('sendOn').href; copy(orderText()).then((ok) => { $('copied').hidden = false; if (!ok) { $('copied').textContent = 'Не вдалося скопіювати автоматично — натисніть «Скопіювати текст» нижче, потім відкрийте групу й вставте.'; $('orderText').select(); return; } $('copied').textContent = '✅ Замовлення скопійовано повністю. У Viber утримуйте палець на полі повідомлення → «Вставити» → «Надіслати».'; setTimeout(() => { location.href = href; }, 900); }); return; } copy(orderText()); if (!MOBILE) $('copied').hidden = false; });
+$('sendOn').addEventListener('click', () => { if (npOn && cart.length && !np1Done) return; if (!cart.length) return; setTimeout(markSent, 1200); });
+let newArm = 0;
+$('newOrder').addEventListener('click', () => { if (Date.now() - newArm > 4000) { newArm = Date.now(); $('newOrder').textContent = 'Точно очистити кошик? Натисніть ще раз'; setTimeout(() => { $('newOrder').textContent = '🧺 Почати нове замовлення'; }, 4000); return; }
+  newArm = 0; cart = []; saveCart(); try { localStorage.removeItem('dm_sent'); localStorage.removeItem('dm_cmt'); } catch (e) {} $('cmt').value = ''; np1Done = false; $('newOrder').textContent = '🧺 Почати нове замовлення'; renderCart(); renderGrid(); });
 $('copyOrder').addEventListener('click', async () => { const ok = await copy(orderText()); if (!ok) { $('orderText').select(); } $('copied').hidden = false; });
 $('phoneBtn').addEventListener('click', () => { const o = $('pmenu').classList.toggle('open'); $('phoneBtn').setAttribute('aria-expanded', o); });
 $('copyNum').addEventListener('click', async () => { const ok = await copy('+380956406563'); $('copyHint').textContent = ok ? 'Номер +380 95 640 65 63 скопійовано — вставте його в нові контакти й підпишіть, як вам зручно.' : 'Номер: +380 95 640 65 63 — додайте його в контакти й підпишіть, як вам зручно.'; });
