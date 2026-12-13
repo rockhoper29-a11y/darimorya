@@ -43,6 +43,9 @@ a{color:var(--gold)}
 .cald{display:flex;align-items:center;justify-content:center;aspect-ratio:1;border-radius:50%;font-size:15px}
 .cald.on{background:#C8463C;color:#fff;font-weight:800;box-shadow:0 0 0 3px rgba(200,70,60,.3)}.cald.past{opacity:.35}
 .call{margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.12);font-size:15px;line-height:1.4}.call b{color:#F08A80}.cald.today{box-shadow:inset 0 0 0 2px #F7C548;color:#F7C548;font-weight:800}.cald.on.today{box-shadow:inset 0 0 0 2px #F7C548,0 0 0 3px rgba(200,70,60,.3);color:#fff}
+.hdcnt{font-family:inherit;font-size:13px;font-weight:700;letter-spacing:0;text-transform:none;padding:4px 10px;border-radius:999px;background:#0F2C35;border:1px solid var(--line);color:#FFE08A;white-space:nowrap}
+.drawer{overscroll-behavior:contain;-webkit-overflow-scrolling:touch;height:100dvh;max-height:100%}
+html.ovlock,html.ovlock body{overflow:hidden}
 </style>
 </head>
 <body>
@@ -640,7 +643,7 @@ input,select,textarea{font-size:16px!important}
 
 <div class="ov side" id="cartOv">
 <div class="drawer" role="dialog" aria-modal="true" aria-label="Кошик">
-<div style="display:flex;align-items:center;justify-content:space-between"><h2 class="u" style="margin:0;font-size:24px">Кошик</h2><button type="button" class="btn ghost" id="cartClose" aria-label="Закрити кошик" style="width:44px;padding:0">✕</button></div>
+<div style="display:flex;align-items:center;justify-content:space-between"><h2 class="u" style="margin:0;font-size:24px;display:flex;align-items:center;gap:10px">Кошик<span id="cHdCount" class="hdcnt" hidden></span></h2><button type="button" class="btn ghost" id="cartClose" aria-label="Закрити кошик" style="width:44px;padding:0">✕</button></div>
 <p id="cEmpty" style="margin:0;color:var(--mute)">Кошик порожній. Оберіть товар і натисніть «Замовити».</p>
 <div id="cList" style="display:flex;flex-direction:column;gap:10px"></div>
 <div id="cSum" class="csum" hidden></div>
@@ -723,7 +726,7 @@ const GROUP_URL = 'https://invite.viber.com/?g2=AQAw6yAGHVHfXkpc2OJvtvBg6EOz6tBM
 const meHref = () => personalText().length > VMAX ? 'viber://chat?number=%2B380956406563' : 'viber://chat?number=%2B380956406563&draft=' + encodeURIComponent(personalText());
 const npVal = () => ({ name: $('npName').value.trim(), phone: $('npPhone').value.trim(), city: $('npCity').value.trim(), branch: $('npBranch').value.trim() });
 function personalText() { const d = npVal(); return orderText() + '\n\nДані для Нової Пошти:\nОтримувач: ' + d.name + '\nТелефон: ' + d.phone + '\nМісто: ' + d.city + '\nВідділення / поштомат: ' + d.branch; }
-function orderText() { const cm = cmtVal(); return (cm ? cm + '\n\n' : '') + (npOn ? '>>> НОВА ПОШТА <<<\n' : '') + cart.map((c) => '• ' + c.name + ' — ' + c.qty).join('\n') + (cart.length ? '\n\nКількість позицій: ' + cart.length : '') + (window.crabCode && window.crabCode() ? '\n🎁 Подарунок за гру «Хапай краба», код: ' + window.crabCode() : ''); }
+function orderText() { const cm = cmtVal(); return (cm ? cm + '\n\n' : '') + (npOn ? '>>> НОВА ПОШТА <<<\n' : '') + cart.map((c, i) => (i + 1) + ') ' + c.name + ' — ' + c.qty).join('\n') + (cart.length ? '\n\nКількість позицій: ' + cart.length : '') + (window.crabCode && window.crabCode() ? '\n🎁 Подарунок за гру «Хапай краба», код: ' + window.crabCode() : ''); }
 
 // орієнтовна сума кошика
 const numIn = (t) => { const m = /(\d[\d\s]*(?:[.,]\d+)?)/.exec(t || ''); return m ? parseFloat(m[1].replace(/\s/g, '').replace(',', '.')) : NaN; };
@@ -748,13 +751,14 @@ function renderSum() { const box = $('cSum'); if (!box) return; if (!cart.length
 function renderCart() {
   setTimeout(renderSum, 0);
   $('cartCount').textContent = cart.length;
+  { const n = cart.length, m10 = n % 10, m100 = n % 100; $('cHdCount').hidden = !n; $('cHdCount').textContent = n + ' ' + (m10 === 1 && m100 !== 11 ? 'позиція' : m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? 'позиції' : 'позицій'); }
   $('cartBtn').setAttribute('aria-label', 'Кошик, товарів: ' + cart.length);
   $('cartBtn').classList.toggle('off', !ZAPYS_VIDKRYTO);
   $('cartNote').hidden = ZAPYS_VIDKRYTO;
   $('cEmpty').hidden = cart.length > 0;
   $('cmtBox').hidden = !cart.length; $('cmtBox').style.display = cart.length ? 'flex' : 'none';
   $('npBox').style.display = cart.length ? 'flex' : 'none'; $('npChk').checked = npOn;
-  $('cList').innerHTML = cart.map((c, ci) => '<div class="ci"><img src="' + esc(c.img) + '" alt=""><div style="flex:1 1 auto"><div style="font-weight:700;font-size:15px;line-height:1.35">№' + c.n + ' ' + esc(c.name) + '</div><div style="font-size:14px;color:var(--mute)">' + esc(c.qty) + ' · ' + esc(c.price) + '</div></div><button type="button" class="x" data-del="' + ci + '" aria-label="Видалити з кошика">✕</button></div>').join('');
+  $('cList').innerHTML = cart.map((c, ci) => '<div class="ci"><img src="' + esc(c.img) + '" alt="" loading="lazy" decoding="async" width="56" height="56"><div style="flex:1 1 auto"><div style="font-weight:700;font-size:15px;line-height:1.35">№' + c.n + ' ' + esc(c.name) + '</div><div style="font-size:14px;color:var(--mute)">' + esc(c.qty) + ' · ' + esc(c.price) + '</div></div><button type="button" class="x" data-del="' + ci + '" aria-label="Видалити з кошика">✕</button></div>').join('');
   $('cClosed').hidden = ZAPYS_VIDKRYTO;
   $('sendOff').hidden = ZAPYS_VIDKRYTO;
   $('sendOn').hidden = !(ZAPYS_VIDKRYTO && cart.length);
@@ -925,6 +929,7 @@ renderGrid(); renderCart();
   document.addEventListener('visibilitychange', () => { run = !document.hidden; if (run) { last = performance.now(); requestAnimationFrame(tick); } });
   function tick(t) {
     if (!run) return;
+    if (document.documentElement.classList.contains('ovlock')) { last = t; requestAnimationFrame(tick); return; }
     const dt = Math.min(0.05, (t - last) / 1000); last = t;
     ctx.clearRect(0, 0, W, H);
     for (const f of flakes) {
@@ -1456,6 +1461,9 @@ const off=(new Date(Y,M,1).getDay()+6)%7,n=new Date(Y,M+1,0).getDate(),t=new Dat
 for(let d=1;d<=n;d++){const past=new Date(Y,M,d,23,59)<t,td=t.getFullYear()===Y&&t.getMonth()===M&&t.getDate()===d;h+='<span class="cald'+(DAYS.includes(d)?' on':'')+(td?' today':'')+(past&&!DAYS.includes(d)?' past':'')+'"'+(td?' title="Сьогодні"':'')+'>'+d+'</span>';}g.innerHTML=h;
 const MN=['січня','лютого','березня','квітня','травня','червня','липня','серпня','вересня','жовтня','листопада','грудня'];document.getElementById('calL').innerHTML='Дні роздачі: <b>'+DAYS.slice(0,-1).join(', ')+(DAYS.length>1?' і ':'')+DAYS[DAYS.length-1]+' '+MN[M]+'</b>';
 const ov=document.getElementById('calOv');document.getElementById('calBtn').onclick=()=>{ov.hidden=false;};document.getElementById('calX').onclick=()=>{ov.hidden=true;};ov.onclick=(e)=>{if(e.target===ov)ov.hidden=true;};document.addEventListener('keydown',(e)=>{if(e.key==='Escape')ov.hidden=true;});})();
+</script>
+<script>
+(function(){const ovs=document.querySelectorAll('.ov');const up=()=>document.documentElement.classList.toggle('ovlock',[...ovs].some(o=>o.classList.contains('open')));const mo=new MutationObserver(up);ovs.forEach(o=>mo.observe(o,{attributes:true,attributeFilter:['class']}));})();
 </script>
 </body>
 </html>
