@@ -43,7 +43,6 @@ a{color:var(--gold)}
 .cald{display:flex;align-items:center;justify-content:center;aspect-ratio:1;border-radius:50%;font-size:15px}
 .cald.on{background:#C8463C;color:#fff;font-weight:800;box-shadow:0 0 0 3px rgba(200,70,60,.3)}.cald.past{opacity:.35}
 .call{margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.12);font-size:15px;line-height:1.4}.call b{color:#F08A80}.cald.today{box-shadow:inset 0 0 0 2px #F7C548;color:#F7C548;font-weight:800}.cald.on.today{box-shadow:inset 0 0 0 2px #F7C548,0 0 0 3px rgba(200,70,60,.3);color:#fff}
-.parts{display:flex;flex-direction:column;gap:8px}.parts[hidden]{display:none}.btn.part.done{opacity:.55}.parts.wait{opacity:.5}
 </style>
 </head>
 <body>
@@ -651,11 +650,9 @@ input,select,textarea{font-size:16px!important}
 <div class="closed" id="cClosed">Наступна роздача — у неділю, 20 грудня. Запис відкриється в суботу, 12 грудня. Ваше замовлення збережеться в кошику — надіслати його в групу можна буде в день запису.</div>
 <button type="button" class="btn send" id="sendOff" disabled>Надіслати замовлення в групу</button>
 <a class="btn send" id="sendMe" style="background:#A8524A" href="https://viber.click/380956406563" target="_blank" rel="noopener">2. Надіслати адресу доставки</a>
-<div id="meParts" class="parts" hidden></div>
 <p id="npMid" hidden style="margin:-2px 0;text-align:center;font-size:15px;font-weight:700;color:#FFE08A">⬇️ Обов'язково надішліть замовлення в групу — воно буде без адреси</p>
 <a class="btn send" id="sendOn" style="background:#7360F2" href="https://invite.viber.com/?g2=AQAw6yAGHVHfXkpc2OJvtvBg6EOz6tBMFJNY3zgWB4NTRY%2FUZr1TVCoyb8PHSb3p" target="_blank" rel="noopener">Надіслати замовлення в групу «Дари моря»</a>
 <p id="sendHint" style="margin:0;font-size:14px;color:var(--mute)">Текст замовлення скопіюється автоматично — вставте його в групі «Дари моря Київ».</p>
-<div id="grpParts" class="parts" hidden></div>
 <p id="sendHintNp" style="margin:0;font-size:14px;color:#E8D9BF">Крок 1 — замовлення з адресою в особисті повідомлення.<br>Крок 2 — замовлення в групу (без адреси).</p>
 <div id="copied" class="recmsg" hidden>Текст скопійовано — вставте його в чаті й надішліть.</div>
 <div id="cTextMe" hidden style="display:flex;flex-direction:column;gap:6px"><label for="orderTextMe" style="font-size:14px;color:#E8D9BF;font-weight:700">Текст з адресою</label><textarea id="orderTextMe" readonly></textarea><button type="button" class="btn ghost" id="copyMe">Скопіювати текст з адресою</button></div>
@@ -720,28 +717,9 @@ function renderGrid() {
 }
 
 // Viber приймає через посилання лише ~200 символів тексту — довше обрізає. Тоді текст копіюємо й вставляємо вручну.
-const VMAX = 190;
+const VMAX = 3000; // Viber приймає довгий текст у посиланні; раніше було 190
 const cmtVal = () => { const el = document.getElementById('cmt'); return el ? el.value.trim() : ''; };
 const GROUP_URL = 'https://invite.viber.com/?g2=AQAw6yAGHVHfXkpc2OJvtvBg6EOz6tBMFJNY3zgWB4NTRY%2FUZr1TVCoyb8PHSb3p';
-// --- великі замовлення: ділимо на кілька повідомлень, кожне до VMAX символів ---
-const partsDone = new Set();
-function splitParts(t) {
-  const lines = t.split('\n'), H = 30, chunks = []; let cur = [];
-  const len = (a) => a.join('\n').length;
-  lines.forEach((l) => { if (cur.length && len(cur.concat(l)) + H > VMAX) { chunks.push(cur); cur = []; } if (!(cur.length === 0 && l.trim() === '')) cur.push(l); });
-  if (cur.length) chunks.push(cur);
-  const out = chunks.map((c) => { while (c.length && !c[c.length - 1].trim()) c.pop(); return c; }).filter((c) => c.length);
-  return out.length < 2 ? [t] : out.map((c, i) => '📦 Замовлення, частина ' + (i + 1) + ' з ' + out.length + '\n' + c.join('\n'));
-}
-function renderParts(boxId, btnId, text, hrefFn, label) {
-  const box = $(boxId), btn = $(btnId), shown = btn.style.display !== 'none' && !btn.hidden;
-  const parts = shown && MOBILE && text.length > VMAX ? splitParts(text) : null;
-  if (!parts || parts.length < 2) { box.hidden = true; box.innerHTML = ''; return 0; }
-  btn.style.display = 'none';
-  box.hidden = false;
-  box.innerHTML = parts.map((t, i) => { const d = partsDone.has(boxId + t); return '<a class="btn send part' + (d ? ' done' : '') + '" style="background:' + btn.style.background + '" data-i="' + i + '" data-n="' + parts.length + '" data-k="' + encodeURIComponent(boxId + t) + '" href="' + hrefFn(t) + '">' + (d ? '✓ ' : '') + label + ' — частина ' + (i + 1) + ' з ' + parts.length + '</a>'; }).join('');
-  return parts.length;
-}
 const meHref = () => personalText().length > VMAX ? 'viber://chat?number=%2B380956406563' : 'viber://chat?number=%2B380956406563&draft=' + encodeURIComponent(personalText());
 const npVal = () => ({ name: $('npName').value.trim(), phone: $('npPhone').value.trim(), city: $('npCity').value.trim(), branch: $('npBranch').value.trim() });
 function personalText() { const d = npVal(); return orderText() + '\n\nДані для Нової Пошти:\nОтримувач: ' + d.name + '\nТелефон: ' + d.phone + '\nМісто: ' + d.city + '\nВідділення / поштомат: ' + d.branch; }
@@ -799,20 +777,8 @@ function renderCart() {
     $('sendOn').href = longO ? GROUP_URL : 'viber://forward?text=' + encodeURIComponent(orderText()); $('sendOn').removeAttribute('target');
     $('sendHint').textContent = longO ? 'Замовлення скопіюється повністю й відкриється група «Дари моря Київ». Утримуйте палець на полі повідомлення → «Вставити» → «Надіслати».' : 'Відкриється Viber з готовим замовленням — оберіть групу «Дари моря Київ» і натисніть «Надіслати».';
     $('sendMe').href = meHref(); $('sendMe').removeAttribute('target');
-    const nM = renderParts('meParts', 'sendMe', personalText(), (t) => 'viber://chat?number=%2B380956406563&draft=' + encodeURIComponent(t), '1. Адміну в особисті');
-    const nG = renderParts('grpParts', 'sendOn', orderText(), (t) => 'viber://forward?text=' + encodeURIComponent(t), np ? '2. В групу «Дари моря»' : 'Надіслати в групу');
-    if (nG) $('sendHint').textContent = 'Замовлення велике, тому воно надсилається ' + nG + ' повідомленнями. Натискайте кнопки по черзі: кожна відкриє Viber — оберіть групу «Дари моря Київ» і натисніть «Надіслати». Потім поверніться сюди й натисніть наступну.';
-    $('grpParts').classList.toggle('wait', !!(np && !np1Done));
-    if (np && (nM || nG) && !np1Done) $('sendHintNp').innerHTML = 'Замовлення велике — воно надсилається кількома повідомленнями.<br>Крок 1 — натисніть по черзі всі кнопки «Адміну в особисті».<br>Крок 2 — по черзі всі кнопки «В групу».';
   }
 }
-['meParts', 'grpParts'].forEach((id) => $(id).addEventListener('click', (e) => {
-  const a = e.target.closest('a.part'); if (!a) return;
-  if (id === 'meParts' && !npOk()) { e.preventDefault(); $('npErr').hidden = false; $('npName').focus(); return; }
-  if (id === 'grpParts' && npOn && cart.length && !np1Done) { e.preventDefault(); $('sendHintNp').innerHTML = '⚠️ Спочатку надішліть усі частини <b>«1. Адміну в особисті»</b>.'; $('meParts').scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
-  partsDone.add(decodeURIComponent(a.dataset.k)); a.classList.add('done'); if (!a.textContent.startsWith('✓')) a.textContent = '✓ ' + a.textContent;
-  if (id === 'meParts' && [...$('meParts').querySelectorAll('a.part')].every((x) => x.classList.contains('done'))) { np1Done = true; $('sendOn').classList.remove('wait'); $('grpParts').classList.remove('wait'); $('sendHintNp').innerHTML = '✅ Крок 1 готово. Тепер по черзі натисніть усі кнопки <b>«2. В групу «Дари моря»»</b>.'; }
-}));
 
 const TARA = [100, 200, 250, 500];
 let taraCnt = {};
@@ -911,7 +877,7 @@ $('cartBtn').addEventListener('click', () => { renderCart(); $('cartOv').classLi
 $('npChk').addEventListener('change', () => { npOn = $('npChk').checked; try { localStorage.setItem('dm_np', npOn ? '1' : '0'); } catch (e) {} $('copied').hidden = true; renderCart(); });
 try { $('cmt').value = localStorage.getItem('dm_cmt') || ''; } catch (e) {}
 $('cmt').addEventListener('input', () => { try { localStorage.setItem('dm_cmt', $('cmt').value); } catch (e) {} $('copied').hidden = true; renderCart(); });
-['npName', 'npPhone', 'npCity', 'npBranch'].forEach((id) => $(id).addEventListener('input', () => { $('orderTextMe').value = personalText(); $('npErr').hidden = true; if (MOBILE) { $('sendMe').href = meHref(); clearTimeout(window.__npT); window.__npT = setTimeout(renderCart, 250); } }));
+['npName', 'npPhone', 'npCity', 'npBranch'].forEach((id) => $(id).addEventListener('input', () => { $('orderTextMe').value = personalText(); $('npErr').hidden = true; if (MOBILE) $('sendMe').href = meHref(); }));
 const npOk = () => { const d = npVal(); return d.name && d.phone && d.city && d.branch; };
 $('sendMe').addEventListener('click', (e) => { if (!npOk()) { e.preventDefault(); $('npErr').hidden = false; $('npName').focus(); return; } copy(personalText()); $('copied').hidden = false; np1Done = true; $('sendMe').classList.remove('go'); $('sendOn').classList.remove('wait'); $('sendOn').classList.add('go'); $('sendHintNp').innerHTML = '✅ Крок 1 готово (якщо поле у Viber порожнє — утримуйте палець на ньому → «Вставити»: текст уже скопійований).<br>Тепер натисніть <b>«2. Надіслати в групу»</b>.'; });
 $('copyMe').addEventListener('click', async () => { if (!npOk()) { $('npErr').hidden = false; return; } const ok = await copy(personalText()); if (!ok) $('orderTextMe').select(); $('copied').hidden = false; });
