@@ -48,6 +48,7 @@ a{color:var(--gold)}
 html.ovlock,html.ovlock body{overflow:hidden}
 .hdclr{margin-left:auto;margin-right:8px;font-family:inherit;font-size:13px;font-weight:700;letter-spacing:0;text-transform:none;min-height:36px;padding:0 12px;border-radius:999px;background:#3A1F1F;border:1px solid rgba(232,120,110,.5);color:#FFB4AA;cursor:pointer;white-space:nowrap}.cntline{font-size:15px;font-weight:700;color:#FFE08A}.sentok{padding:12px 14px;border-radius:12px;background:rgba(60,140,90,.18);border:1px solid rgba(110,200,140,.45);font-weight:700}
 #cText{display:none!important}
+.tab.tabgrp{display:inline-flex;flex-direction:column;justify-content:center;align-items:flex-start;text-decoration:none;padding:6px 18px;background:linear-gradient(135deg,#6F5BE3,#4E3FC0)!important;border-color:#8C7CF0!important;color:#fff!important;line-height:1.2;padding:6px 18px!important}.tabgrp .tg1{font-size:16px;font-weight:800}.tabgrp .tg2{font-size:12px;font-weight:600;opacity:.85}
 </style>
 </head>
 <body>
@@ -241,6 +242,7 @@ html.ovlock,html.ovlock body{overflow:hidden}
 <section class="tabs">
 <div class="wrap">
 <div class="row" role="tablist">
+<a class="tab tabgrp" id="tabGrp" href="https://invite.viber.com/?g2=AQAw6yAGHVHfXkpc2OJvtvBg6EOz6tBMFJNY3zgWB4NTRY%2FUZr1TVCoyb8PHSb3p" target="_blank" rel="noopener"><span class="tg1">👥 Спільнота Дари моря</span><span class="tg2">Працює в парі з сайтом ↗</span></a>
 <button type="button" class="tab" role="tab" id="tabHow" aria-selected="false" aria-controls="pHow">Як це працює</button>
 <button type="button" class="tab" role="tab" id="tabRoz" aria-selected="false" aria-controls="pRoz">Як проходить роздача</button>
 <button type="button" class="tab" role="tab" id="tabNp" aria-selected="false" aria-controls="pNp"><img src="img/np.png" alt="" aria-hidden="true" style="width: 18px; height: 18px; object-fit: contain; margin-right: 8px; vertical-align: -3px">Нова Пошта</button>
@@ -727,7 +729,9 @@ function renderGrid() {
 const VMAX = 3000; // Viber приймає довгий текст у посиланні; раніше було 190
 const cmtVal = () => { const el = document.getElementById('cmt'); return el ? el.value.trim() : ''; };
 const GROUP_URL = 'https://invite.viber.com/?g2=AQAw6yAGHVHfXkpc2OJvtvBg6EOz6tBMFJNY3zgWB4NTRY%2FUZr1TVCoyb8PHSb3p';
-const meHref = () => personalText().length > VMAX ? 'viber://chat?number=%2B380956406563' : 'viber://chat?number=%2B380956406563&draft=' + encodeURIComponent(personalText());
+const MEMAX = 300; // довге замовлення з адресою не влазить у чернетку особистого чату
+const meText = () => { const t = personalText(); if (t.length <= MEMAX) return t; const d = npVal(); return '>>> НОВА ПОШТА <<<\nОтримувач: ' + d.name + '\nТелефон: ' + d.phone + '\nМісто: ' + d.city + '\nВідділення / поштомат: ' + d.branch + '\n\nЗамовлення (' + cart.length + ' поз.) — надсилаю в групу «Дари моря».'; };
+const meHref = () => 'viber://chat?number=%2B380956406563&draft=' + encodeURIComponent(meText());
 const npVal = () => ({ name: $('npName').value.trim(), phone: $('npPhone').value.trim(), city: $('npCity').value.trim(), branch: $('npBranch').value.trim() });
 function personalText() { const d = npVal(); return orderText() + '\n\nДані для Нової Пошти:\nОтримувач: ' + d.name + '\nТелефон: ' + d.phone + '\nМісто: ' + d.city + '\nВідділення / поштомат: ' + d.branch; }
 function orderText() { const cm = cmtVal(); return (cm ? cm + '\n\n' : '') + (npOn ? '>>> НОВА ПОШТА <<<\n' : '') + cart.map((c, i) => (i + 1) + ') ' + c.name + ' — ' + c.qty).join('\n') + '' + (window.crabCode && window.crabCode() ? '\n🎁 Подарунок за гру «Хапай краба», код: ' + window.crabCode() : ''); }
@@ -887,7 +891,7 @@ try { $('cmt').value = localStorage.getItem('dm_cmt') || ''; } catch (e) {}
 $('cmt').addEventListener('input', () => { try { localStorage.setItem('dm_cmt', $('cmt').value); } catch (e) {} $('copied').hidden = true; renderCart(); });
 ['npName', 'npPhone', 'npCity', 'npBranch'].forEach((id) => $(id).addEventListener('input', () => { $('orderTextMe').value = personalText(); $('npErr').hidden = true; if (MOBILE) $('sendMe').href = meHref(); }));
 const npOk = () => { const d = npVal(); return d.name && d.phone && d.city && d.branch; };
-$('sendMe').addEventListener('click', (e) => { if (!npOk()) { e.preventDefault(); $('npErr').hidden = false; $('npName').focus(); return; } copy(personalText()); $('copied').hidden = false; np1Done = true; $('sendMe').classList.remove('go'); $('sendOn').classList.remove('wait'); $('sendOn').classList.add('go'); $('sendHintNp').innerHTML = '✅ Крок 1 готово (якщо поле у Viber порожнє — утримуйте палець на ньому → «Вставити»: текст уже скопійований).<br>Тепер натисніть <b>«2. Надіслати в групу»</b>.'; });
+$('sendMe').addEventListener('click', (e) => { if (!npOk()) { e.preventDefault(); $('npErr').hidden = false; $('npName').focus(); return; } copy(meText()); $('copied').hidden = false; np1Done = true; $('sendMe').classList.remove('go'); $('sendOn').classList.remove('wait'); $('sendOn').classList.add('go'); $('sendHintNp').innerHTML = '✅ Крок 1 готово (якщо поле у Viber порожнє — утримуйте палець на ньому → «Вставити»: текст уже скопійований).<br>Тепер натисніть <b>«2. Надіслати в групу»</b>.'; });
 $('copyMe').addEventListener('click', async () => { if (!npOk()) { $('npErr').hidden = false; return; } const ok = await copy(personalText()); if (!ok) $('orderTextMe').select(); $('copied').hidden = false; });
 $('cartClose').addEventListener('click', () => $('cartOv').classList.remove('open'));
 $('cartOv').addEventListener('click', (e) => { if (e.target === $('cartOv')) $('cartOv').classList.remove('open'); });
