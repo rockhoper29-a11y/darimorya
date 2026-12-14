@@ -683,9 +683,17 @@ const ITEMS = [{"n": 2, "img": "img/p01.jpg", "name": "Молода тарань
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let cart = [];
+const CK = 'dm_cart2';
+const cartPack = (arr) => JSON.stringify(arr.map((c) => ({ n: c.n, v: c.v, q: c.qty, t: c.tara, w: c.w, p: c.pcs })));
+const cartUnpack = (json) => { try { return JSON.parse(json).map((c) => { const it = ITEMS.find((i) => i.n === c.n); if (!it) return null; const vv = c.v && it.vars ? it.vars.find((x) => x.n === c.v) : null; return { n: c.n, v: c.v || undefined, name: c.v ? it.name + ' · ' + c.v : it.name, price: vv && vv.p ? vv.p : it.price, img: it.img, qty: c.q, tara: c.t, w: c.w, pcs: c.p }; }).filter(Boolean); } catch (e) { return []; } };
+const cartFromCookie = () => { const m = document.cookie.match(/(?:^|; )dm_cart2=([^;]*)/); return m ? cartUnpack(decodeURIComponent(m[1])) : []; };
 try { cart = JSON.parse(localStorage.getItem('dm_cart') || '[]') || []; } catch (e) { cart = []; }
+if (!cart.length) cart = cartFromCookie();
+let fromApp = null; // кошик, переданий з вбудованого браузера Viber у Safari/Chrome
+try { const u = new URL(location.href), c = u.searchParams.get('cart'); if (c) { const got = cartUnpack(c); if (got.length) { cart = got; fromApp = { cm: u.searchParams.get('cm') || '', np: u.searchParams.get('np') || '' }; try { localStorage.setItem('dm_cart', JSON.stringify(cart)); } catch (e) {} } ['cart', 'cm', 'np'].forEach((k) => u.searchParams.delete(k)); history.replaceState(null, '', u.pathname + (u.search || '') + u.hash); } } catch (e) {}
 cart = cart.filter((c) => ITEMS.some((i) => i.n === c.n)).map((c) => ({ ...c, img: ITEMS.find((i) => i.n === c.n).img }));
-const saveCart = () => { try { localStorage.setItem('dm_cart', JSON.stringify(cart)); } catch (e) {} };
+const saveCart = () => { try { localStorage.setItem('dm_cart', JSON.stringify(cart)); } catch (e) {}
+  try { const v = encodeURIComponent(cartPack(cart)); document.cookie = CK + '=' + (v.length < 3800 ? v : '') + ';path=/;max-age=' + (cart.length && v.length < 3800 ? 2592000 : 0) + ';SameSite=Lax'; } catch (e) {} };
 const order = ITEMS.map((_, i) => i);
 const SHUFFLE = true; // тимчасово: товари стоять по порядку номерів (true — перемішувати при кожному заході)
 if (SHUFFLE) for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
@@ -785,7 +793,7 @@ function renderCart() {
   if (MOBILE) {
     const longO = orderText().length > VMAX;
     $('sendOn').href = longO ? GROUP_URL : 'viber://forward?text=' + encodeURIComponent(orderText()); $('sendOn').removeAttribute('target');
-    $('sendHint').textContent = longO ? 'Замовлення скопіюється повністю й відкриється група «Дари моря Київ». Утримуйте палець на полі повідомлення → «Вставити» → «Надіслати».' : 'Відкриється Viber з готовим замовленням — оберіть групу «Дари моря Київ» і натисніть «Надіслати».'; if (/Android/i.test(navigator.userAgent) && orderText().length > 180) $('sendHint').textContent = 'Відкриється меню «Поділитися» — оберіть Viber, потім групу «Дари моря Київ» і натисніть «Надіслати».';
+    $('sendHint').textContent = longO ? 'Замовлення скопіюється повністю й відкриється група «Дари моря Київ». Утримуйте палець на полі повідомлення → «Вставити» → «Надіслати».' : 'Відкриється Viber з готовим замовленням — оберіть групу «Дари моря Київ» і натисніть «Надіслати».'; if (/Viber/i.test(navigator.userAgent) && orderText().length > 190) $('sendHint').textContent = 'Замовлення велике — Viber не передає його повністю зі свого браузера. Після натискання сайт відкриється в ' + (/Android/i.test(navigator.userAgent) ? 'Chrome' : 'Safari') + ' разом з вашим кошиком — там натисніть «Надіслати» ще раз.'; else if (/Android/i.test(navigator.userAgent) && typeof navigator.share === 'function' && orderText().length > 180) $('sendHint').textContent = 'Відкриється меню «Поділитися» — оберіть Viber, потім групу «Дари моря Київ» і натисніть «Надіслати».';
     $('sendMe').href = meHref(); $('sendMe').removeAttribute('target');
   }
 }
@@ -886,6 +894,9 @@ $('qtyOv').addEventListener('click', (e) => { if (e.target === $('qtyOv')) close
 $('cartBtn').addEventListener('click', () => { renderCart(); $('cartOv').classList.add('open'); });
 $('npChk').addEventListener('change', () => { npOn = $('npChk').checked; try { localStorage.setItem('dm_np', npOn ? '1' : '0'); } catch (e) {} $('copied').hidden = true; renderCart(); });
 try { $('cmt').value = localStorage.getItem('dm_cmt') || ''; } catch (e) {}
+if (fromApp) { if (fromApp.cm) { $('cmt').value = fromApp.cm; try { localStorage.setItem('dm_cmt', fromApp.cm); } catch (e) {} }
+  if (fromApp.np) { try { const d = JSON.parse(fromApp.np); $('npName').value = d.name || ''; $('npPhone').value = d.phone || ''; $('npCity').value = d.city || ''; $('npBranch').value = d.branch || ''; npOn = true; localStorage.setItem('dm_np', '1'); if ($('npChk')) $('npChk').checked = true; } catch (e) {} }
+  setTimeout(() => { renderCart(); $('cartBtn').click(); const h = $('copied'); h.textContent = '✅ Ваш кошик перенесено. Натисніть «Надіслати» ще раз — тепер замовлення піде повністю.'; h.hidden = false; }, 400); }
 $('cmt').addEventListener('input', () => { try { localStorage.setItem('dm_cmt', $('cmt').value); } catch (e) {} $('copied').hidden = true; renderCart(); });
 ['npName', 'npPhone', 'npCity', 'npBranch'].forEach((id) => $(id).addEventListener('input', () => { $('orderTextMe').value = personalText(); $('npErr').hidden = true; if (MOBILE) $('sendMe').href = meHref(); }));
 const npOk = () => { const d = npVal(); return d.name && d.phone && d.city && d.branch; };
@@ -901,10 +912,24 @@ $('sendOn').addEventListener('click', (e) => { if (npOn && cart.length && !npOk(
 const ANDROID = /Android/i.test(navigator.userAgent);
 const AMAX = 180;
 function androidShare(text) {
-  if (navigator.share) { navigator.share({ text }).catch(() => {}); return; }
-  location.href = 'intent://send/#Intent;action=android.intent.action.SEND;type=text/plain;package=com.viber.voip;S.android.intent.extra.TEXT=' + encodeURIComponent(text) + ';end';
+  const fwd = 'viber://forward?text=' + encodeURIComponent(text);
+  navigator.share({ text }).catch((err) => { if (!err || err.name !== 'AbortError') location.href = fwd; });
 }
-$('sendOn').addEventListener('click', (e) => { if (e.defaultPrevented || !ANDROID || !cart.length) return; const t = orderText(); if (t.length <= AMAX) return; e.preventDefault(); androidShare(t); });
+$('sendOn').addEventListener('click', (e) => { if (e.defaultPrevented || !ANDROID || !cart.length || typeof navigator.share !== 'function') return; const t = orderText(); if (t.length <= AMAX) return; e.preventDefault(); androidShare(t); });
+// Вбудований браузер Viber не передає довге замовлення — відкриваємо сайт у Safari/Chrome разом із кошиком
+const IN_VIBER = /Viber/i.test(navigator.userAgent);
+const IOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const VIBER_MAX = 190;
+function outsideUrl() {
+  const u = new URL(location.origin + location.pathname);
+  u.searchParams.set('cart', cartPack(cart)); const cm = cmtVal(); if (cm) u.searchParams.set('cm', cm);
+  if (npOn) { const d = npVal(); u.searchParams.set('np', JSON.stringify(d)); }
+  const https = u.toString();
+  if (IOS) return 'x-safari-' + https;
+  if (ANDROID) return 'intent://' + https.replace(/^https:\/\//, '') + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(https) + ';end';
+  return https;
+}
+$('sendOn').addEventListener('click', (e) => { if (e.defaultPrevented || !IN_VIBER || !cart.length || orderText().length <= VIBER_MAX) return; e.preventDefault(); location.href = outsideUrl(); });
 function clearCart(sent) { cart = []; saveCart(); try { localStorage.removeItem('dm_cmt'); } catch (e) {} $('cmt').value = ''; np1Done = false; $('copied').hidden = true; $('cSent').hidden = !sent; renderCart(); renderGrid(); }
 $('cClear').addEventListener('click', () => clearCart(false));
 $('copyOrder').addEventListener('click', async () => { const ok = await copy(orderText()); if (!ok) { $('orderText').select(); } $('copied').hidden = false; });
