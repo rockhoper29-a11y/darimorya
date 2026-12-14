@@ -785,7 +785,7 @@ function renderCart() {
   if (MOBILE) {
     const longO = orderText().length > VMAX;
     $('sendOn').href = longO ? GROUP_URL : 'viber://forward?text=' + encodeURIComponent(orderText()); $('sendOn').removeAttribute('target');
-    $('sendHint').textContent = longO ? 'Замовлення скопіюється повністю й відкриється група «Дари моря Київ». Утримуйте палець на полі повідомлення → «Вставити» → «Надіслати».' : 'Відкриється Viber з готовим замовленням — оберіть групу «Дари моря Київ» і натисніть «Надіслати».';
+    $('sendHint').textContent = longO ? 'Замовлення скопіюється повністю й відкриється група «Дари моря Київ». Утримуйте палець на полі повідомлення → «Вставити» → «Надіслати».' : 'Відкриється Viber з готовим замовленням — оберіть групу «Дари моря Київ» і натисніть «Надіслати».'; if (/Android/i.test(navigator.userAgent) && orderText().length > 180) $('sendHint').textContent = 'Відкриється меню «Поділитися» — оберіть Viber, потім групу «Дари моря Київ» і натисніть «Надіслати».';
     $('sendMe').href = meHref(); $('sendMe').removeAttribute('target');
   }
 }
@@ -897,6 +897,14 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeQty
 $('cList').addEventListener('click', (e) => { const d = e.target.closest('[data-del]'); if (d) { cart = cart.filter((c, ci) => ci !== +d.dataset.del); saveCart(); renderCart(); renderGrid(); } });
 const copy = async (t) => { try { await navigator.clipboard.writeText(t); return true; } catch (e) { return false; } };
 $('sendOn').addEventListener('click', (e) => { if (npOn && cart.length && !npOk()) { e.preventDefault(); $('npErr').hidden = false; $('npName').focus(); return; } copy(orderText()); if (!MOBILE) $('copied').hidden = false; if (npOn && cart.length) { np1Done = true; $('sendOn').classList.remove('go'); $('sendMe').classList.remove('wait'); $('sendMe').classList.add('go'); $('sendHintNp').innerHTML = '✅ Крок 1 готово.<br>Тепер <b>обов\'язково</b> натисніть <b>«2. Надішліть замовлення Адміну з даними»</b> — відкриється особистий чат, замовлення з даними доставки вже буде вписане.'; } });
+// Android: Viber обрізає довгий текст у посиланні viber://forward — передаємо через системне «Поділитися» / Android intent
+const ANDROID = /Android/i.test(navigator.userAgent);
+const AMAX = 180;
+function androidShare(text) {
+  if (navigator.share) { navigator.share({ text }).catch(() => {}); return; }
+  location.href = 'intent://send/#Intent;action=android.intent.action.SEND;type=text/plain;package=com.viber.voip;S.android.intent.extra.TEXT=' + encodeURIComponent(text) + ';end';
+}
+$('sendOn').addEventListener('click', (e) => { if (e.defaultPrevented || !ANDROID || !cart.length) return; const t = orderText(); if (t.length <= AMAX) return; e.preventDefault(); androidShare(t); });
 function clearCart(sent) { cart = []; saveCart(); try { localStorage.removeItem('dm_cmt'); } catch (e) {} $('cmt').value = ''; np1Done = false; $('copied').hidden = true; $('cSent').hidden = !sent; renderCart(); renderGrid(); }
 $('cClear').addEventListener('click', () => clearCart(false));
 $('copyOrder').addEventListener('click', async () => { const ok = await copy(orderText()); if (!ok) { $('orderText').select(); } $('copied').hidden = false; });
