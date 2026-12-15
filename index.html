@@ -1188,8 +1188,9 @@ renderGrid(); renderCart();
 <script>
 (() => {
   const GAME_ON = false; // гра «Краб-воришка»: true — увімкнути
-  window.DM_GAME_ON = GAME_ON;
-  if (!GAME_ON) return;
+  let TEST = false; try { if (/[?&]krabtest\b/.test(location.search)) sessionStorage.setItem('dm_krabtest', '1'); TEST = sessionStorage.getItem('dm_krabtest') === '1'; } catch (e) {}
+  window.DM_GAME_ON = GAME_ON || TEST;
+  if (!GAME_ON && !TEST) return;
   const GAS = window.DM_GAS || ''; // адреса Google-таблиці (Apps Script /exec)
   const PRIZES = ['Ікра кети Premium — 100 г', 'Ковбаска «Скандинавська»', 'Банка тунця'], PIMG = ['img/p16.jpg', 'img/p56.jpg', 'img/p67.jpg'];
   const GIFT = (c, d, rb) => '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 18c-4-9-15-11-16-4-1 5 8 6 16 4zM32 18c4-9 15-11 16-4 1 5-8 6-16 4z" fill="' + rb + '" stroke="rgba(0,0,0,.25)" stroke-width="1"/><rect x="10" y="26" width="44" height="32" rx="4" fill="' + c + '"/><rect x="10" y="26" width="44" height="32" rx="4" fill="url(#gsh)" opacity=".35"/><rect x="7" y="17" width="50" height="12" rx="3" fill="' + d + '"/><rect x="28" y="17" width="8" height="41" fill="' + rb + '"/><rect x="13" y="30" width="5" height="22" rx="2.5" fill="#fff" opacity=".25"/><defs><linearGradient id="gsh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient></defs></svg>';
