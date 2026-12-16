@@ -49,6 +49,7 @@ html.ovlock,html.ovlock body{overflow:hidden}
 .hdclr{margin-left:auto;margin-right:8px;font-family:inherit;font-size:13px;font-weight:700;letter-spacing:0;text-transform:none;min-height:36px;padding:0 12px;border-radius:999px;background:#3A1F1F;border:1px solid rgba(232,120,110,.5);color:#FFB4AA;cursor:pointer;white-space:nowrap}.cntline{font-size:15px;font-weight:700;color:#FFE08A}.sentok{padding:12px 14px;border-radius:12px;background:rgba(60,140,90,.18);border:1px solid rgba(110,200,140,.45);font-weight:700}
 #cText{display:none!important}
 .tab.tabgrp{display:inline-flex;flex-direction:column;justify-content:center;align-items:flex-start;text-decoration:none;padding:6px 18px;background:linear-gradient(135deg,#6F5BE3,#4E3FC0)!important;border-color:#8C7CF0!important;color:#fff!important;line-height:1.2;padding:6px 18px!important}.tabgrp .tg1{font-size:16px;font-weight:800}.tabgrp .tg2{margin-top:4px;background:var(--gold);color:#0F2C35;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;line-height:1.3;padding:2px 8px;border-radius:999px}
+.pill.orig{overflow:visible}.pill.orig .boat{position:relative;display:inline-block;flex:none;width:36px;height:31px;margin:-4px 3px -4px -6px}.pill.orig .boat>svg{width:36px!important;height:31px!important;display:block}.pill.orig .bfl{position:absolute;left:21px;top:-1px;font-size:12px;line-height:1}.pill.orig .bfl0{position:absolute;left:21px;top:3px;width:9px!important;height:6px!important}.grid:not(.big) .pill.orig .boat{width:32px;height:28px}.grid:not(.big) .pill.orig .boat>svg{width:32px!important;height:28px!important}.grid:not(.big) .pill.orig .bfl{font-size:11px;left:18px}.grid:not(.big) .pill.orig .bfl0{left:18px;top:2px}
 </style>
 </head>
 <body>
@@ -696,6 +697,13 @@ function matchQ(it, nameOnly) {
   const h = nameOnly ? norm(it.name) : hay(it);
   return norm(q).split(/[^a-zа-я0-9-]+/).filter(Boolean).every((w) => { if (h.includes(w)) return true; let st = stem(w); SYN.forEach(([a, b]) => { if (st.startsWith(a)) st = b + st.slice(a.length); }); return h.includes(st) || h.includes(stem(st)); });
 }
+const BOAT = '<svg viewBox="0 0 40 34" aria-hidden="true"><path d="M1 30.5q4.5-2.6 9.5 0t9.5 0 9.5 0 9.5 0" fill="none" stroke="#7FCADB" stroke-width="2" stroke-linecap="round"/><path d="M5 22h31l-4.2 7.2H9.6z" fill="#A0602F" stroke="#5E3A1F" stroke-width="1" stroke-linejoin="round"/><path d="M6.5 24.6h28" stroke="#D49A63" stroke-width="1"/><rect x="19.2" y="2.5" width="1.7" height="19.8" rx=".8" fill="#5E3A1F"/><path d="M21.6 4.6q9.6 7 8.6 16.4h-8.6z" fill="#F7EBD0" stroke="#CDB98F" stroke-width=".7"/><path d="M18.4 7q-8.4 6.8-9.4 14h9.4z" fill="#EFDDB6" stroke="#CDB98F" stroke-width=".7"/></svg>';
+function origPill(o) {
+  const m = o.match(/[\u{1F1E6}-\u{1F1FF}]{2}/u), sea = /море/i.test(o);
+  if (!m && !sea) return '<span class="pill t2 orig">' + esc(o) + '</span>';
+  const txt = esc(o.replace(/\s*[\u{1F1E6}-\u{1F1FF}]{2}/gu, '').trim().replace(/,$/, ''));
+  return '<span class="pill t2 orig"><span class="boat">' + (m ? BOAT + '<span class="bfl">' + m[0] + '</span>' : BOAT.replace('</svg>', '<path d="M21 2.4l7.5 2.3-7.5 2.3z" fill="#E0473C"/></svg>')) + '</span>' + txt + '</span>';
+}
 let recFor = null, qFor = null;
 const opened = new Set();
 let np1Done = false; let npOn = false; try { npOn = localStorage.getItem('dm_np') === '1'; } catch (e) {}
@@ -709,7 +717,7 @@ function renderGrid() {
     return '<article class="card' + (it.isNew ? ' is-new' : '') + '"><div class="ph"><img src="' + esc(it.img) + '" alt="' + esc(it.name) + '" loading="lazy"><span class="no">№ ' + it.n + '</span>' + (it.isNew ? '<span class="new"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="#FFD27A"><path d="M12 1.5l2.6 7.2 7.4.3-5.8 4.6 2 7.3L12 16.7l-6.2 4.2 2-7.3L2 9l7.4-.3z"></path></svg>Новинка</span>' : '') + '</div>'
       + '<div class="cb"><h2 class="u">' + esc(it.name) + '</h2><p' + (opened.has(it.n) ? '' : ' class="clamp"') + '>' + esc(it.desc) + '</p>'
       + (it.desc.length > 110 ? '<button type="button" class="readmore" data-more="' + it.n + '" aria-expanded="' + opened.has(it.n) + '">' + (opened.has(it.n) ? 'Згорнути' : 'Читати повністю') + '</button>' : '')
-      + ((it.meta || it.origin) ? '<div class="tags">' + (it.meta ? '<span class="pill t1' + (it.old ? ' salep' : '') + '">' + esc(it.meta) + '</span>' : '') + (it.origin ? '<span class="pill t2 orig">' + esc(it.origin).replace(/([\u{1F1E6}-\u{1F1FF}]{2})/gu, '<span class="flg">$1</span>') + '</span>' : '') + '</div>' : '')
+      + ((it.meta || it.origin) ? '<div class="tags">' + (it.meta ? '<span class="pill t1' + (it.old ? ' salep' : '') + '">' + esc(it.meta) + '</span>' : '') + (it.origin ? origPill(it.origin) : '') + '</div>' : '')
       + (it.more ? '<details><summary>Детальніше</summary><p>' + esc(it.more) + '</p></details>' : '')
       + ((it.rec || it.cat === 'f') ? ('<button type="button" class="rec" data-rec="' + it.n + '" aria-expanded="' + (recFor === it.n) + '"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"></path><path d="M4 19.5V21h16"></path></svg>Рецепт' + (it.rec ? '' : '<i>Новинка</i>') + '</button>' + (recFor === it.n ? (it.rec ? '<div class="recmsg recok">' + esc(it.rec) + '</div>' : '<div class="recmsg" role="status">Скоро буде доступно — працюю над цим!</div>') : '')) : '')
       + '<div class="foot"><span class="price">' + (it.old ? '<s class="oldp">' + esc(it.old) + '</s> ' : '') + esc(it.price) + (it.old ? ' <b class="sale">Знижка</b>' : '') + '</span>'
