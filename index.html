@@ -765,7 +765,7 @@ function renderCart() {
   { const n = cart.length, m10 = n % 10, m100 = n % 100; $('cHdCount').hidden = !n; $('cClear').hidden = !n; if (n) $('cSent').hidden = true; $('cHdCount').textContent = 'У кошику: ' + n + ' ' + (m10 === 1 && m100 !== 11 ? 'позиція' : m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? 'позиції' : 'позицій'); }
   $('cartBtn').setAttribute('aria-label', 'Кошик, товарів: ' + cart.length);
   $('cartBtn').classList.toggle('off', !ZAPYS_VIDKRYTO);
-  $('cartNote').hidden = true; $('closedBar').hidden = ZAPYS_VIDKRYTO;
+  $('cartNote').hidden = true; $('closedBar').hidden = true;
   $('cEmpty').hidden = cart.length > 0;
   $('cmtBox').hidden = !cart.length; $('cmtBox').style.display = cart.length ? 'flex' : 'none';
   $('npBox').style.display = cart.length ? 'flex' : 'none'; $('npChk').checked = npOn;
