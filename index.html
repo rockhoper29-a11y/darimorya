@@ -53,6 +53,7 @@ html.ovlock,html.ovlock body{overflow:hidden}
 #cClosed.closed{background:linear-gradient(135deg,#4A2A12,#3A2410)!important;border:2px solid #F2C14E!important;box-shadow:0 0 0 4px rgba(242,193,78,.18),0 6px 18px rgba(0,0,0,.35);color:#FFF4DC;text-align:center;padding:16px 14px;display:flex;flex-direction:column;gap:8px;animation:clpulse 2.4s ease-in-out infinite}.closed .clh{font-size:18px;color:#FFD86B;line-height:1.3}.closed .cln{font-size:16px;line-height:1.45}.closed .cln b{color:#FFD86B}.closed small{font-size:13px;opacity:.8}@keyframes clpulse{0%,100%{box-shadow:0 0 0 4px rgba(242,193,78,.18),0 6px 18px rgba(0,0,0,.35)}50%{box-shadow:0 0 0 8px rgba(242,193,78,.08),0 6px 18px rgba(0,0,0,.35)}}@media (prefers-reduced-motion:reduce){.closed{animation:none}}
 .closedbar{display:block;margin:8px 0 -6px;border-radius:10px;padding:8px 14px;text-align:center;font-size:14px;font-weight:700;line-height:1.35;color:#3A2410;background:linear-gradient(90deg,#F2C14E,#FFE08A,#F2C14E);background-size:200% 100%;animation:cbshine 4s linear infinite;border-top:1px solid rgba(0,0,0,.15)}.closedbar[hidden]{display:none}.closedbar b{color:#8A1F12}@keyframes cbshine{to{background-position:-200% 0}}@media (prefers-reduced-motion:reduce){.closedbar{animation:none}}
 html,body{overflow-x:clip}
+.tab.tabzsu{background:linear-gradient(180deg,#0057B7 0 50%,#FFD700 50% 100%)!important;color:#fff!important;border-color:#FFD700!important;font-weight:800;text-shadow:0 1px 2px rgba(0,0,0,.6)}.tab.tabzsu[aria-selected=true]{box-shadow:0 0 0 3px rgba(255,215,0,.45)}.zsubox{display:flex;flex-direction:column;gap:12px;align-items:stretch;margin:14px 0;padding:16px;border-radius:14px;background:#13303A;border:2px solid #FFD700}.zsugoal{font-size:20px;font-weight:700;text-align:center}.zsugoal b{color:#FFD86B}.zsubtn{background:#1F1F1F!important;color:#fff!important;text-align:center;font-size:18px;font-weight:800;text-decoration:none}.zsucard{display:flex;flex-direction:column;gap:6px;text-align:center}.zsucard b{font-size:22px;letter-spacing:1px;user-select:all}
 </style>
 </head>
 <body>
@@ -248,11 +249,29 @@ html,body{overflow-x:clip}
 <div class="wrap">
 <div class="row" role="tablist">
 <a class="tab tabgrp" id="tabGrp" href="https://invite.viber.com/?g2=AQAw6yAGHVHfXkpc2OJvtvBg6EOz6tBMFJNY3zgWB4NTRY%2FUZr1TVCoyb8PHSb3p" target="_blank" rel="noopener"><span class="tg1">🔱 Спільнота Дари моря</span><span class="tg2">Працює в парі з сайтом ↗</span></a>
+<button type="button" class="tab tabzsu" role="tab" id="tabZsu" aria-selected="false" aria-controls="pZsu">🇺🇦 У ЗСУ теж Новий рік 🎄</button>
 <button type="button" class="tab" role="tab" id="tabHow" aria-selected="false" aria-controls="pHow">Як це працює</button>
 <button type="button" class="tab" role="tab" id="tabRoz" aria-selected="false" aria-controls="pRoz">Як проходить роздача</button>
 <button type="button" class="tab" role="tab" id="tabNp" aria-selected="false" aria-controls="pNp"><img src="img/np.png" alt="" aria-hidden="true" style="width: 18px; height: 18px; object-fit: contain; margin-right: 8px; vertical-align: -3px">Нова Пошта</button>
 <button type="button" class="tab" role="tab" id="tabAb" aria-selected="false" aria-controls="pAb">Трошки про нас</button>
 <button type="button" class="tab" role="tab" id="tabSh" aria-selected="false" aria-controls="pSh"><span style="display:inline-flex;align-items:center;gap:8px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"></path><path d="M12 3v12"></path><path d="M7 8l5-5 5 5"></path></svg>Поділитися з друзями</span></button>
+</div>
+<div class="panel" role="tabpanel" id="pZsu" hidden>
+<div class="in">
+<h2>🇺🇦 У ЗСУ теж Новий рік! 🎄</h2>
+<p>Як ви знаєте, раніше я збирав гуманітарну допомогу для наших хлопців:</p>
+<p style="font-weight:700;line-height:1.7">• Третя штурмова<br>• 71-ша механізована<br>• Хлопці з «Хартії»</p>
+<p>🎄☃️ З'явилася ідея зробити хлопцям під Новий рік невеликі подарунки 🎁</p>
+<p>Три напрямки: <b>Запорізький</b>, <b>Харківський</b> і <b>Дніпропетровський</b>. Приблизно по 3–4 тисячі на бригаду.</p>
+<p>Відкриваю збір і на кожну бригаду кладу від себе по 1000 грн. Буду вдячний за будь-яку суму!</p>
+<p style="background:#F2B65A;color:#0F2C35;font-weight:700;border-radius:10px;padding:10px 14px">Потрібно зібрати до 27 грудня, щоб після роздачі я відправив хлопцям посилки.</p>
+<div class="zsubox">
+<div class="zsugoal">🎯 Ціль: <b>15 000 ₴</b></div>
+<a class="btn zsubtn" href="https://send.monobank.ua/jar/6ws9CTF1iJ" target="_blank" rel="noopener">🫙 Поповнити Банку</a>
+<div class="zsucard"><span>💳 Номер картки Банки:</span><b id="zsuNum">4874 1000 3709 3906</b><button type="button" class="btn ghost" id="zsuCopy">Скопіювати номер</button></div>
+</div>
+<p>Усім дякую! 🙋‍♂️</p>
+</div>
 </div>
 <div class="panel" role="tabpanel" id="pHow" hidden>
 <div class="in">
@@ -901,6 +920,7 @@ $('cartOv').addEventListener('click', (e) => { if (e.target === $('cartOv')) $('
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeQty(); $('cartOv').classList.remove('open'); $('pmenu').classList.remove('open'); } });
 $('cList').addEventListener('click', (e) => { const d = e.target.closest('[data-del]'); if (d) { cart = cart.filter((c, ci) => ci !== +d.dataset.del); saveCart(); renderCart(); renderGrid(); } });
 const copy = async (t) => { try { await navigator.clipboard.writeText(t); return true; } catch (e) { return false; } };
+$('zsuCopy').addEventListener('click', async () => { const ok = await copy('4874100037093906'); $('zsuCopy').textContent = ok ? '✅ Скопійовано' : 'Не вдалося — скопіюйте вручну'; setTimeout(() => { $('zsuCopy').textContent = 'Скопіювати номер'; }, 2500); });
 $('sendOn').addEventListener('click', (e) => { if (npOn && cart.length && !npOk()) { e.preventDefault(); $('npErr').hidden = false; $('npName').focus(); return; } copy(orderText()); if (!MOBILE) $('copied').hidden = false; if (npOn && cart.length) { np1Done = true; $('sendOn').classList.remove('go'); $('sendMe').classList.remove('wait'); $('sendMe').classList.add('go'); $('sendHintNp').innerHTML = '✅ Крок 1 готово.<br>Тепер <b>обов\'язково</b> натисніть <b>«2. Надішліть замовлення Адміну з даними»</b> — відкриється особистий чат, замовлення з даними доставки вже буде вписане.'; } });
 function clearCart(sent) { cart = []; saveCart(); try { localStorage.removeItem('dm_cmt'); } catch (e) {} $('cmt').value = ''; np1Done = false; $('copied').hidden = true; $('cSent').hidden = !sent; renderCart(); renderGrid(); }
 $('cClear').addEventListener('click', () => clearCart(false));
@@ -908,7 +928,7 @@ $('copyOrder').addEventListener('click', async () => { const ok = await copy(ord
 $('phoneBtn').addEventListener('click', () => { const o = $('pmenu').classList.toggle('open'); $('phoneBtn').setAttribute('aria-expanded', o); });
 $('copyNum').addEventListener('click', async () => { const ok = await copy('+380956406563'); $('copyHint').textContent = ok ? 'Номер +380 95 640 65 63 скопійовано — вставте його в нові контакти й підпишіть, як вам зручно.' : 'Номер: +380 95 640 65 63 — додайте його в контакти й підпишіть, як вам зручно.'; });
 document.addEventListener('click', (e) => { if (!e.target.closest('.phone')) $('pmenu').classList.remove('open'); });
-const tabs = [['tabHow', 'pHow'], ['tabRoz', 'pRoz'], ['tabNp', 'pNp'], ['tabAb', 'pAb'], ['tabSh', 'pSh']];
+const tabs = [['tabZsu', 'pZsu'], ['tabHow', 'pHow'], ['tabRoz', 'pRoz'], ['tabNp', 'pNp'], ['tabAb', 'pAb'], ['tabSh', 'pSh']];
 tabs.forEach(([t, p]) => $(t).addEventListener('click', () => {
   const was = $(t).getAttribute('aria-selected') === 'true';
   tabs.forEach(([t2, p2]) => { $(t2).setAttribute('aria-selected', 'false'); $(p2).hidden = true; });
