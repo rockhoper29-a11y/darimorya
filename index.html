@@ -54,6 +54,7 @@ html.ovlock,html.ovlock body{overflow:hidden}
 .closedbar{display:block;margin:8px 0 -6px;border-radius:10px;padding:8px 14px;text-align:center;font-size:14px;font-weight:700;line-height:1.35;color:#3A2410;background:linear-gradient(90deg,#F2C14E,#FFE08A,#F2C14E);background-size:200% 100%;animation:cbshine 4s linear infinite;border-top:1px solid rgba(0,0,0,.15)}.closedbar[hidden]{display:none}.closedbar b{color:#8A1F12}@keyframes cbshine{to{background-position:-200% 0}}@media (prefers-reduced-motion:reduce){.closedbar{animation:none}}
 html,body{overflow-x:clip}
 .tab.tabzsu{background:linear-gradient(180deg,#0057B7 0 50%,#FFD700 50% 100%)!important;color:#fff!important;border-color:#FFD700!important;font-weight:800;text-shadow:0 1px 2px rgba(0,0,0,.6)}.tab.tabzsu[aria-selected=true]{box-shadow:0 0 0 3px rgba(255,215,0,.45)}.zsubox{display:flex;flex-direction:column;gap:12px;align-items:stretch;margin:14px 0;padding:16px;border-radius:14px;background:#13303A;border:2px solid #FFD700}.zsugoal{font-size:20px;font-weight:700;text-align:center}.zsugoal b{color:#FFD86B}.zsubtn{background:#1F1F1F!important;color:#fff!important;text-align:center;font-size:18px;font-weight:800;text-decoration:none}.zsucard{display:flex;flex-direction:column;gap:6px;text-align:center}.zsucard b{font-size:22px;letter-spacing:1px;user-select:all}
+.tri{width:20px;height:25px;flex:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.5))}.tabzsu .tri{width:26px;height:30px;padding:3px 4px;box-sizing:border-box;background:#2E2A22;border-radius:7px;filter:none}.tri.big{width:30px;height:38px}
 </style>
 </head>
 <body>
@@ -249,7 +250,7 @@ html,body{overflow-x:clip}
 <div class="wrap">
 <div class="row" role="tablist">
 <a class="tab tabgrp" id="tabGrp" href="https://invite.viber.com/?g2=AQAw6yAGHVHfXkpc2OJvtvBg6EOz6tBMFJNY3zgWB4NTRY%2FUZr1TVCoyb8PHSb3p" target="_blank" rel="noopener"><span class="tg1">🔱 Спільнота Дари моря</span><span class="tg2">Працює в парі з сайтом ↗</span></a>
-<button type="button" class="tab tabzsu" role="tab" id="tabZsu" aria-selected="false" aria-controls="pZsu">🇺🇦 У ЗСУ теж Новий рік 🎄</button>
+<button type="button" class="tab tabzsu" role="tab" id="tabZsu" aria-selected="false" aria-controls="pZsu"><span style="display:inline-flex;align-items:center;gap:8px"><svg class="tri" viewBox="0 0 24 30" aria-hidden="true"><path fill="#F0A030" d="M12 1.5l2.6 5.2v13h-2.6zM12 1.5l-2.6 5.2v13H12zM2 7.5q3.2 1.6 3.4 5.2V19.6h-3.4zM22 7.5q-3.2 1.6-3.4 5.2V19.6h3.4zM2 19.6h20v3H14.6l-2.6 5.2-2.6-5.2H2z"/></svg><span>У ЗСУ теж Новий рік 🎄</span></span></button>
 <button type="button" class="tab" role="tab" id="tabHow" aria-selected="false" aria-controls="pHow">Як це працює</button>
 <button type="button" class="tab" role="tab" id="tabRoz" aria-selected="false" aria-controls="pRoz">Як проходить роздача</button>
 <button type="button" class="tab" role="tab" id="tabNp" aria-selected="false" aria-controls="pNp"><img src="img/np.png" alt="" aria-hidden="true" style="width: 18px; height: 18px; object-fit: contain; margin-right: 8px; vertical-align: -3px">Нова Пошта</button>
@@ -258,7 +259,7 @@ html,body{overflow-x:clip}
 </div>
 <div class="panel" role="tabpanel" id="pZsu" hidden>
 <div class="in">
-<h2>🇺🇦 У ЗСУ теж Новий рік! 🎄</h2>
+<h2 style="display:flex;align-items:center;gap:10px"><svg class="tri big" viewBox="0 0 24 30" aria-hidden="true"><path fill="#F0A030" d="M12 1.5l2.6 5.2v13h-2.6zM12 1.5l-2.6 5.2v13H12zM2 7.5q3.2 1.6 3.4 5.2V19.6h-3.4zM22 7.5q-3.2 1.6-3.4 5.2V19.6h3.4zM2 19.6h20v3H14.6l-2.6 5.2-2.6-5.2H2z"/></svg>У ЗСУ теж Новий рік! 🎄</h2>
 <p>Як ви знаєте, раніше я збирав гуманітарну допомогу для наших хлопців:</p>
 <p style="font-weight:700;line-height:1.7">• Третя штурмова<br>• 71-ша механізована<br>• Хлопці з «Хартії»</p>
 <p>🎄☃️ З'явилася ідея зробити хлопцям під Новий рік невеликі подарунки 🎁</p>
