@@ -960,6 +960,81 @@ renderGrid(); renderCart();
   const mk = (top) => { const z = Math.pow(Math.random(), 1.7); return { x: Math.random() * W, y: top ? -4 : Math.random() * H, r: 0.6 + z * 1.7, vy: 14 + z * 30 + Math.random() * 8, vx: (Math.random() - 0.5) * 6, sw: Math.random() * 6.28, sws: 0.4 + Math.random() * 0.8, swa: 2 + Math.random() * 6, a: 0.45 + z * 0.5 }; };
   function size() { dpr = Math.min(3, window.devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); const n = N(); while (flakes.length < n) flakes.push(mk(false)); flakes.length = n; }
   size(); addEventListener('resize', size);
+  // ---- сніг, що збирається на вкладках і зсипається з країв ----
+  const CW = 3, HMAX = 8, REPOSE = 1.6, RATE = 0.09;
+  const caps = [...document.querySelectorAll('.tabs .row .tab')].map(el => ({ el, h: [], lost: 0, r: null }));
+  let lumps = [];
+  function capsFrame(dt) {
+    for (const c of caps) {
+      const r = c.el.getBoundingClientRect(); c.r = r;
+      if (!r.width) continue;
+      const n = Math.max(4, Math.floor((r.width - 4) / CW));
+      if (c.h.length !== n) { c.h = new Array(n).fill(0).map((_, i) => c.h[i] || 0); c.rad = parseFloat(getComputedStyle(c.el).borderTopLeftRadius) || 12; }
+      if (r.bottom < -40 || r.top > H + 40) continue;
+      const h = c.h;
+      // тихий снігопад
+      for (let k = 0; k < 2; k++) { const i = (Math.random() * n) | 0; h[i] += RATE * dt * n / 2 * (0.4 + Math.random() * 1.2); }
+      // осипання: верхівки, що завищі, сповзають у боки, а з крайніх стовпчиків сніг падає вниз
+      for (let pass = 0; pass < 2; pass++) for (let i = 0; i < n; i++) {
+        const lim = h[i] > HMAX ? 0.4 : REPOSE;
+        const dir = Math.random() < 0.5 ? -1 : 1;
+        for (const d of [dir, -dir]) {
+          const j = i + d;
+          if (j < 0 || j >= n) {
+            const edgeHold = 1.2 + (c.rad > 14 ? 0 : 0.6);
+            if (h[i] > edgeHold && (i <= 1 || i >= n - 2)) { const m = (h[i] - edgeHold) * 0.5; h[i] -= m; c.lost += m; if (c.lost > 2.2) { c.lost = 0; spill(r, d < 0 ? 0 : 1); } }
+            continue;
+          }
+          const diff = h[i] - h[j];
+          if (diff > lim) { const m = (diff - lim) * 0.45; h[i] -= m; h[j] += m; }
+        }
+      }
+    }
+  }
+  function spill(r, side) {
+    const x = side ? r.right - 3 : r.left + 3, y = r.top + scrollY - 3, k = 2 + ((Math.random() * 3) | 0);
+    for (let i = 0; i < k; i++) lumps.push({ x: x + (Math.random() - 0.5) * 4, y: y - Math.random() * 3, vx: (side ? 1 : -1) * (6 + Math.random() * 14), vy: -4 + Math.random() * 6, r: 0.9 + Math.random() * 1.3, life: 0 });
+  }
+  function landOnCaps(f, py) {
+    for (const c of caps) {
+      const r = c.r; if (!r || !r.width || r.top < 0 || r.top > H) continue;
+      const top = r.top - 1;
+      if (py < top && f.y >= top - (c.h[0] !== undefined ? 0 : 0) && f.x > r.left + 2 && f.x < r.right - 2) {
+        const i = Math.max(0, Math.min(c.h.length - 1, Math.floor((f.x - r.left - 2) / CW)));
+        const amt = 0.6 + f.r * 0.5;
+        c.h[i] += amt * 0.5; if (c.h[i - 1] !== undefined) c.h[i - 1] += amt * 0.25; if (c.h[i + 1] !== undefined) c.h[i + 1] += amt * 0.25;
+        return true;
+      }
+    }
+    return false;
+  }
+  function drawCaps() {
+    ctx.globalAlpha = 1;
+    for (const c of caps) {
+      const r = c.r; if (!r || !r.width || r.bottom < 0 || r.top > H) continue;
+      const h = c.h, n = h.length, x0 = r.left + 2, top = r.top + 0.5, rad = c.rad;
+      const base = (x) => { const dx = Math.min(x - r.left, r.right - x); return dx < rad ? rad - Math.sqrt(Math.max(0, rad * rad - (rad - dx) * (rad - dx))) : 0; };
+      let any = false; for (let i = 0; i < n; i++) if (h[i] > 0.35) { any = true; break; } if (!any) continue;
+      const pts = []; for (let i = 0; i < n; i++) { const hh = (h[Math.max(0, i - 1)] + 2 * h[i] + h[Math.min(n - 1, i + 1)]) / 4; const x = x0 + i * CW + CW / 2; pts.push([x, top + base(x) - Math.min(hh, HMAX + 2)]); }
+      ctx.beginPath(); ctx.moveTo(x0, top + base(x0));
+      for (let i = 0; i < n; i++) { const [x, y] = pts[i], nx = pts[i + 1]; if (nx) ctx.quadraticCurveTo(x, y, (x + nx[0]) / 2, (y + nx[1]) / 2); else ctx.lineTo(x, y); }
+      const xe = x0 + n * CW; ctx.lineTo(xe, top + base(xe));
+      for (let i = n - 1; i >= 0; i--) { const x = x0 + i * CW + CW / 2; ctx.lineTo(x, top + base(x) + 1.5); }
+      ctx.closePath();
+      const g = ctx.createLinearGradient(0, top - HMAX, 0, top + 2); g.addColorStop(0, '#FFFFFF'); g.addColorStop(1, '#D3E7F0');
+      ctx.fillStyle = g; ctx.shadowColor = 'rgba(0,0,0,.25)'; ctx.shadowBlur = 3; ctx.shadowOffsetY = 1; ctx.fill(); ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+    }
+    if (lumps.length) {
+      ctx.fillStyle = '#F4FAFD';
+      for (let i = lumps.length - 1; i >= 0; i--) {
+        const l = lumps[i], dt = 1 / 60; l.life += dt; l.vy += 120 * dt; l.vx *= 0.98; l.x += l.vx * dt; l.y += l.vy * dt;
+        const y = l.y - scrollY; if (l.life > 2.5 || y > H + 10) { lumps.splice(i, 1); continue; }
+        ctx.globalAlpha = Math.min(1, (2.5 - l.life)); ctx.beginPath(); ctx.arc(l.x, y, l.r, 0, 6.2832); ctx.fill();
+      }
+      if (lumps.length > 150) lumps.splice(0, lumps.length - 150);
+      ctx.globalAlpha = 1;
+    }
+  }
   let last = performance.now(), run = true;
   document.addEventListener('visibilitychange', () => { run = !document.hidden; if (run) { last = performance.now(); requestAnimationFrame(tick); } });
   function tick(t) {
@@ -967,14 +1042,17 @@ renderGrid(); renderCart();
     if (document.documentElement.classList.contains('ovlock')) { last = t; requestAnimationFrame(tick); return; }
     const dt = Math.min(0.05, (t - last) / 1000); last = t;
     ctx.clearRect(0, 0, W, H);
+    capsFrame(dt);
     for (const f of flakes) {
+      const py = f.y;
       f.sw += f.sws * dt; f.y += f.vy * dt; f.x += f.vx * dt + Math.cos(f.sw) * f.swa * dt;
-      if (f.y > H + 4) Object.assign(f, mk(true));
+      if (f.y > H + 4 || landOnCaps(f, py)) Object.assign(f, mk(true));
       if (f.x < -4) f.x = W + 4; else if (f.x > W + 4) f.x = -4;
       const fade = 1 - 0.7 * Math.max(0, Math.min(1, f.y / H));
       ctx.globalAlpha = f.a * fade; ctx.fillStyle = '#fff';
       ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.2832); ctx.fill();
     }
+    drawCaps();
     ctx.globalAlpha = 1;
     if (sl) {
       const r = sl.getBoundingClientRect();
