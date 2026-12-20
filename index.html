@@ -1364,12 +1364,14 @@ renderGrid(); renderCart();
   let winners = [];
   const escH = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   const api = (body) => fetch(GAS, { method: 'POST', body: JSON.stringify(body) }).then((r) => r.json());
+  // «пропуск» гри від сервера: без нього перемога не зараховується
+  let tok = null; const getTok = () => GAS ? api({ a: 'start' }).then((j) => { tok = (j && j.t) || null; }).catch(() => {}) : Promise.resolve(); getTok();
   const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.6l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.4 5.7 21l1.5-7.1L1.8 9l7.2-.8z" fill="#FFD43B" stroke="#B8860B" stroke-width=".8"/></svg>';
   function paintPod() {
     const box = document.getElementById('pod'); if (!box) return; box.hidden = false;
     const by = {}; winners.forEach((w) => { by[w.place] = w; });
     document.getElementById('podRow').innerHTML = [2, 1, 3].map((pl) => { const w = by[pl];
-      return '<div class="pd p' + pl + '"><div class="who' + (w ? '' : ' free') + '">' + (w ? escH(w.name) : 'Вільне місце') + '</div><div class="st">' + STAR + '<b>' + pl + '</b></div><div class="blk">' + (w ? '<span class="won"><img src="' + PIMG[pl - 1] + '" alt=""><small>' + escH(PRIZES[pl - 1]) + '</small></span>' : '<span class="gift" role="img" aria-label="Подарунок за ' + pl + ' місце">' + GIFTS[pl - 1] + '</span>') + '</div></div>'; }).join('');
+      return '<div class="pd p' + pl + '"><div class="who' + (w ? '' : ' free') + '">' + (w ? (w.ok === false ? 'Перевіряється…' : escH(w.name)) : 'Вільне місце') + '</div><div class="st">' + STAR + '<b>' + pl + '</b></div><div class="blk">' + (w ? '<span class="won"><img src="' + PIMG[pl - 1] + '" alt=""><small>' + escH(PRIZES[pl - 1]) + '</small></span>' : '<span class="gift" role="img" aria-label="Подарунок за ' + pl + ' місце">' + GIFTS[pl - 1] + '</span>') + '</div></div>'; }).join('');
     const pc = document.getElementById('podCnt'); if (pc) pc.innerHTML = '👥 Зареєстровано гравців: <b>' + (players === null ? '…' : players) + '</b>';
     const act = document.getElementById('podAct');
     if (winners.length >= 3) act.innerHTML = 'Усі подарунки розіграно — вітаємо переможців! 🎉';
@@ -1557,7 +1559,7 @@ renderGrid(); renderCart();
     const p = document.createElement('div'); p.className = 'crabpk';
     p.style.left = (r.left + scrollX + 8 + Math.random() * Math.max(0, r.width - 82)) + 'px'; p.style.top = (r.top + scrollY - 54) + 'px';
     p.innerHTML = '<button type="button" class="cb" aria-label="Краб — хапай його!">' + CRAB + '<span class="sh"></span></button>';
-    document.body.appendChild(p); peek = p;
+    document.body.appendChild(p); peek = p; if (tok) api({ a: 'peek', t: tok }).catch(() => {});
     requestAnimationFrame(() => requestAnimationFrame(() => { p.classList.add('up'); setTimeout(() => { if (peek === p) p.classList.add('look'); }, 500); }));
     p.querySelector('.cb').addEventListener('click', () => {
       if (eating) { catchIt(p); return; }
@@ -1587,12 +1589,18 @@ renderGrid(); renderCart();
     if (!reg) { toast('Щоб забрати подарунок, зареєструйтеся і впіймайте краба ще раз 🦀', 3600); return; }
     if (!GAS) { code = 'КРАБ-' + String(1000 + Math.floor(Math.random() * 9000)); LS('dm_crab_code', code); winBox(); return; }
     toast('Зберігаю результат… ⏳', 4000);
-    api(Object.assign({ a: 'win' }, reg)).then((j) => {
+    api(Object.assign({ a: 'win', t: tok }, reg)).then((j) => {
       if (j.winners) { winners = j.winners; paintPod(); }
-      if (j.place > 0) { code = j.code; LS('dm_crab_code', code); LS('dm_place', String(j.place)); winBox(); }
+      if (j.place > 0) { code = j.code || '✓'; LS('dm_crab_code', code); LS('dm_place', String(j.place)); winBox(); }
       else if (j.ok) { code = 'DONE'; LS('dm_crab_code', code); winBox(); }
-      else toast('Не вдалося зберегти 😔 Спробуйте впіймати краба ще раз', 3600);
-    }).catch(() => toast('Немає зв\'язку 😔 Спробуйте впіймати краба ще раз', 3600));
+      else {
+        getTok();
+        if (j.why === 'closed') toast('Перемоги зараховуються лише 27 грудня 🎄', 3600);
+        else if (j.why === 'rejected') toast('Цю участь відхилено Адміном', 3600);
+        else if (j.why === 'reg') toast('Спочатку зареєструйтеся в грі 🦀', 3600);
+        else toast('Не вдалося зарахувати 😔 Спробуйте впіймати краба ще раз', 3600);
+      }
+    }).catch(() => { getTok(); toast('Немає зв\'язку 😔 Спробуйте впіймати краба ще раз', 3600); });
   }
   function winBox() {
     paintCnt();
@@ -1601,7 +1609,7 @@ renderGrid(); renderCart();
       document.body.appendChild(w); const b = w.querySelector('button'); b.focus(); b.onclick = () => w.remove(); return; }
     const pl = +LS('dm_place') || 0;
     const w = document.createElement('div'); w.className = 'cwin'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true');
-    w.innerHTML = '<div class="box">' + CRAB + '<h3>Ви схопили краба! 🎉</h3>' + (pl ? '<p><b style="color:#FFE08A">' + pl + ' місце!</b> Ваш подарунок: <b style="color:#FFE08A">' + escH(PRIZES[pl - 1]) + '</b> 🎁</p>' : '<p>Вас чекає <b style="color:#FFE08A">подарунок 🎁</b> до замовлення!</p>') + '<div class="code">' + code + '</div><p>Код автоматично додається до вашого замовлення — Адмін покладе подарунок разом із вашими покупками 🎁</p><button type="button">Ура!</button></div>';
+    w.innerHTML = '<div class="box">' + CRAB + '<h3>Ви схопили краба! 🎉</h3>' + (pl ? '<p><b style="color:#FFE08A">' + pl + ' місце!</b> Ваш подарунок: <b style="color:#FFE08A">' + escH(PRIZES[pl - 1]) + '</b> 🎁</p>' : '<p>Вас чекає <b style="color:#FFE08A">подарунок 🎁</b> до замовлення!</p>') + '<div class="code">' + code + '</div><p style="color:#FFE08A">⏳ Адмін перевірить гру і підтвердить перемогу — після цього ваше ім\'я з\'явиться на п\'єдесталі.</p><p>Код автоматично додається до вашого замовлення — Адмін покладе подарунок разом із вашими покупками 🎁</p><button type="button">Ура!</button></div>';
     document.body.appendChild(w); const bt = w.querySelector('button'); bt.focus();
     const close = () => w.remove(); bt.addEventListener('click', close); w.addEventListener('click', (e) => { if (e.target === w) close(); });
   }
