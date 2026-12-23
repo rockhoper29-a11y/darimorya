@@ -804,7 +804,7 @@ function renderCart() {
   $('sendOn').hidden = !(ZAPYS_VIDKRYTO && cart.length);
   $('sendOn').style.display = (ZAPYS_VIDKRYTO && cart.length) ? '' : 'none';
   $('sendHint').hidden = !(ZAPYS_VIDKRYTO && cart.length);
-  $('longWarn').hidden = !(ZAPYS_VIDKRYTO && cart.length > 6);
+  $('longWarn').hidden = !(ZAPYS_VIDKRYTO && cart.length > 7);
   $('cText').hidden = !cart.length;
   $('cText').style.display = cart.length ? 'flex' : 'none';
   $('orderText').value = orderText();
