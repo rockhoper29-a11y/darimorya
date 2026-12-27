@@ -417,6 +417,7 @@ details p{white-space:pre-line;margin-top:6px!important}
 .grid:not(.big) .price{font-size:15px}
 }
 
+.cdone .wlist{list-style:none;margin:10px 0 12px;padding:0;display:grid;gap:7px;text-align:left}.cdone .wlist li{display:grid;grid-template-columns:30px 1fr;align-items:center;column-gap:8px;padding:8px 12px;border-radius:12px;background:rgba(255,216,107,.10);border:1px solid rgba(255,216,107,.35)}.cdone .wlist .md{grid-row:span 2;font-size:24px;line-height:1}.cdone .wlist .wn{font-weight:800;color:#FFE08A}.cdone .wlist small{opacity:.85;font-size:12.5px}
 /* --- правки дизайну 24.12: без ЗАГЛАВНИХ плашок, категорії-кнопки, рівні таблетки --- */
 .new{text-transform:none;letter-spacing:.2px}
 .rec i,.sale{text-transform:none;letter-spacing:0}
@@ -1438,6 +1439,7 @@ renderGrid(); renderCart();
       if (GAS) api(Object.assign({ a: 'reg' }, reg)).then((j) => { if (j && typeof j.players === 'number') { players = j.players; paintPod(); } }).catch(() => {});
       close(); done && done(); };
   }
+  if (LS('dm_crab_code') === 'DONE') LS('dm_crab_code', null);
   let item = LS('dm_item'), code = LS('dm_crab_code'), falling = null, peek = null, eating = false, misses = 0, toastT = null;
   if (item && !ITEMS[item]) item = null;
   const toast = (t, ms) => { let el = document.getElementById('ctoast'); if (!el) { el = document.createElement('div'); el.id = 'ctoast'; el.className = 'ctoast'; el.setAttribute('role', 'status'); document.body.appendChild(el); } el.textContent = t; el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), ms || 3200); };
@@ -1564,6 +1566,8 @@ renderGrid(); renderCart();
   });
   // креветка захована в «Пивній Гренландії» (№9): вистрибує при натисканні «Замовити»
   document.addEventListener('click', (e) => { const o = e.target.closest && e.target.closest('[data-order="9"]'); if (!o) return;
+    if (code || item || falling) return;
+    if (!allDecoys()) { const n = ['candy', 'cone', 'bulb', 'snow', 'phones'].filter((k) => foundList().indexOf(k) >= 0).length; setTimeout(() => toast('🦐 Креветка ще ховається… Спочатку знайдіть усі інші приманки: ' + n + '/5', 3400), 250); return; }
     const r = o.getBoundingClientRect(); setTimeout(() => { if (fall('shrimp', r.left + r.width / 2, r.top + r.height / 2, true)) toast('Ого! З креветки вистрибнула креветочка — ловіть! 🦐', 2600); }, 250); }, true);
   const used = (k) => (LS('dm_tried') || '').split(',').indexOf(k) >= 0;
   let quiet = {};
@@ -1628,7 +1632,7 @@ renderGrid(); renderCart();
   });
   function catchIt(p) {
     eating = false; clearTimeout(p._t); p.classList.remove('eat'); p.classList.add('caught');
-    setTimeout(() => { if (peek === p) peek = null; p.remove(); paintBadge(); reg ? submitWin() : regBox(submitWin, 'Спіймали краба! 🎉 Як вас звати?'); }, 1100);
+    setTimeout(() => { if (peek === p) peek = null; p.remove(); paintBadge(); if (winners.length >= 3) { doneBox(); return; } reg ? submitWin() : regBox(submitWin, 'Спіймали краба! 🎉 Як вас звати?'); }, 1100);
   }
   function submitWin() {
     if (!reg) { toast('Щоб забрати подарунок, зареєструйтеся і впіймайте краба ще раз 🦀', 3600); return; }
@@ -1637,7 +1641,7 @@ renderGrid(); renderCart();
     api(Object.assign({ a: 'win', t: tok }, reg)).then((j) => {
       if (j.winners) { winners = j.winners; paintPod(); }
       if (j.place > 0) { code = j.code || '✓'; LS('dm_crab_code', code); LS('dm_place', String(j.place)); winBox(); }
-      else if (j.ok) { code = 'DONE'; LS('dm_crab_code', code); winBox(); }
+      else if (j.ok) { doneBox(); }
       else {
         getTok();
         if (j.why === 'closed') toast('Гра стартує 27 грудня о 20:00 🎄', 3600);
@@ -1646,6 +1650,16 @@ renderGrid(); renderCart();
         else toast('Не вдалося зарахувати 😔 Спробуйте впіймати краба ще раз', 3600);
       }
     }).catch(() => { getTok(); toast('Немає зв\'язку 😔 Спробуйте впіймати краба ще раз', 3600); });
+  }
+  // Краба спіймано, але всі місця вже зайняті: гарне вікно з переможцями, грати можна далі
+  function doneBox() {
+    const by = {}; winners.forEach((w) => { by[w.place] = w; });
+    const medal = ['🥇', '🥈', '🥉'];
+    const list = [1, 2, 3].map((pl) => { const w = by[pl]; return '<li><span class="md">' + medal[pl - 1] + '</span><span class="wn">' + (w ? (w.ok === false ? 'Перевіряється…' : escH(w.name)) : '—') + '</span><small>' + escH(PRIZES[pl - 1]) + '</small></li>'; }).join('');
+    const w = document.createElement('div'); w.className = 'cwin cdone'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true');
+    w.innerHTML = '<div class="box">' + CRAB + '<h3>Краба спіймано! 🎉</h3><p>Ви справжній мисливець! Але всі три подарунки вже знайшли своїх переможців:</p><ol class="wlist">' + list + '</ol><p>Дякуємо за гру і з прийдешніми святами! 🎄<br>Краба можна ловити й далі — просто для настрою 😉</p><button type="button">Грати далі</button></div>';
+    document.body.appendChild(w); const b = w.querySelector('button'); b.focus();
+    const close = () => w.remove(); b.onclick = close; w.addEventListener('click', (e) => { if (e.target === w) close(); });
   }
   function winBox() {
     paintCnt();
