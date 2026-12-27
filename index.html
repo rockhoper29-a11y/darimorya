@@ -1384,7 +1384,7 @@ renderGrid(); renderCart();
 </script>
 <script>
 (() => {
-  const GAME_ON = true; // гра «Краб-воришка»: true — увімкнути
+  const GAME_ON = false; // гра «Краб-воришка»: true — увімкнути
   let TEST = false; try { if (/[?&]krabtest\b/.test(location.search)) sessionStorage.setItem('dm_krabtest', '1'); TEST = sessionStorage.getItem('dm_krabtest') === '1'; } catch (e) {}
   window.DM_GAME_ON = GAME_ON || TEST;
   if (!GAME_ON && !TEST) return;
