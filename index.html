@@ -1383,7 +1383,7 @@ renderGrid(); renderCart();
 </script>
 <script>
 (() => {
-  const GAME_ON = false; // гра «Краб-воришка»: true — увімкнути
+  const GAME_ON = true; // гра «Краб-воришка»: true — увімкнути
   let TEST = false; try { if (/[?&]krabtest\b/.test(location.search)) sessionStorage.setItem('dm_krabtest', '1'); TEST = sessionStorage.getItem('dm_krabtest') === '1'; } catch (e) {}
   window.DM_GAME_ON = GAME_ON || TEST;
   if (!GAME_ON && !TEST) return;
@@ -1403,7 +1403,7 @@ renderGrid(); renderCart();
   const LS = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } };
   const pick = (a) => a[(Math.random() * a.length) | 0];
   // Новий раунд гри: стираємо старі реєстрації й коди з попередніх тестів на цьому телефоні
-  const ROUND = 'r2026-12-27';
+  const ROUND = 'r2026-12-27-start';
   if (LS('dm_round') !== ROUND) { ['dm_reg', 'dm_crab_code', 'dm_place', 'dm_tried', 'dm_item', 'dm_found', 'dm_hint', 'dm_crab_seen', 'dm_poll'].forEach((k) => LS(k, null)); LS('dm_round', ROUND); }
   let reg = null; try { reg = JSON.parse(LS('dm_reg') || 'null'); } catch (e) {}
   let winners = [];
