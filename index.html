@@ -418,6 +418,7 @@ details p{white-space:pre-line;margin-top:6px!important}
 }
 
 .cdone .wlist{list-style:none;margin:10px 0 12px;padding:0;display:grid;gap:7px;text-align:left}.cdone .wlist li{display:grid;grid-template-columns:30px 1fr;align-items:center;column-gap:8px;padding:8px 12px;border-radius:12px;background:rgba(255,216,107,.10);border:1px solid rgba(255,216,107,.35)}.cdone .wlist .md{grid-row:span 2;font-size:24px;line-height:1}.cdone .wlist .wn{font-weight:800;color:#FFE08A}.cdone .wlist small{opacity:.85;font-size:12.5px}
+.card.na .ph img{filter:grayscale(.75) brightness(.45)}.card.na .ph{position:relative}.naov{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:9px 16px;border-radius:12px;background:rgba(10,30,37,.82);border:1.5px solid rgba(255,255,255,.35);color:#fff;font-weight:800;font-size:15px;line-height:1.25;text-align:center;white-space:nowrap;pointer-events:none;box-shadow:0 4px 14px rgba(0,0,0,.4)}.card.na .new{display:none}
 /* --- правки дизайну 24.12: без ЗАГЛАВНИХ плашок, категорії-кнопки, рівні таблетки --- */
 .new{text-transform:none;letter-spacing:.2px}
 .rec i,.sale{text-transform:none;letter-spacing:0}
@@ -762,7 +763,7 @@ function renderGrid() {
   $('shown').textContent = 'Товарів: ' + list.length;
   $('grid').innerHTML = list.map((it) => {
     const inCart = cart.some((c) => c.n === it.n);
-    return '<article class="card' + (it.isNew ? ' is-new' : '') + '"><div class="ph"><img src="' + esc(it.img) + '" alt="' + esc(it.name) + '" loading="lazy"><span class="no">№ ' + it.n + '</span>' + (it.isNew ? '<span class="new"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="#FFD27A"><path d="M12 1.5l2.6 7.2 7.4.3-5.8 4.6 2 7.3L12 16.7l-6.2 4.2 2-7.3L2 9l7.4-.3z"></path></svg>Новинка</span>' : '') + '</div>'
+    return '<article class="card' + (it.isNew ? ' is-new' : '') + (it.avail ? '' : ' na') + '"><div class="ph"><img src="' + esc(it.img) + '" alt="' + esc(it.name) + '" loading="lazy"><span class="no">№ ' + it.n + '</span>' + (it.avail ? '' : '<span class="naov">Поки немає<br>в наявності</span>') + (it.isNew ? '<span class="new"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="#FFD27A"><path d="M12 1.5l2.6 7.2 7.4.3-5.8 4.6 2 7.3L12 16.7l-6.2 4.2 2-7.3L2 9l7.4-.3z"></path></svg>Новинка</span>' : '') + '</div>'
       + '<div class="cb"><h2 class="u">' + esc(it.name) + '</h2><p' + (opened.has(it.n) ? '' : ' class="clamp"') + '>' + esc(it.desc) + '</p>'
       + (it.desc.length > 110 ? '<button type="button" class="readmore" data-more="' + it.n + '" aria-expanded="' + opened.has(it.n) + '">' + (opened.has(it.n) ? 'Згорнути' : 'Читати повністю') + '</button>' : '')
       + ((it.meta || it.origin) ? '<div class="tags">' + (it.meta ? '<span class="pill t1' + (it.old ? ' salep' : '') + '">' + esc(it.meta) + '</span>' : '') + (it.origin ? origPill(it.origin) : '') + '</div>' : '')
