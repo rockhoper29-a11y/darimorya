@@ -1221,5 +1221,118 @@ const ov=document.getElementById('calOv');document.getElementById('calBtn').oncl
 (function(){const ovs=document.querySelectorAll('.ov');const up=()=>document.documentElement.classList.toggle('ovlock',[...ovs].some(o=>o.classList.contains('open')));const mo=new MutationObserver(up);ovs.forEach(o=>mo.observe(o,{attributes:true,attributeFilter:['class']}));})();
 </script>
 
+<style>
+/* --- Новорічний конверт з привітанням --- */
+.nyov{position:fixed;inset:0;z-index:120;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:20px;background:radial-gradient(ellipse at 50% 40%,rgba(20,64,77,.92),rgba(4,16,21,.96));opacity:0;transition:opacity .45s ease}
+.nyov.show{opacity:1}
+.nyov[hidden]{display:none}
+.nyenv{position:relative;width:min(86vw,360px);aspect-ratio:1.6;perspective:1000px;cursor:pointer;transition:transform .7s cubic-bezier(.5,0,.75,0),opacity .5s ease;animation:nybob 3.2s ease-in-out infinite}
+.nyenv:focus{outline:none}.nyenv:focus-visible{outline:3px dashed #F2C14E;outline-offset:10px;border-radius:12px}.nycard:focus{outline:none}
+@keyframes nybob{0%,100%{transform:translateY(0) rotate(-1.2deg)}50%{transform:translateY(-8px) rotate(1.2deg)}}
+.nyback{position:absolute;inset:0;border-radius:12px;background:#174A58;border:1.5px solid rgba(242,193,78,.6);box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.nyletter{position:absolute;left:7%;right:7%;top:7%;height:86%;z-index:1;border-radius:6px;background:#FBF6EA;box-shadow:0 2px 10px rgba(0,0,0,.25);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:14px;text-align:center;transition:transform .9s cubic-bezier(.3,1.25,.5,1) .55s}
+.nyletter b{font-family:'Unbounded',sans-serif;font-size:15px;color:#0F2C35}
+.nyletter i{display:block;margin-top:6px;font-style:normal;font-size:22px}
+.nyfront{position:absolute;inset:0;z-index:2;border-radius:12px;background:linear-gradient(160deg,#21667A,#164A58);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%)}
+.nyfront::after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent calc(50% - 1px),rgba(242,193,78,.45) 50%,transparent calc(50% + 1px)) left bottom/50% 100% no-repeat,linear-gradient(to top left,transparent calc(50% - 1px),rgba(242,193,78,.45) 50%,transparent calc(50% + 1px)) right bottom/50% 100% no-repeat}
+.nyflap{position:absolute;left:0;right:0;top:0;height:60%;z-index:3;transform-origin:50% 0;background:linear-gradient(180deg,#2A7B8F,#1C5868);clip-path:polygon(0 0,100% 0,50% 100%);border-radius:12px 12px 0 0;transition:transform .65s cubic-bezier(.5,0,.3,1),z-index 0s linear .32s;filter:drop-shadow(0 3px 4px rgba(0,0,0,.3))}
+.nyseal{position:absolute;left:50%;top:60%;z-index:4;width:82px;height:82px;margin:-41px 0 0 -41px;padding:0;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#C9343A,#8C1820 60%,#6A1018);box-shadow:0 4px 10px rgba(0,0,0,.45),inset 0 -3px 6px rgba(0,0,0,.35),inset 0 2px 4px rgba(255,255,255,.25);display:grid;place-items:center;transition:transform .35s ease,opacity .35s ease;pointer-events:none}
+.nyseal img{width:62px;height:62px;border-radius:50%;object-fit:contain;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))}
+.nyseal::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px dashed rgba(242,193,78,.55)}
+.nyhint{margin:0;color:#FFE7A8;font-weight:700;font-size:16px;text-align:center;animation:nypulse 1.6s ease-in-out infinite}
+@keyframes nypulse{0%,100%{opacity:.65}50%{opacity:1}}
+.nyov.open .nyenv{animation:none}
+.nyov.open .nyseal{transform:scale(.2) rotate(-30deg);opacity:0}
+.nyov.open .nyflap{transform:rotateX(180deg);z-index:0}
+.nyov.open .nyletter{transform:translateY(-62%)}
+.nyov.open .nyhint{opacity:0;animation:none;transition:opacity .3s}
+.nyov.read .nyenv{transform:translateY(70vh) rotate(8deg);opacity:0}
+.nycard{position:fixed;left:50%;top:50%;z-index:2;width:min(92vw,470px);max-height:86vh;overflow-y:auto;overscroll-behavior:contain;transform:translate(-50%,-46%) scale(.9);opacity:0;pointer-events:none;transition:transform .6s cubic-bezier(.3,1.3,.5,1),opacity .4s ease;padding:26px 24px 22px;border-radius:16px;background:#FBF6EA;color:#1F2A2E;box-shadow:0 30px 80px rgba(0,0,0,.6);border:1px solid #E9DCBC}
+.nyov.read .nycard{transform:translate(-50%,-50%);opacity:1;pointer-events:auto}
+.nycard::before{content:"";position:absolute;inset:8px;border:1.5px solid rgba(201,155,46,.45);border-radius:11px;pointer-events:none}
+.nycard .nyfrom{margin:0 0 4px;text-align:center;font-size:13.5px;font-weight:700;color:#9A7320;letter-spacing:.3px}
+.nycard h2{margin:0 0 14px;text-align:center;font-family:'Unbounded',sans-serif;font-weight:700;font-size:clamp(21px,6vw,26px);line-height:1.25;color:#0F3A46}
+.nycard h2 span{display:block;font-size:42px;line-height:1.1;margin-bottom:6px}
+.nycard p{margin:0 0 12px;font-size:16px;line-height:1.62;max-width:62ch}
+.nycard .nywish{padding:12px 14px;border-radius:12px;background:#F3E7C6;border-left:4px solid #C99B2E;font-weight:600}
+.nycard .nysign{margin:16px 0 0;text-align:right;font-family:'Caveat',cursive;font-size:28px;line-height:1.1;color:#0F3A46}
+.nycard .nysign small{display:block;font-family:inherit;font-size:20px;color:#5E6B70}
+.nyclose{display:block;margin:18px auto 0;min-height:48px;padding:0 28px;border:0;border-radius:12px;background:#0F3A46;color:#FFE7A8;font-weight:800;font-size:16px;cursor:pointer}
+.nyclose:focus-visible,.nyx:focus-visible,.nyre:focus-visible{outline:3px solid #F2C14E;outline-offset:3px}
+.nyx{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;z-index:3;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.35);color:#fff;font-size:20px;cursor:pointer}
+.nyconf{position:fixed;top:-20px;z-index:1;width:9px;height:14px;border-radius:2px;pointer-events:none;animation:nyfall linear forwards}
+@keyframes nyfall{to{transform:translate3d(var(--dx),110vh,0) rotate(var(--r));opacity:.9}}
+.nyre{position:fixed;left:12px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:60;width:54px;height:54px;border-radius:50%;border:2px solid #F2C14E;background:#8C1820;color:#fff;font-size:26px;line-height:1;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.4);animation:nyre 2.8s ease-in-out infinite}
+.nyre[hidden]{display:none}
+@keyframes nyre{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg) scale(1.06)}}
+@media (prefers-reduced-motion:reduce){.nyenv,.nyre,.nyhint{animation:none}.nyletter,.nyflap,.nycard,.nyenv,.nyov{transition-duration:.01s!important;transition-delay:0s!important}}
+</style>
+<script>
+// Новорічний конверт: показується сам один раз на телефоні; потім — кнопка 💌 зліва внизу. Діє до 15 січня 2027.
+(() => {
+  const UNTIL = new Date(2027, 0, 15, 23, 59);
+  if (new Date() > UNTIL && !/[?&]nytest\b/.test(location.search)) return;
+  const KEY = 'dm_ny27_seen';
+  const LS = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } };
+  const ov = document.createElement('div'); ov.className = 'nyov'; ov.hidden = true;
+  ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', 'Новорічне привітання від Дари моря');
+  ov.innerHTML = '<button type="button" class="nyx" aria-label="Закрити">✕</button>'
+    + '<div class="nyenv" role="button" tabindex="0" aria-label="Відкрити конверт з привітанням">'
+    + '<div class="nyback"></div><div class="nyletter"><b>З Новим роком!</b><i>🎄</i></div><div class="nyfront"></div><div class="nyflap"></div>'
+    + '<div class="nyseal"><img src="img/logo.png" alt=""></div></div>'
+    + '<p class="nyhint">Вам лист 💌 Натисніть, щоб відкрити</p>'
+    + '<article class="nycard" tabindex="-1">'
+    + '<p class="nyfrom">Від нашої команди</p>'
+    + '<h2><span>🎄</span>З наступаючим Новим роком!</h2>'
+    + '<p>Ми були щиро раді старатися й робити для вас те, що буде корисним, смачним і приємним для душі.</p>'
+    + '<p>Для нас велика честь знати й бачити вашу підтримку, теплі слова, ваші підказки та побажання.</p>'
+    + '<p>Я дуже сподіваюся, що моя робота над сайтом теж подарувала вам усмішку й хоч трохи відволікла від тих реалій, з якими ми щодня стикаємося.</p>'
+    + '<p class="nywish">Я всім бажаю миру, добра, тепла, возз\'єднання родин і повернення наших хлопців додому. І дуже сподіваюся, що у 2027 році все це припиниться і ми зможемо поїхати додому до батьків. Мабуть, це і буде моїм бажанням на Новий рік…</p>'
+    + '<p class="nysign"><small>З повагою,</small>Антон</p>'
+    + '<button type="button" class="nyclose">Дякую! Закрити</button>'
+    + '</article>';
+  document.body.appendChild(ov);
+  const re = document.createElement('button'); re.type = 'button'; re.className = 'nyre'; re.hidden = true; re.textContent = '💌';
+  re.setAttribute('aria-label', 'Відкрити новорічне привітання'); document.body.appendChild(re);
+  const env = ov.querySelector('.nyenv'), card = ov.querySelector('.nycard');
+  let fontOk = false, opened = false, timers = [];
+  const font = () => { if (fontOk) return; fontOk = true; const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Caveat:wght@600&display=swap'; document.head.appendChild(l); };
+  const confetti = () => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const C = ['#F2C14E', '#FFE7A8', '#C9343A', '#7FD1E0', '#FFFFFF', '#2A7B8F'];
+    for (let i = 0; i < 70; i++) {
+      const d = document.createElement('i'); d.className = 'nyconf';
+      d.style.left = (Math.random() * 100) + 'vw'; d.style.background = C[i % C.length];
+      d.style.setProperty('--dx', ((Math.random() - 0.5) * 160) + 'px'); d.style.setProperty('--r', ((Math.random() - 0.5) * 1080) + 'deg');
+      d.style.animationDuration = (2.6 + Math.random() * 2.4) + 's'; d.style.animationDelay = (Math.random() * 0.8) + 's';
+      if (i % 3 === 0) { d.style.width = '8px'; d.style.height = '8px'; d.style.borderRadius = '50%'; }
+      ov.appendChild(d); timers.push(setTimeout(() => d.remove(), 6500));
+    }
+  };
+  const openEnv = () => {
+    if (opened) return; opened = true; ov.classList.add('open');
+    timers.push(setTimeout(() => { ov.classList.add('read'); confetti(); card.focus({ preventScroll: true }); }, 1500));
+  };
+  const show = () => {
+    font(); opened = false; ov.classList.remove('open', 'read'); ov.hidden = false; re.hidden = true;
+    document.documentElement.classList.add('ovlock');
+    requestAnimationFrame(() => requestAnimationFrame(() => ov.classList.add('show')));
+  };
+  const hide = () => {
+    LS(KEY, '1'); ov.classList.remove('show'); timers.forEach(clearTimeout); timers = [];
+    setTimeout(() => { ov.hidden = true; ov.querySelectorAll('.nyconf').forEach((x) => x.remove()); re.hidden = false;
+      if (!document.querySelector('.ov.open')) document.documentElement.classList.remove('ovlock'); }, 450);
+  };
+  env.addEventListener('click', openEnv);
+  env.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openEnv(); } });
+  ov.querySelector('.nyx').addEventListener('click', hide);
+  ov.querySelector('.nyclose').addEventListener('click', hide);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !ov.hidden) hide(); });
+  re.addEventListener('click', show);
+  if (LS(KEY) && !/[?&]nytest\b/.test(location.search)) re.hidden = false;
+  else setTimeout(show, 1200);
+})();
+</script>
+
 </body>
 </html>
