@@ -1247,14 +1247,15 @@ const ov=document.getElementById('calOv');document.getElementById('calBtn').oncl
 .nyov.open .nyletter{transform:translateY(-62%)}
 .nyov.open .nyhint{opacity:0;animation:none;transition:opacity .3s}
 .nyov.read .nyenv{transform:translateY(70vh) rotate(8deg);opacity:0}
-.nycard{position:fixed;left:50%;top:50%;z-index:2;width:min(92vw,470px);max-height:86vh;overflow-y:auto;overscroll-behavior:contain;transform:translate(-50%,-46%) scale(.9);opacity:0;pointer-events:none;transition:transform .6s cubic-bezier(.3,1.3,.5,1),opacity .4s ease;padding:26px 24px 22px;border-radius:16px;background:#FBF6EA;color:#1F2A2E;box-shadow:0 30px 80px rgba(0,0,0,.6);border:1px solid #E9DCBC}
+.nycard{position:fixed;left:50%;top:50%;z-index:2;width:min(92vw,470px);max-height:86vh;display:flex;overflow:hidden;transform:translate(-50%,-46%) scale(.9);opacity:0;pointer-events:none;transition:transform .6s cubic-bezier(.3,1.3,.5,1),opacity .4s ease;padding:12px;border-radius:16px;background:#F4EFE4 radial-gradient(ellipse at 30% 20%,rgba(255,255,255,.55),transparent 60%);color:#3D3929;box-shadow:0 30px 80px rgba(0,0,0,.6);border:1px solid #E2D8C3}
+.nyin{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:18px 16px 14px;border:1.5px solid rgba(176,141,62,.45);border-radius:11px}
 .nyov.read .nycard{transform:translate(-50%,-50%);opacity:1;pointer-events:auto}
-.nycard::before{content:"";position:absolute;inset:8px;border:1.5px solid rgba(201,155,46,.45);border-radius:11px;pointer-events:none}
+
 .nycard .nyfrom{margin:0 0 4px;text-align:center;font-size:13.5px;font-weight:700;color:#9A7320;letter-spacing:.3px}
 .nycard h2{margin:0 0 14px;text-align:center;font-family:'Unbounded',sans-serif;font-weight:700;font-size:clamp(21px,6vw,26px);line-height:1.25;color:#0F3A46}
 .nycard h2 span{display:block;font-size:42px;line-height:1.1;margin-bottom:6px}
 .nycard p{margin:0 0 12px;font-size:16px;line-height:1.62;max-width:62ch}
-.nycard .nywish{padding:12px 14px;border-radius:12px;background:#F3E7C6;border-left:4px solid #C99B2E;font-weight:600}
+.nycard .nywish{padding:12px 14px;border-radius:12px;background:#EBE2CD;border-left:4px solid #B08D3E;font-weight:600}
 .nycard .nysign{margin:16px 0 0;text-align:right;font-family:'Caveat',cursive;font-size:28px;line-height:1.1;color:#0F3A46}
 .nycard .nysign small{display:block;font-family:inherit;font-size:20px;color:#5E6B70}
 .nyclose{display:block;margin:18px auto 0;min-height:48px;padding:0 28px;border:0;border-radius:12px;background:#0F3A46;color:#FFE7A8;font-weight:800;font-size:16px;cursor:pointer}
@@ -1281,7 +1282,7 @@ const ov=document.getElementById('calOv');document.getElementById('calBtn').oncl
     + '<div class="nyback"></div><div class="nyletter"><b>З Новим роком!</b><i>🎄</i></div><div class="nyfront"></div><div class="nyflap"></div>'
     + '<div class="nyseal"><img src="img/logo.png" alt=""></div></div>'
     + '<p class="nyhint">Вам лист 💌 Натисніть, щоб відкрити</p>'
-    + '<article class="nycard" tabindex="-1">'
+    + '<article class="nycard" tabindex="-1"><div class="nyin">'
     + '<p class="nyfrom">Від нашої команди</p>'
     + '<h2><span>🎄</span>З наступаючим Новим роком!</h2>'
     + '<p>Ми були щиро раді старатися й робити для вас те, що буде корисним, смачним і приємним для душі.</p>'
@@ -1290,7 +1291,7 @@ const ov=document.getElementById('calOv');document.getElementById('calBtn').oncl
     + '<p class="nywish">Я всім бажаю миру, добра, тепла, возз\'єднання родин і повернення наших хлопців додому. І дуже сподіваюся, що у 2027 році все це припиниться і ми зможемо поїхати додому до батьків. Мабуть, це і буде моїм бажанням на Новий рік…</p>'
     + '<p class="nysign"><small>З повагою,</small>Антон</p>'
     + '<button type="button" class="nyclose">Дякую! Закрити</button>'
-    + '</article>';
+    + '</div></article>';
   document.body.appendChild(ov);
   const re = document.createElement('button'); re.type = 'button'; re.className = 'nyre'; re.hidden = true; re.textContent = '💌';
   re.setAttribute('aria-label', 'Відкрити новорічне привітання'); document.body.appendChild(re);
