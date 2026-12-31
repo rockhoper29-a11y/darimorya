@@ -1236,15 +1236,23 @@ const ov=document.getElementById('calOv');document.getElementById('calBtn').oncl
 .nyfront{position:absolute;inset:0;z-index:2;border-radius:12px;background:linear-gradient(160deg,#21667A,#164A58);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%)}
 .nyfront::after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent calc(50% - 1px),rgba(242,193,78,.45) 50%,transparent calc(50% + 1px)) left bottom/50% 100% no-repeat,linear-gradient(to top left,transparent calc(50% - 1px),rgba(242,193,78,.45) 50%,transparent calc(50% + 1px)) right bottom/50% 100% no-repeat}
 .nyflap{position:absolute;left:0;right:0;top:0;height:60%;z-index:3;transform-origin:50% 0;background:linear-gradient(180deg,#2A7B8F,#1C5868);clip-path:polygon(0 0,100% 0,50% 100%);border-radius:12px 12px 0 0;transition:transform .65s cubic-bezier(.5,0,.3,1),z-index 0s linear .32s;filter:drop-shadow(0 3px 4px rgba(0,0,0,.3))}
-.nyseal{position:absolute;left:50%;top:60%;z-index:4;width:82px;height:82px;margin:-41px 0 0 -41px;padding:0;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#C9343A,#8C1820 60%,#6A1018);box-shadow:0 4px 10px rgba(0,0,0,.45),inset 0 -3px 6px rgba(0,0,0,.35),inset 0 2px 4px rgba(255,255,255,.25);display:grid;place-items:center;transition:transform .35s ease,opacity .35s ease;pointer-events:none}
-.nyseal img{width:62px;height:62px;border-radius:50%;object-fit:contain;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))}
-.nyseal::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px dashed rgba(242,193,78,.55)}
+.nyseal{position:absolute;left:50%;top:60%;z-index:4;width:82px;height:82px;margin:-41px 0 0 -41px;pointer-events:none}
+.nyh{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#C9343A,#8C1820 60%,#6A1018);box-shadow:0 4px 10px rgba(0,0,0,.45),inset 0 -3px 6px rgba(0,0,0,.35),inset 0 2px 4px rgba(255,255,255,.25);display:grid;place-items:center;transition:transform .8s cubic-bezier(.45,0,.9,.55),opacity .55s ease .3s}
+.nyh img{width:62px;height:62px;border-radius:50%;object-fit:contain;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))}
+.nyh::after{content:"";position:absolute;inset:3px;border-radius:50%;border:2px dashed rgba(242,193,78,.55)}
+.nyh.l{clip-path:polygon(0 0,53% 0,46% 20%,57% 37%,44% 55%,55% 74%,47% 100%,0 100%)}
+.nyh.r{clip-path:polygon(53% 0,100% 0,100% 100%,47% 100%,55% 74%,44% 55%,57% 37%,46% 20%)}
+.nyov.crack .nyseal{animation:nyshake .32s ease-in-out}
+@keyframes nyshake{0%,100%{transform:rotate(0)}20%{transform:rotate(-9deg) scale(1.06)}45%{transform:rotate(8deg) scale(1.08)}70%{transform:rotate(-5deg)}}
+.nyov.open .nyh.l{transform:translate(-46px,78px) rotate(-48deg);opacity:0}
+.nyov.open .nyh.r{transform:translate(44px,92px) rotate(52deg);opacity:0}
+.nycrumb{position:absolute;left:50%;top:60%;z-index:5;width:7px;height:7px;margin:-3px;border-radius:40% 60% 50% 45%;background:#A9232B;pointer-events:none;animation:nycrumb .8s cubic-bezier(.2,.6,.6,1) forwards}
+@keyframes nycrumb{to{transform:translate(var(--x),var(--y)) rotate(200deg);opacity:0}}
 .nyhint{margin:0;color:#FFE7A8;font-weight:700;font-size:16px;text-align:center;animation:nypulse 1.6s ease-in-out infinite}
 @keyframes nypulse{0%,100%{opacity:.65}50%{opacity:1}}
 .nyov.open .nyenv{animation:none}
-.nyov.open .nyseal{transform:scale(.2) rotate(-30deg);opacity:0}
-.nyov.open .nyflap{transform:rotateX(180deg);z-index:0}
-.nyov.open .nyletter{transform:translateY(-62%)}
+.nyov.open .nyflap{transform:rotateX(180deg);z-index:0;transition-delay:.45s,.77s}
+.nyov.open .nyletter{transform:translateY(-62%);transition-delay:1s}
 .nyov.open .nyhint{opacity:0;animation:none;transition:opacity .3s}
 .nyov.read .nyenv{transform:translateY(70vh) rotate(8deg);opacity:0}
 .nycard{position:fixed;left:50%;top:50%;z-index:2;width:min(92vw,470px);max-height:86vh;display:flex;overflow:hidden;transform:translate(-50%,-46%) scale(.9);opacity:0;pointer-events:none;transition:transform .6s cubic-bezier(.3,1.3,.5,1),opacity .4s ease;padding:12px;border-radius:16px;background:#F4EFE4 radial-gradient(ellipse at 30% 20%,rgba(255,255,255,.55),transparent 60%);color:#3D3929;box-shadow:0 30px 80px rgba(0,0,0,.6);border:1px solid #E2D8C3}
@@ -1280,7 +1288,7 @@ const ov=document.getElementById('calOv');document.getElementById('calBtn').oncl
   ov.innerHTML = '<button type="button" class="nyx" aria-label="Закрити">✕</button>'
     + '<div class="nyenv" role="button" tabindex="0" aria-label="Відкрити конверт з привітанням">'
     + '<div class="nyback"></div><div class="nyletter"><b>З Новим роком!</b><i>🎄</i></div><div class="nyfront"></div><div class="nyflap"></div>'
-    + '<div class="nyseal"><img src="img/logo.png" alt=""></div></div>'
+    + '<div class="nyseal"><span class="nyh l"><img src="img/logo.png" alt=""></span><span class="nyh r"><img src="img/logo.png" alt=""></span></div></div>'
     + '<p class="nyhint">Вам лист 💌 Натисніть, щоб відкрити</p>'
     + '<article class="nycard" tabindex="-1"><div class="nyin">'
     + '<p class="nyfrom">Від нашої команди</p>'
@@ -1311,11 +1319,17 @@ const ov=document.getElementById('calOv');document.getElementById('calBtn').oncl
     }
   };
   const openEnv = () => {
-    if (opened) return; opened = true; ov.classList.add('open');
-    timers.push(setTimeout(() => { ov.classList.add('read'); confetti(); card.focus({ preventScroll: true }); }, 1500));
+    if (opened) return; opened = true; ov.classList.add('crack');
+    const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    timers.push(setTimeout(() => {
+      ov.classList.add('open');
+      if (!rm) for (let i = 0; i < 12; i++) { const c = document.createElement('i'); c.className = 'nycrumb'; const a = Math.random() * 6.283, d = 30 + Math.random() * 50;
+        c.style.setProperty('--x', Math.cos(a) * d + 'px'); c.style.setProperty('--y', (Math.sin(a) * d + 40) + 'px'); c.style.transform = 'scale(' + (0.5 + Math.random()) + ')'; env.appendChild(c); timers.push(setTimeout(() => c.remove(), 900)); }
+    }, rm ? 0 : 320));
+    timers.push(setTimeout(() => { ov.classList.add('read'); confetti(); card.focus({ preventScroll: true }); }, rm ? 300 : 2300));
   };
   const show = () => {
-    font(); opened = false; ov.classList.remove('open', 'read'); ov.hidden = false; re.hidden = true;
+    font(); opened = false; ov.classList.remove('crack', 'open', 'read'); ov.hidden = false; re.hidden = true;
     document.documentElement.classList.add('ovlock');
     requestAnimationFrame(() => requestAnimationFrame(() => ov.classList.add('show')));
   };
